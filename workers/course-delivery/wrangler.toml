@@ -1,0 +1,70 @@
+# 课程交付 Worker：Stripe Webhook → 订单落库 → Resend 开通邮件
+# 部署前把 database_id 换成 `npx wrangler d1 create course-delivery` 输出的值。
+
+name = "course-delivery"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+# 成员站域名（P2.3）。zone opencodeguide.com 已在同一 Cloudflare 账号下，
+# custom_domain = true 会自动创建 DNS 记录并签发证书。
+# 这样会员入口不依赖 workers.dev（那个域名在国内被污染，无法访问）。
+routes = [
+  { pattern = "learn.opencodeguide.com", custom_domain = true }
+]
+
+# 订单存储（D1）
+[[d1_databases]]
+binding = "DB"
+database_name = "course-delivery"
+database_id = "c31ee524-4a47-4482-86c0-c93d8be925c6"
+
+[observability]
+enabled = true
+
+# 非敏感配置放这里；密钥用 `wrangler secret put <NAME>` 注入，不要写进本文件。
+[vars]
+SITE_URL = "https://opencodeguide.com"
+BRAND_NAME = "OpenCode Guide"
+MAIL_FROM = "OpenCode Guide <courses@opencodeguide.com>"
+SUPPORT_EMAIL = "support@opencodeguide.com"
+REFUND_DAYS = "7"
+# 成员站地址：登录邮件里的链接用它拼接，避免依赖 request origin
+LEARN_URL = "https://learn.opencodeguide.com"
+
+# 交付入口（P1）：文章版课程没有视频，watch 直接指向成员站对应课程。
+# 邮件模板用它渲染「开始学习」按钮；repo/community 需要时再补。
+COURSE_DELIVERY = '{"ai-coding-workflow:*":{"watch":"https://learn.opencodeguide.com/courses/ai-coding-workflow"},"indie-saas-launch:*":{"watch":"https://learn.opencodeguide.com/courses/indie-saas-launch"},"cross-border-store:*":{"watch":"https://learn.opencodeguide.com/courses/cross-border-store"},"global-site-seo:*":{"watch":"https://learn.opencodeguide.com/courses/global-site-seo"},"all-access:*":{"watch":"https://learn.opencodeguide.com/account"}}'
+
+# 权益（P2.1）：全站通展开为哪些课程。新增课程时必须同步这里，
+# 否则「全站通」买家会看到新课但不能读。留空则使用 src/config.js 里的默认四门课。
+# ALL_ACCESS_COURSES = "ai-coding-workflow,indie-saas-launch,cross-border-store,global-site-seo"
+
+# 权益（P2.1）：拒付时是否立刻回收权益。默认 0 = 只在订单上标记 disputed 并告警。
+# REVOKE_ON_DISPUTE = "1"
+
+# 登录（P2.2）：登录邮件里的链接前缀。未配置时用请求 origin（本地开发更省事）。
+# LEARN_URL = "https://learn.opencodeguide.com"
+# 会话 cookie 的 Domain。留空 = 只对当前子域生效（默认，最安全）；
+# 需要公开站与成员站共享登录态时设为 ".opencodeguide.com"。
+# SESSION_COOKIE_DOMAIN = ".opencodeguide.com"
+# 课程展示名覆盖（JSON，账户页用）：{"my-course":{"zh":"…","en":"…"}}
+# COURSE_NAMES = "{}"
+
+
+# 交付物映射（JSON 字符串）。示例：
+# COURSE_DELIVERY = '{"ai-coding-workflow:*":{"watch":"https://stream.example.com/ai-coding","repo":"https://github.com/you/course-ai-coding/invitations","community":"https://discord.gg/xxx"},"all-access:*":{"watch":"https://stream.example.com/all-access"}}'
+# 建议用 secret 注入而不是写在这里（链接含有邀请 token 时等于凭证）：
+#   npx wrangler secret put COURSE_DELIVERY
+# 需要注入的其它 secret：
+#   STRIPE_WEBHOOK_SECRET / RESEND_API_KEY / ADMIN_TOKEN
+#   SESSION_SECRET（P2.2 会话签名密钥，随机 32+ 字节；缺失时登录接口直接 503）
+
+# 成员站静态资源（P2.3）：Next 静态导出产物 out-members/ 由本 Worker 回源。
+# run_worker_first 默认是 false —— 那会让静态文件先于 Worker 返回、门禁被绕过，
+# 所以这里必须显式 true（配套 src/index.js 的 handleMemberAsset）。
+[assets]
+directory = "../../out-members"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
