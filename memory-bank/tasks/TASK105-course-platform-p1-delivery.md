@@ -1,8 +1,8 @@
-# [TASK105] - 课程板块 P1：正式收款与邮件交付（进行中）
+# [TASK105] - 课程板块 P1：正式收款与邮件交付（已完成）
 
-**Status:** In Progress
+**Status:** Completed
 **Added:** 2026-11-18
-**Updated:** 2026-11-24
+**Updated:** 2026-11-30
 
 ## Original Request
 课程板块 P0 已完成（[TASK104]）。按 `docs/courses/05-rollout-plan.md` 的分期计划，下一步进入 P1：打通正式收款与付款后的自动交付。
@@ -54,7 +54,7 @@
 ### Subtasks
 | ID | Description | Status | Updated | Notes |
 |----|-------------|--------|---------|-------|
-| 1.1 | 正式收款通道（动态报价 + live 密钥） | In Progress | 2026-11-25 | 已部署并切 live（`stripeMode=live`）；等真卡支付 + 退款验收 |
+| 1.1 | 正式收款通道（动态报价 + live 密钥） | Done | 2026-11-30 | live 部署 + 真卡 $1 支付 + 全额退款验收通过（撤权 0.4 秒） |
 | 1.2 | 交付 Worker + Webhook | Code Complete | 2026-11-18 | 40 项测试通过，待真实 webhook 联调 |
 | 1.3 | 开通邮件（Resend） | Code Complete | 2026-11-18 | 待域名 SPF/DKIM 验证后发真信（不阻塞交付） |
 | 1.4 | 试听内容与更新日志 | Not Started | 2026-11-18 | 依赖录制进度 |
@@ -114,4 +114,13 @@
   Payment Link 直链回退失效（公开站保持 learn 模式）。
 - 测试：worker 143 → 147（动态价格字段、英文行项目名、金额为 0 拒绝下单、自动计税开关）。
 
-
+### 2026-11-30（真卡验收 + 公开站发版，任务完成）
+- **真卡验收**：把 `COURSE_CATALOG` 里 `ai-coding-workflow:single` 临时改成 100 美分 → `/buy` 与 Stripe 结账页同步显示 $1（证明显示价与收款价同源）→ 实付 →
+  `orders.amount_cents=100 / status=paid`、`entitlements` 新增、`/account` 立即显示课程 →
+  全额退款 → `charge.refunded` 到 `entitlements.revoked_at` 仅 0.4 秒，课程页随即 403 → catalog 还原为 7900。
+- **公开站发版**：PR #63（30 提交）合并；Pages 首次部署在 `npm ci` 失败（锁文件缺 `miniflare` 嵌套 `sharp@0.35.2` 的 `@img/sharp-win32-ia32`），
+  PR #64 补 20 行锁文件后部署成功。验收：`/zh/courses/`、`/en/courses/`、课程详情页 200，付费课时仍锁定（`data-locked-lesson` + `noindex, follow`），
+  页面无 `buy.stripe.com`，购买按钮指向 `learn./buy/…`，sitemap 含 56 条课程 URL。
+- **结论**：P1 完成 —— 公开站可发现课程、可试听、可跳成员站登录、可 live 收款、付款后站内即时可读、退款即时撤权。
+- **转出的待办**（记录在 `docs/courses/06-todo.md` §7.5）：`/account` 邮件文案、`refund.updated`/`refund.failed` 与
+  `charge.dispute.closed` handler、runbook OAuth 表述、`/zh/` 首页 404、Resend、测试单留存。
