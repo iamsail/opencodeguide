@@ -12,6 +12,7 @@ import {
   loadPageMap,
   githubApi,
 } from "./lib.mjs"
+import { enumerateDocs } from "./tree.mjs"
 
 async function getTreeSha(repo, ref, token) {
   const res = await githubApi(
@@ -98,26 +99,21 @@ export async function fetchUpstream({ ref, token } = {}) {
     await fs.writeFile(TREE_CACHE_PATH, JSON.stringify(tree), "utf8")
   }
 
-  const prefix = `${contentPath}/`
-  const mdxBlobs = tree.tree.filter(
-    (entry) => entry.type === "blob" && entry.path.startsWith(prefix) && entry.path.endsWith(".mdx")
-  )
+  // 只枚举根目录英文源；语言目录（zh/ja/ko...）单独统计，不当作 slug
+  const { files: docs, locales } = enumerateDocs(tree.tree, contentPath)
 
-  // 只保留 page-map 中声明的 slug（index 对应 content/index.mdx）
+  // 只保留 page-map 中声明的 slug
   const knownSlugs = new Set(Object.keys(pageMap.pages))
   const selected = []
   const unknown = []
-  for (const blob of mdxBlobs) {
-    const rel = blob.path.slice(prefix.length) // e.g. cli/tui.mdx
-    let slug = rel.replace(/\.mdx$/, "")
-    if (slug.endsWith("/index")) slug = slug.slice(0, -"/index".length) || "index"
-    // content/index.mdx → slug "index"；content/cli/index.mdx → slug "cli"
-    if (rel === "index.mdx") slug = "index"
-    if (knownSlugs.has(slug)) {
-      selected.push({ slug, path: blob.path, sha: blob.sha })
-    } else {
-      unknown.push({ slug, path: blob.path })
-    }
+  for (const doc of docs) {
+    if (knownSlugs.has(doc.slug)) selected.push(doc)
+    else unknown.push({ slug: doc.slug, path: doc.path })
+  }
+
+  const localeCounts = Object.fromEntries(Object.entries(locales).map(([key, list]) => [key, list.length]))
+  if (localeCounts.zh) {
+    console.log(`  上游已提供官方语言目录：${Object.entries(localeCounts).map(([k, v]) => `${k}(${v})`).join(" ")}`)
   }
 
   // 反向：page-map 中 action!=defer 的 slug 必须在上游找到

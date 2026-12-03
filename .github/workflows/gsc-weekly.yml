@@ -1,0 +1,151 @@
+name: Weekly SEO & Content Sync
+
+# 每周一 09:17（北京时间）：
+#   1. 拉 Search Console 周报
+#   2. 拉上游文档快照，用官方 zh 译文更新中文页
+#   3. npm run build 校验（内链、MDX、付费墙）
+#   4. 内容更新审计（上游漂移 × 流量 × canonical/断链/争抢）
+#   5. 全部通过后提交回默认分支
+#
+# 需要的配置（Settings → Secrets and variables → Actions）：
+#   secret  GSC_SERVICE_ACCOUNT_JSON  服务账号 JSON 全文
+#   variable GSC_SITE                 GSC 属性，默认 sc-domain:opencodeguide.com
+# 详见 docs/seo/gsc-weekly-report.md 与 docs/content/refresh-loop.md
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: GSC 窗口天数
+        required: false
+        default: "28"
+      end:
+        description: 窗口结束日 YYYY-MM-DD（留空 = 今天 UTC 往前 3 天）
+        required: false
+        default: ""
+      site:
+        description: GSC 属性（留空 = 仓库变量 GSC_SITE）
+        required: false
+        default: ""
+      auto_sync:
+        description: 是否自动同步上游文档（"false" 只出报告，不改内容）
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-seo
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 离线测试（不联网、不需要凭据）
+        run: |
+          npm run seo:test
+          npm run content:test
+          npm run docs:test
+
+      - name: 检查 GSC 凭据
+        id: creds
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning::没有配置 GSC_SERVICE_ACCOUNT_JSON，本次跳过周报与逐页查询。步骤见 docs/seo/gsc-weekly-report.md"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 拉 Search Console 数据
+        if: steps.creds.outputs.skip != 'true'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: ${{ inputs.site || vars.GSC_SITE || 'sc-domain:opencodeguide.com' }}
+          DAYS: ${{ inputs.days || '28' }}
+          END: ${{ inputs.end }}
+        run: |
+          args=(--days "$DAYS")
+          if [ -n "$END" ]; then args+=(--end "$END"); fi
+          npm run seo:gsc -- "${args[@]}"
+
+      - name: 同步上游文档（官方中文）
+        id: sync
+        if: inputs.auto_sync != 'false'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/docs-sync/fetch.mjs
+          node scripts/docs-sync/import-zh.mjs --all
+          if [ -n "$(git status --porcelain 'app/(zh)' .upstream)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 安装依赖（只在需要构建时）
+        if: steps.sync.outputs.changed == 'true'
+        run: npm ci
+
+      - name: 构建校验（内链 / MDX / 付费墙）
+        if: steps.sync.outputs.changed == 'true'
+        run: npm run build
+
+      - name: 内容更新审计
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          HAS_CREDS: ${{ steps.creds.outputs.skip == 'false' }}
+        run: |
+          args=()
+          if [ "$HAS_CREDS" = "true" ]; then args+=(--with-queries); fi
+          npm run content:audit:refresh -- "${args[@]}"
+
+      - name: 把报表写进 Job Summary
+        if: always()
+        run: |
+          wrote=0
+          for dir in reports/gsc reports/content-audit; do
+            file=$(ls -1 "$dir"/*.md 2>/dev/null | tail -1 || true)
+            if [ -n "$file" ]; then
+              echo "<!-- $file -->" >> "$GITHUB_STEP_SUMMARY"
+              cat "$file" >> "$GITHUB_STEP_SUMMARY"
+              wrote=1
+            fi
+          done
+          [ "$wrote" = "1" ] || echo "没有生成报表，检查上一步日志。" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 提交内容与报表
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'app/(zh)' .upstream/content .upstream/manifest.json .upstream/processed.json public/search.json reports
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(content): 同步上游文档与 SEO 周报 $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-reports
+          path: reports
+          if-no-files-found: warn
+          retention-days: 90

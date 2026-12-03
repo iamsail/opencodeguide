@@ -3,7 +3,7 @@
   "upstream": {
     "repo": "anomalyco/opencode",
     "branch": "dev",
-    "contentPath": "services/www/src/docs/content"
+    "contentPath": "services/site/src/docs/content"
   },
   "pages": {
     "index": { "localUrl": "/zh/docs/intro", "action": "update", "section": "docs", "titleZh": "介绍" },
@@ -53,6 +53,13 @@
     "build/client/effect": { "localUrl": "/zh/docs/develop/effect/client", "action": "create", "section": "build", "titleZh": "Effect 客户端", "sidebar": { "group": "develop", "title": "Effect 客户端" } },
     "build/sdk/effect": { "localUrl": "/zh/docs/develop/effect/sdk", "action": "create", "section": "build", "titleZh": "Effect SDK", "sidebar": { "group": "develop", "title": "Effect SDK" } },
     "api": { "localUrl": "https://opencode.ai/v2/docs/api", "action": "defer", "section": "api", "titleZh": "API 参考" },
+    "build/plugins/gui": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "插件 GUI（上游新增，待评估）" },
+    "build/plugins/server": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "插件服务端（上游新增，待评估）" },
+    "claude-agent": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "Claude 智能体（上游新增，待评估）" },
+    "console/api/models": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "API 模型（上游新增，待评估）" },
+    "console/api/usage-export": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "用量导出（上游新增，待评估）" },
+    "console/harnesses/openclaw": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "OpenClaw（上游新增，待评估）" },
+    "enterprise": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "企业版（上游新增，待评估）" },
     "console": { "localUrl": "/zh/docs/console", "action": "create", "section": "console", "titleZh": "控制台", "sidebar": { "group": "console", "title": "介绍 (Intro)" } },
     "console/models": { "localUrl": "/zh/docs/console/models", "action": "create", "section": "console", "titleZh": "控制台模型", "sidebar": { "group": "console", "title": "模型 (Models)" } },
     "console/providers": { "localUrl": "/zh/docs/console/providers", "action": "create", "section": "console", "titleZh": "控制台提供商", "sidebar": { "group": "console", "title": "提供商 (Providers)" } },
@@ -159,6 +166,13 @@
     "/console/harnesses/hermes": "/zh/docs/console/harnesses/hermes",
     "/console/harnesses/pi": "/zh/docs/console/harnesses/pi",
     "/console/harnesses/raycast": "/zh/docs/console/harnesses/raycast",
+    "/enterprise": "/zh/docs/console",
+    "/claude-agent": "/zh/opencode-claude",
+    "/console/api/models": "/zh/docs/console/api",
+    "/console/api/usage-export": "/zh/docs/console/api",
+    "/console/harnesses/openclaw": "/zh/docs/console/harnesses",
+    "/build/plugins/server": "/zh/docs/develop/plugins",
+    "/build/plugins/gui": "/zh/docs/develop/plugins",
     "/api": "https://opencode.ai/v2/docs/api"
   }
 }
