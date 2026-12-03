@@ -1,7 +1,8 @@
 # Tasks Index
 
 ## In Progress
-- None.
+- [TASK113] 内容更新循环（官网漂移 × 点击数据） - 新增 `scripts/content/audit.mjs` + `docs-sync/tree.mjs`，修好上游目录迁移（services/site）并识别官方中文（zh 73 页）；实测 64/66 页上游已变；2026-12-01 已同步 P0 7 页并通过构建，审计复跑 P0 0 / P1 57；审计覆盖全站 107 个有曝光页、新增 P5 下滑检测与位置感知 CTR（P2 19→12）；首个 P2 改动为 `/en/cli-commands` 标题/摘要；重写 `/en/opencode-mcp-playwright`、`/en/neovim-integration`；新增 cannibalization 检测（17 个查询），改写 `/en/mcp` hub 与 MCP 配置/客户端两页（纠错）；新增 canonical 与内部链接自检（修 4 个 canonical、6 条断链）；重写 Claude 页（补 Claude Agent）与 MCP use-cases；新增 metadata 质量门禁；skills 文档对齐官方、Anthropic 认证页重写、安装页纠错、agents 配置页 v1→v2 重写、what-is-opencode、Ollama 指南事实重写；新增 import-zh 并批量导入官方中文（P1 归零）、skills 详情页补进 sitemap；工作流改为自动同步上游文档；import-zh 补 3 个离线测试；导入完整性 66/66 校验通过、tree.json 移出仓库；P4 归零；同日重写高流量文章 `/en|zh/how-to-update-opencode`（v1 autoupdate → v2 update） - In Progress
+- [TASK112] GSC 周报自动化 - 零依赖 Search Console API 客户端 + 机会页/查询机会/零曝光对账/品牌词口径 + 每周一 Actions 提交报表；`seo:test` 15/15；新增 90 天基线判定；2026-12-01 本地已跑通（siteFullUser、28 天 1,593 查询/107 页），首份报表 `reports/gsc/2026-11-28.md` 已生成；待配 GitHub secret 与提交 workflow - In Progress
 
 ## Pending
 - [TASK105] 课程板块 P1：正式收款与邮件交付 - 2026-11-30 完成：live 收款（`price_data` 动态报价）+ 真卡 $1 支付/退款验收 + 公开站发版（PR #63/#64）；邮件交付已由站内 `/account` 取代（TASK111），遗留小修见 `docs/courses/06-todo.md` §7.5 - Completed on 2026-11-30
