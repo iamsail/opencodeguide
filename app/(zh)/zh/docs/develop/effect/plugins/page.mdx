@@ -6,15 +6,15 @@ export const metadata = {
   },
 }
 
-`@opencode/plugin/effect` 是 OpenCode 插件 API 的 Effect 原生版本。其上下文操作返回 Effect 或 Stream，回调返回 Effect，插件生命周期由 `Scope` 表示。
+`@opencode/plugin/effect` 是 OpenCode 插件 API 的 Effect 原生版本。它的上下文操作返回 Effect 或 Stream，回调返回 Effect，插件的生命周期则由 `Scope` 表示。
 
-在加载插件及其 `node_modules` 依赖时，OpenCode 会在运行时提供 `effect`（包括导出的 `effect/*` 子路径）和 `@opencode/plugin`。请将它们作为 peer/dev 依赖安装，用于本地类型检查和测试，而不是将其打包进插件。
+OpenCode 在加载插件及其 `node_modules` 依赖时，会在运行时提供 `effect`（包括其导出的 `effect/*` 子路径）和 `@opencode/plugin`。请把它们安装为 peer 依赖或开发依赖，仅用于本地类型检查和测试，不要打包进插件。
 
 ```sh
 bun add --peer @opencode/plugin effect@4.0.1
 ```
 
-从 `.opencode/plugins/` 导出 Effect 插件即可自动加载。
+从 `.opencode/plugins/` 导出 Effect 插件，OpenCode 就会自动加载它。
 
 ```ts title=".opencode/plugins/concise/index.ts"
 import { Plugin } from "@opencode/plugin/effect"
@@ -30,7 +30,7 @@ export default Plugin.define({
 })
 ```
 
-已发布的包以及 `.opencode/plugins/` 之外的插件目录，使用与其他服务端插件相同的 `plugins` 配置。
+已发布的包，以及位于 `.opencode/plugins/` 之外的插件目录，与其他服务器插件一样通过 `plugins` 配置加载。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -48,7 +48,7 @@ export default Plugin.define({
 }
 ```
 
-参见[配置插件](/zh/docs/configure/plugins)，了解启用方式、包解析与配置优先级。
+启用方式、包解析和配置优先级请参阅[配置插件](/zh/docs/configure/plugins)。
 
 ```ts title="plugins/local-effect/index.ts"
 import { Plugin } from "@opencode/plugin/effect"
@@ -65,7 +65,7 @@ export default Plugin.define({
 
 ## 生命周期
 
-`effect` 在插件加载时运行。其作用域会在插件重新加载或卸载时关闭，因此注册、有作用域的 fiber 与终结器会一并释放。
+插件加载时会运行 `effect`。插件重新加载或卸载时，它的作用域随之关闭，注册项、作用域内的 fiber 和终结器（finalizer）会一并释放。
 
 ```ts
 import { Plugin } from "@opencode/plugin/effect"
@@ -81,7 +81,7 @@ export default Plugin.define({
 })
 ```
 
-后台任务请使用有作用域的 fiber。插件作用域在清理过程中会中断该 fiber。
+后台任务请使用作用域内的 fiber。插件作用域会在清理时中断这些 fiber。
 
 ```ts
 effect: (ctx) =>
@@ -96,7 +96,7 @@ effect: (ctx) =>
 
 ### 上下文
 
-上下文暴露已连接 OpenCode 服务端的 Effect 客户端，以及仅限插件使用的转换、钩子、存储、重载与选项。它不暴露 OpenCode 的私有 Core 服务。
+上下文提供连接到当前 OpenCode 服务器的 Effect 客户端，以及插件专用的转换、钩子、存储、重新加载和选项。它不会公开 OpenCode 私有的 Core 服务。
 
 ```ts
 effect: (ctx) =>
@@ -107,7 +107,7 @@ effect: (ctx) =>
   }),
 ```
 
-插件定义与完整上下文声明如下。
+插件定义和完整上下文的声明如下。
 
 ```ts
 interface Context {
@@ -120,11 +120,13 @@ interface Context {
   readonly event: EventDomain
   readonly experimental: {
     readonly terminal: Pick<ExperimentalApi<unknown>["persistentPty"], "read">
+    readonly generate: GenerateApi<unknown>
   }
   readonly integration: IntegrationDomain
   readonly mcp: MCPDomain
   readonly model: ModelDomain
-  readonly generate: GenerateApi<unknown>
+  /** @deprecated Use `experimental.generate.text`. */
+  readonly generate: Pick<ExperimentalGenerateApi<unknown>, "text">
   readonly permission: PermissionDomain
   readonly plugin: Pick<PluginApi<unknown>, "list">
   readonly provider: ProviderDomain
@@ -161,7 +163,7 @@ interface Plugin<R = Scope.Scope> {
 }
 ```
 
-从 `ctx.options` 读取选项。使用前请先收窄 unknown 值。
+从 `ctx.options` 读取选项。选项值的类型未知，使用前请先收窄类型。
 
 ```ts title="plugins/company-effect/index.ts"
 import { Plugin } from "@opencode/plugin/effect"
@@ -179,7 +181,7 @@ export default Plugin.define({
 
 ## 转换
 
-转换通过编辑器同步修改状态。OpenCode 在每个域内按注册顺序应用转换。来源首先贡献提供商与不可变的模型定义；随后模型转换编辑活跃提供商的候选项。yield 注册可使其保留在插件作用域内。
+转换（transform）通过编辑器同步修改状态。在每个领域内，OpenCode 按注册顺序应用转换。来源先提供提供商和不可变的模型定义，随后模型转换再编辑活跃提供商的候选模型。像下面这样在 Effect 生成器中执行注册，即可将其保留在插件作用域内。
 
 ```ts title="plugins/models-effect/index.ts"
 import { Model, Plugin, Provider } from "@opencode/plugin/effect"
@@ -207,7 +209,7 @@ export default Plugin.define({
 })
 ```
 
-模型转换可以在完整的活跃提供商候选项集合上强制执行策略。
+模型转换可以对全部活跃提供商的候选模型集合统一实施策略。
 
 ```ts title="plugins/model-budget-effect/index.ts"
 effect: (ctx) =>
@@ -223,7 +225,7 @@ effect: (ctx) =>
   }),
 ```
 
-当转换所用的外部状态发生变化时调用 `reload`。此处 `loadFromSource()` 返回 `{ info: Provider.Info, models: readonly Model.Info[] }` 条目；提供商重载也会使整个模型结果失效。
+当转换所依赖的外部状态发生变化时，调用 `reload`。本例中 `loadFromSource()` 返回 `{ info: Provider.Info, models: readonly Model.Info[] }` 条目；重新加载提供商还会让整个模型结果失效。
 
 ```ts title="plugins/models-effect/index.ts"
 effect: (ctx) =>
@@ -247,9 +249,9 @@ effect: (ctx) =>
 
 ## API
 
-### 智能体
+### Agent
 
-读取全部智能体，或按 ID 获取单个智能体。客户端响应包含已解析的位置与 schema 数据。
+读取所有 agent，或按 ID 获取单个 agent。客户端响应包含解析后的 Location 和 schema 数据。
 
 ```ts
 effect: (ctx) =>
@@ -261,7 +263,7 @@ effect: (ctx) =>
   }),
 ```
 
-转换或重载智能体。
+转换或重新加载 agent。
 
 ```ts
 effect: (ctx) =>
@@ -295,7 +297,7 @@ interface AgentDomain extends AgentApi<unknown> {
 
 ### 提供商
 
-读取可用的提供商，或按 ID 查看单个提供商的元数据。
+读取可用的提供商，或按 ID 查看某个提供商的元数据。
 
 ```ts
 effect: (ctx) =>
@@ -310,7 +312,7 @@ effect: (ctx) =>
   }),
 ```
 
-提供商转换编辑提供商设置与源定义。编辑器的读取包含未激活的提供商，并暴露不可变定义；`models.update` 编辑源模型的自有副本。
+提供商转换用于编辑提供商设置和来源定义。编辑器读取的结果包含未激活的提供商，返回的定义不可变；`models.update` 编辑的是来源模型的一份独立副本。
 
 ```ts
 effect: (ctx) =>
@@ -326,7 +328,7 @@ effect: (ctx) =>
   }),
 ```
 
-用 `models.set` 替换源清单，然后在其捕获的定义发生变化后重载。
+使用 `models.set` 替换某个来源的模型清单，并在其捕获的定义发生变化后重新加载。
 
 ```ts
 effect: (ctx) =>
@@ -339,7 +341,7 @@ effect: (ctx) =>
   }),
 ```
 
-对于账户相关的发现，请将用于加载清单的连接作为 `sourceConnection` 传入。当选择了其他连接时，OpenCode 会排除该提供商，直到你的插件发布刷新后的清单。
+如需按账号进行发现，请把加载清单时使用的连接作为 `sourceConnection` 传入。当用户选中其他连接时，OpenCode 会排除该提供商，直到你的插件发布刷新后的清单。
 
 {/* prettier-ignore */}
 ```ts
@@ -351,7 +353,7 @@ yield* ctx.provider.transform((editor) => {
 })
 ```
 
-Schema：[`Provider.Info`](https://opencode.ai/v2/docs/api#schema-Provider.Info)，[`Model.Info`](https://opencode.ai/v2/docs/api#schema-Model.Info)。
+Schema：[`Provider.Info`](https://opencode.ai/v2/docs/api#schema-Provider.Info)、[`Model.Info`](https://opencode.ai/v2/docs/api#schema-Model.Info)。
 
 ```ts
 interface ProviderRecord {
@@ -381,7 +383,7 @@ interface ProviderDomain extends ProviderApi<unknown> {
 
 ### 模型
 
-读取可用模型与默认选择。
+读取可用模型和默认选择。
 
 ```ts
 effect: (ctx) =>
@@ -393,7 +395,7 @@ effect: (ctx) =>
   }),
 ```
 
-模型转换编辑完整的活跃提供商候选项集合。禁用的候选在所有转换完成前仍可编辑；`update` 只能在可用提供商下添加模型。
+模型转换编辑的是全部活跃提供商的候选模型集合。在所有转换完成之前，已禁用的候选模型仍然可以编辑；`update` 只能在可用的提供商下添加模型。
 
 ```ts
 effect: (ctx) =>
@@ -410,7 +412,7 @@ effect: (ctx) =>
   }),
 ```
 
-回调编辑原始的模型覆盖。OpenCode 提交结果时仅合并一次提供商默认值；未更改的读取会复用该结果。`editor.provider` 读取不可变的源定义（包括未激活的模板），而非模型转换的输出。
+回调编辑的是原始的模型覆盖值。OpenCode 提交结果时会合并一次提供商默认值，没有变化时的读取会复用这个结果。`editor.provider` 读取的是不可变的来源定义（包括未激活的模板），而不是模型转换的输出。
 
 ```ts
 effect: (ctx) =>
@@ -453,7 +455,7 @@ interface ModelDomain extends ModelApi<unknown> {
 
 ### 命令
 
-读取当前位置可用的命令。
+读取当前 Location 可用的命令。
 
 ```ts
 effect: (ctx) =>
@@ -464,7 +466,7 @@ effect: (ctx) =>
   }),
 ```
 
-当前的命令转换仅支持添加。执行器接收会话、提示附件与投递模式。
+目前命令转换只支持添加。执行函数会收到会话、提示词附件和投递模式。
 
 ```ts
 effect: (ctx) =>
@@ -488,8 +490,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Command.Info`](https://opencode.ai/v2/docs/api#schema-Command.Info)，
-[`Session.Inbox.Delivery`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.Delivery)。
+Schema：[`Command.Info`](https://opencode.ai/v2/docs/api#schema-Command.Info)、[`Session.Inbox.Delivery`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.Delivery)。
 
 ```ts
 interface CommandInvocation {
@@ -516,7 +517,7 @@ interface CommandDomain extends Pick<CommandApi<unknown>, "list"> {
 
 ### 集成
 
-读取集成，并在存在活跃凭据时解析该凭据。
+读取集成，并在存在活跃凭据时解析它。
 
 ```ts
 effect: (ctx) =>
@@ -534,7 +535,7 @@ effect: (ctx) =>
   }),
 ```
 
-使用密钥连接，或通过已连接的 API 驱动 OAuth 流程。
+使用密钥连接，或通过已连接的 API 完成一次 OAuth 授权流程。
 
 ```ts
 effect: (ctx) =>
@@ -561,7 +562,7 @@ effect: (ctx) =>
   }),
 ```
 
-转换集成与认证方式。OAuth 方式回调返回 Effect，并可获取有作用域的资源。
+转换集成及其认证方式。OAuth 方式的回调是 Effect，可以获取作用域内的资源。
 
 ```ts
 effect: (ctx) =>
@@ -585,8 +586,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Integration.Info`](https://opencode.ai/v2/docs/api#schema-Integration.Info)，[`Integration.Method`](https://opencode.ai/v2/docs/api#schema-Integration.Method)，
-[`Connection.Info`](https://opencode.ai/v2/docs/api#schema-Connection.Info)，[`Form.Answer`](https://opencode.ai/v2/docs/api#schema-Form.Answer)。
+Schema：[`Integration.Info`](https://opencode.ai/v2/docs/api#schema-Integration.Info)、[`Integration.Method`](https://opencode.ai/v2/docs/api#schema-Integration.Method)、[`Connection.Info`](https://opencode.ai/v2/docs/api#schema-Connection.Info)、[`Form.Answer`](https://opencode.ai/v2/docs/api#schema-Form.Answer)。
 
 ```ts
 type IntegrationOAuthAuthorization = {
@@ -641,7 +641,7 @@ effect: (ctx) =>
   }),
 ```
 
-插件仅通过转换管理 MCP 服务器。使用 `editor.set` 添加或替换服务器，`editor.update` 更改其配置，`editor.remove` 移除它。使用 `editor.list` 与 `editor.get` 检查配置。
+插件只能通过转换管理 MCP 服务器。使用 `editor.set` 添加或替换服务器，使用 `editor.update` 修改其配置，使用 `editor.remove` 移除服务器。使用 `editor.list` 和 `editor.get` 查看配置。
 
 ```ts
 effect: (ctx) =>
@@ -657,9 +657,9 @@ effect: (ctx) =>
   }),
 ```
 
-在转换中设置 `disabled: true` 可禁用服务器并断开连接，设置 `disabled: false` 可启用它并允许 OpenCode 连接。OpenCode 根据转换后的配置协调服务器生命周期。
+在转换中设置 `disabled: true` 可以禁用服务器并断开连接，设置 `disabled: false` 则会启用服务器并允许 OpenCode 连接。OpenCode 会根据转换后的配置协调服务器的生命周期。
 
-当转换所用的外部状态变化后，调用 `reload()` 以重新应用转换并协调服务器。
+当转换所依赖的外部状态发生变化后，调用 `reload()` 重新应用转换并协调服务器。
 
 ```ts
 effect: (ctx) =>
@@ -669,8 +669,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Mcp.Server`](https://opencode.ai/v2/docs/api#schema-Mcp.Server)，[`Mcp.LocalConfigEncoded`](https://opencode.ai/v2/docs/api#schema-Mcp.LocalConfigEncoded)，
-[`Mcp.RemoteConfigEncoded`](https://opencode.ai/v2/docs/api#schema-Mcp.RemoteConfigEncoded)。
+Schema：[`Mcp.Server`](https://opencode.ai/v2/docs/api#schema-Mcp.Server)、[`Mcp.LocalConfigEncoded`](https://opencode.ai/v2/docs/api#schema-Mcp.LocalConfigEncoded)、[`Mcp.RemoteConfigEncoded`](https://opencode.ai/v2/docs/api#schema-Mcp.RemoteConfigEncoded)。
 
 ```ts
 interface MCPEditor {
@@ -689,7 +688,7 @@ interface MCPDomain extends Pick<McpApi<unknown>, "list"> {
 
 ### 插件
 
-列出当前位置的活跃、失败与已解析的插件。
+列出当前 Location 下已激活、加载失败和已解析的插件。
 
 ```ts
 effect: (ctx) =>
@@ -700,7 +699,7 @@ effect: (ctx) =>
   }),
 ```
 
-当只关心活跃插件时，可在 Effect 管道中过滤 schema 值。
+如果只关心已激活的插件，可以在 Effect 管道中过滤这些 schema 值。
 
 ```ts
 effect: (ctx) =>
@@ -714,7 +713,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Plugin.Info`](https://opencode.ai/v2/docs/api#schema-Plugin.Info)，[`Plugin.Source`](https://opencode.ai/v2/docs/api#schema-Plugin.Source)。
+Schema：[`Plugin.Info`](https://opencode.ai/v2/docs/api#schema-Plugin.Info)、[`Plugin.Source`](https://opencode.ai/v2/docs/api#schema-Plugin.Source)。
 
 ```ts
 interface PluginApi<E = never> {
@@ -728,7 +727,7 @@ interface Context {
 
 ### 引用
 
-读取当前位置可用的引用。
+读取当前 Location 可用的引用。
 
 ```ts
 effect: (ctx) =>
@@ -739,7 +738,7 @@ effect: (ctx) =>
   }),
 ```
 
-添加或移除本地与 Git 引用，然后在外部状态变化后重载。`get(name)` 返回当前配置的来源；若该名称不存在则返回 `undefined`。
+添加或移除本地引用和 Git 引用，并在外部状态变化后重新加载。`get(name)` 返回当前配置的来源，名称不存在时返回 `undefined`。
 
 ```ts
 effect: (ctx) =>
@@ -755,8 +754,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Reference.Info`](https://opencode.ai/v2/docs/api#schema-Reference.Info)，[`Reference.LocalSource`](https://opencode.ai/v2/docs/api#schema-Reference.LocalSource)，
-[`Reference.GitSource`](https://opencode.ai/v2/docs/api#schema-Reference.GitSource)。
+Schema：[`Reference.Info`](https://opencode.ai/v2/docs/api#schema-Reference.Info)、[`Reference.LocalSource`](https://opencode.ai/v2/docs/api#schema-Reference.LocalSource)、[`Reference.GitSource`](https://opencode.ai/v2/docs/api#schema-Reference.GitSource)。
 
 ```ts
 interface ReferenceEditor {
@@ -774,7 +772,7 @@ interface ReferenceDomain extends ReferenceApi<unknown> {
 
 ### 会话
 
-创建或读取会话，然后选择后续工作所用的智能体与模型。
+创建或读取会话，然后选择后续工作要使用的 agent 和模型。
 
 ```ts
 effect: (ctx) =>
@@ -792,7 +790,7 @@ effect: (ctx) =>
   }),
 ```
 
-发送提示、瞬时生成请求、命令或合成消息。
+发送提示词、临时生成请求、命令或合成消息。
 
 ```ts
 effect: (ctx) =>
@@ -810,7 +808,7 @@ effect: (ctx) =>
   }),
 ```
 
-按页列出会话。要获取下一页，请将 `cursor.next` 作为 `cursor` 传回。游标会记住你的过滤条件，因此无需重复传入。
+分页列出会话。要获取下一页，请将 `cursor.next` 作为 `cursor` 传回。游标会记住你的筛选条件，因此无需重复传入。
 
 ```ts
 effect: (ctx) =>
@@ -822,7 +820,7 @@ effect: (ctx) =>
   }),
 ```
 
-使用 `remove` 删除临时会话。删除会停止活跃执行，并递归删除子会话。
+使用 `remove` 删除临时会话。删除会停止正在执行的任务，并递归删除子会话。
 
 ```ts
 effect: (ctx) =>
@@ -832,7 +830,7 @@ effect: (ctx) =>
   }),
 ```
 
-使用 `compact` 请求上下文压缩。它返回的是被接纳的收件箱条目，而非已完成的摘要；上下文压缩默认在下一个步骤边界运行。改为传入 `delivery: "queue"` 可保留队列顺序。
+使用 `compact` 请求压缩。它返回已接收的收件箱条目，而不是已完成的摘要；默认情况下压缩会在下一个步骤边界运行。传入 `delivery: "queue"` 可以改为保持队列顺序。
 
 ```ts
 effect: (ctx) =>
@@ -842,9 +840,21 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Session.Info`](https://opencode.ai/v2/docs/api#schema-Session.Info)，[`Model.Ref`](https://opencode.ai/v2/docs/api#schema-Model.Ref)，
-[`Session.Inbox.User`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.User)，
-[`Session.Inbox.Synthetic`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.Synthetic)。
+使用 `instructions.entry` 附加、列出或移除带键的会话指令条目。条目会在会话指令中渲染为 `<context key="...">` 块，更新或移除会在下一个步骤边界公布，不需要排入消息轮次。
+
+```ts
+effect: (ctx) =>
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: "Review" }).pipe(Effect.orDie)
+    yield* ctx.session.instructions.entry
+      .put({ sessionID: created.id, key: "deploy-target", value: "production" })
+      .pipe(Effect.orDie)
+    const entries = yield* ctx.session.instructions.entry.list({ sessionID: created.id }).pipe(Effect.orDie)
+    yield* ctx.session.instructions.entry.remove({ sessionID: created.id, key: "deploy-target" }).pipe(Effect.orDie)
+  }),
+```
+
+Schemas：[`Session.Info`](https://opencode.ai/v2/docs/api#schema-Session.Info)、[`Model.Ref`](https://opencode.ai/v2/docs/api#schema-Model.Ref)、[`Session.Inbox.User`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.User)、[`Session.Inbox.Synthetic`](https://opencode.ai/v2/docs/api#schema-Session.Inbox.Synthetic)、[`InstructionEntry.Info`](https://opencode.ai/v2/docs/api#schema-InstructionEntry.Info)。
 
 ```ts
 type SessionDomain = Pick<
@@ -865,12 +875,13 @@ type SessionDomain = Pick<
   | "move"
   | "wait"
   | "context"
+  | "instructions"
 >
 ```
 
-### 智能体技能
+### 技能
 
-读取当前位置的智能体技能。
+读取当前 Location 的技能。
 
 ```ts
 effect: (ctx) =>
@@ -881,7 +892,7 @@ effect: (ctx) =>
   }),
 ```
 
-转换并重载智能体技能。对带品牌标记的值请使用再导出的 Effect schema 构造器。`get(id)` 返回当前编辑器条目；若该技能不存在则返回 `undefined`。
+转换并重新加载技能。品牌类型（branded）的值请使用重新导出的 Effect schema 构造函数创建。`get(id)` 返回编辑器中的当前条目，技能不存在时返回 `undefined`。
 
 ```ts
 effect: (ctx) =>
@@ -922,7 +933,7 @@ interface SkillDomain extends SkillApi<unknown> {
 
 ### 存储
 
-存储、读取和删除作用域限定于插件 ID 的持久化 JSON 值。
+存储、读取和删除持久化的 JSON 值，这些值按插件 ID 隔离。
 
 ```ts
 effect: (ctx) =>
@@ -935,7 +946,7 @@ effect: (ctx) =>
   }),
 ```
 
-按前缀扫描键，支持游标分页。
+按前缀扫描键，并使用游标分页。
 
 ```ts
 effect: (ctx) =>
@@ -962,9 +973,9 @@ interface StorageDomain {
 
 ### 工具
 
-使用 Effect `Schema` 注册带类型的工具。执行器接收解码后的输入，并返回包含类型化输出、显示内容或元数据的 Effect。
+使用 Effect `Schema` 注册带类型的工具。执行函数接收解码后的输入，返回一个 Effect，其结果包含带类型的输出、展示内容或元数据。
 
-编辑器支持 `add`、`update` 与 `remove`。转换回调是同步的：不得返回 Effect 或 Promise。请在注册或重载前加载外部数据。OpenCode 会在全新编辑器上按注册顺序重放活跃的转换；对于相同的有效工具名称，后一个有效注册会覆盖前一个。
+编辑器支持 `add`、`update` 和 `remove`。转换回调是同步的，不能返回 Effect 或 Promise。请在注册或重新加载之前加载好外部数据。OpenCode 会在一个全新的编辑器上按注册顺序重放所有活跃的转换；对于同一个最终工具名，后注册的有效定义会覆盖先注册的定义。
 
 ```ts
 effect: (ctx) =>
@@ -991,9 +1002,11 @@ effect: (ctx) =>
   }),
 ```
 
-在修改回调捕获的源数据后调用 `yield* ctx.tool.reload()`。重载会按原顺序重放活跃的转换；它不会重新运行插件 effect。
+修改回调所捕获的源数据后，调用 `yield* ctx.tool.reload()`。重新加载会按原有顺序重放活跃的转换，但不会重新运行插件的 effect。
 
-工具的 `id` 包含其有效名称；当该 ID 不存在时 `get()` 返回 `undefined`。请使用有效工具名称调用 `update` 与 `remove`，包括其命名空间（上例中的 `acme_greeting`）。命名空间中的点以及工具名称中不支持的字符会变为 `_`。不存在的名称会被忽略；创建工具需要使用 `add` 并提供完整定义。更新会保留名称与命名空间。请赋值新的 schema 或选项以替换它们，而不是就地修改嵌套值。无效的更新会被记录，并保持先前的定义不变。
+Effect 工具接受与 Promise 工具相同的[自由格式输入声明](/zh/docs/develop/plugins#freeform-tool-input)。如果模型未声明支持该格式，工具会保留常规的对象输入。
+
+工具的 `id` 包含其有效名称，该 ID 不存在时 `get()` 返回 `undefined`。调用 `update` 和 `remove` 时，请使用包含命名空间的有效工具名（上例中为 `acme_greeting`）。命名空间中的点号会替换为 `_`。工具名只保留字母、数字、`_` 和 `-`，其他字符同样替换为 `_`。不存在的名称会被忽略；要创建工具，必须通过 `add` 提供完整定义。更新会保留名称和命名空间。要替换 schema 或选项，请直接赋予新值，不要修改嵌套的值。无效的更新会记录到日志，原有定义保持不变。
 
 {/* prettier-ignore */}
 ```ts
@@ -1005,14 +1018,13 @@ yield* ctx.tool.transform((editor) => {
 })
 ```
 
-更新与移除会与添加一起按顺序重放，包括在 MCP 目录刷新之后。
+更新和移除会与添加操作一起按顺序重放，MCP 工具目录刷新之后也是如此。
 
-`transform` 返回一个有作用域的注册。运行 `yield* registration.dispose` 可移除其转换并根据其余转换重建，从而显露出它曾覆盖的更早定义。释放是幂等的，关闭插件作用域也会释放其注册。
+`transform` 返回一个作用域内的注册项。执行 `yield* registration.dispose` 会移除该转换，并基于剩余的转换重新构建，从而恢复被它覆盖的较早定义。释放操作是幂等的，关闭插件作用域时也会释放其所有注册项。
 
-每个模型请求都会捕获工具快照。重载与释放影响的是未来的快照，而非已有请求已捕获的定义或执行器。闭包捕获可变插件数据的执行器仍会观察到该数据；若某个值必须与该定义绑定，请在转换内部捕获它。
+每次模型请求都会捕获一份工具快照。重新加载和释放只影响之后的快照，不影响已有请求已经捕获的定义或执行函数。如果执行函数闭包引用了可变的插件数据，它仍然会看到这些数据的变化；如果某个值必须与该定义绑定，请在转换内部捕获它。
 
-Schema：[`Tool.Content`](https://opencode.ai/v2/docs/api#schema-Tool.Content)，[`Tool.TextContent`](https://opencode.ai/v2/docs/api#schema-Tool.TextContent)，
-[`Tool.FileContent`](https://opencode.ai/v2/docs/api#schema-Tool.FileContent)。
+Schema：[`Tool.Content`](https://opencode.ai/v2/docs/api#schema-Tool.Content)、[`Tool.TextContent`](https://opencode.ai/v2/docs/api#schema-Tool.TextContent)、[`Tool.FileContent`](https://opencode.ai/v2/docs/api#schema-Tool.FileContent)。
 
 ```ts
 interface ToolEditor {
@@ -1049,7 +1061,7 @@ effect: (ctx) =>
   }),
 ```
 
-通过有作用域的转换注册位置作用域的提供商。与检测到的仓库类型匹配的提供商会被自动选中；使用 `editor.default.set` 可选择其他提供商。
+通过作用域内的转换注册一个限定于当前 Location 的 VCS 提供商。与检测到的仓库类型匹配的提供商会自动选中；如需选择其他提供商，请使用 `editor.default.set`。
 
 ```ts
 effect: (ctx) =>
@@ -1069,12 +1081,11 @@ effect: (ctx) =>
   }),
 ```
 
-提供商回调接收当前位置、工作副本根目录、规范项目根目录以及可选的仓库存储。差异回调还会接收所选模式、请求的上下文以及输出字节预算。仓库发现仍使用 OpenCode 内置的 Git 与 Mercurial 检测器。
+提供商回调会收到当前 Location、工作副本根目录、规范的项目根目录，以及可选的仓库存储。差异回调还会收到所选模式、请求的上下文行数和输出字节预算。仓库发现仍然使用 OpenCode 内置的 Git 和 Mercurial 检测器。
 
-提供商可以选择实现 `init(scope)` 以在 `scope.worktree` 中创建仓库。初始化按 ID 选择提供商（默认为 Git），而非按检测到的仓库类型。即使该位置尚无仓库，也应注册带 `init` 的提供商；OpenCode 在调用前会检查目录存在且不含仓库，然后重新发现项目。新的仓库格式仍需此回调之外的发现支持。
+提供商可以选择实现 `init(scope)`，用于在 `scope.worktree` 中创建仓库。初始化时按 ID 选择提供商（默认为 Git），而不是按检测到的仓库类型选择。即使当前 Location 还没有仓库，也可以注册带 `init` 的提供商；OpenCode 会在调用前确认目录存在且尚无仓库，调用后再重新发现项目。新的仓库格式除了这个回调之外，仍需要仓库发现机制的支持。
 
-Schema：[`Vcs.Info`](https://opencode.ai/v2/docs/api#schema-Vcs.Info)，[`Vcs.FileStatus`](https://opencode.ai/v2/docs/api#schema-Vcs.FileStatus)，
-[`FileDiff.Info`](https://opencode.ai/v2/docs/api#schema-FileDiff.Info)。
+Schema：[`Vcs.Info`](https://opencode.ai/v2/docs/api#schema-Vcs.Info)、[`Vcs.FileStatus`](https://opencode.ai/v2/docs/api#schema-Vcs.FileStatus)、[`FileDiff.Info`](https://opencode.ai/v2/docs/api#schema-FileDiff.Info)。
 
 ```ts
 interface VcsEditor {
@@ -1096,7 +1107,7 @@ interface VcsDefinition {
 }
 ```
 
-### 网络搜索
+### 网页搜索
 
 列出提供商，或通过所选提供商执行查询。
 
@@ -1112,7 +1123,7 @@ effect: (ctx) =>
   }),
 ```
 
-注册 Effect 执行器并选择默认提供商。将默认值设为 `false` 可禁用网络搜索。
+注册一个 Effect 执行函数并选择默认提供商。将默认值设为 `false` 可禁用网页搜索。
 
 ```ts
 effect: (ctx) =>
@@ -1130,8 +1141,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`WebSearch.Provider`](https://opencode.ai/v2/docs/api#schema-WebSearch.Provider)，
-[`WebSearch.Result`](https://opencode.ai/v2/docs/api#schema-WebSearch.Result)。
+Schema：[`WebSearch.Provider`](https://opencode.ai/v2/docs/api#schema-WebSearch.Provider)、[`WebSearch.Result`](https://opencode.ai/v2/docs/api#schema-WebSearch.Result)。
 
 ```ts
 interface WebSearchDefinition {
@@ -1156,7 +1166,7 @@ interface WebSearchDomain extends WebsearchApi<unknown> {
 
 ### 事件
 
-公开的服务端事件订阅是一个 Effect `Stream`。在插件作用域中分叉其消费者即可自动中断。
+公共服务器事件订阅是一个 Effect `Stream`。在插件作用域中 fork 它的消费者，即可在清理时自动中断。
 
 ```ts
 effect: (ctx) =>
@@ -1170,14 +1180,13 @@ effect: (ctx) =>
   }),
 ```
 
-使用 Stream 算子选择并处理事件类型。
+传入 `types` 可以只接收需要的事件类型。Stream 的类型会相应收窄，因此无需类型守卫。
 
 ```ts
 effect: (ctx) =>
   Effect.gen(function* () {
     const event = ctx.event
-    yield* event.subscribe().pipe(
-      Stream.filter((item) => item.type === "config.updated"),
+    yield* event.subscribe({ types: ["config.updated"] }).pipe(
       Stream.runForEach(() => Effect.logInfo("configuration changed")),
       Effect.forkScoped,
     )
@@ -1187,19 +1196,18 @@ effect: (ctx) =>
 Schema：[`V2EventEncoded`](https://opencode.ai/v2/docs/api#schema-V2EventEncoded)。
 
 ```ts
-type EventSubscribeOutput = OpenCodeEvent
-type EventSubscribeOperation<E = never> = () => Stream.Stream<EventSubscribeOutput, E>
+type EventType = Exclude<OpenCodeEvent["type"], "server.connected">
 
-interface EventApi<E = never> {
-  readonly subscribe: EventSubscribeOperation<E>
+interface EventDomain {
+  readonly subscribe: <Type extends EventType = EventType>(input?: {
+    readonly types?: ReadonlyArray<Type>
+  }) => Stream.Stream<Extract<OpenCodeEvent, { type: Type }>, unknown>
 }
-
-interface EventDomain extends Pick<EventApi<unknown>, "subscribe"> {}
 ```
 
 ## 钩子
 
-钩子拦截实时操作。多个插件可以注册同一个钩子；OpenCode 按插件顺序运行它们，因此后注册的钩子能看到先前的更改。注册在插件作用域内保持活跃。
+钩子用于拦截正在进行的操作。多个插件可以注册同一个钩子；OpenCode 按插件顺序运行它们，后面的钩子能看到前面钩子所做的修改。注册在插件作用域存续期间一直有效。
 
 ```ts
 effect: (ctx) =>
@@ -1211,7 +1219,7 @@ effect: (ctx) =>
 
 ### 会话
 
-在模型派发前立即修改组装好的系统指令、消息或工具。`context` 针对智能体循环运行；`compaction`、`generate` 与 `title` 针对相应的辅助请求运行。`compaction` 与 `title` 接受一个 `result`，用于跳过模型调用。
+在模型分派前修改已组装的系统指令、消息或工具。`context` 在 agent 循环中运行；`compaction`、`generate` 和 `title` 则在对应的辅助请求中运行。`compaction` 和 `title` 接受 `result`，设置后会跳过模型调用。
 
 ```ts
 effect: (ctx) =>
@@ -1231,7 +1239,11 @@ effect: (ctx) =>
   }),
 ```
 
-修改模型请求设置，并可选择将钩子限定于某个提供商。该事件携带与下述 HTTP 钩子相同的 `kind`。
+`context`、`compaction` 和 `generate` 钩子中的消息会携带其存储消息的 `metadata`（只读，例如 `prompt` 钩子设置的内容）。它不会发送给模型。
+
+存放 OpenCode 指令的 `system` 部分还会在 `metadata.experimental.instructions` 中以 `{ key, text }` 列出每个来源，例如 `core/date` 或 `core/environment`，以便钩子区分来源。该列表是副本：编辑该部分的 `text` 不会更新它。这是实验性功能，可能会变化。
+
+修改模型请求设置，还可以把钩子限定于某个提供商。事件携带的 `kind` 与下文的 HTTP 钩子相同。
 
 ```ts
 effect: (ctx) =>
@@ -1245,7 +1257,7 @@ effect: (ctx) =>
   }),
 ```
 
-修改原生提供商请求或响应。其请求/响应体是一次性流；在读取前请先克隆或替换该 body。两个钩子都会针对会话发出的每个请求运行；`event.kind` 为 `"primary"`、`"compaction"`、`"title"` 或 `"generate"`，取决于由哪条流程发出。
+修改原生的提供商请求或响应。它们的请求体是一次性流；读取前请克隆或替换请求体。会话发出的每个请求都会触发这两个钩子；`event.kind` 取决于发出请求的流程，可能是 `"primary"`、`"compaction"`、`"title"` 或 `"generate"`。
 
 ```ts
 effect: (ctx) =>
@@ -1268,7 +1280,7 @@ effect: (ctx) =>
   }),
 ```
 
-通过 WebSocket 流式传输的提供商每个会话复用一个连接，因此 HTTP 钩子看不到该流量。实验性的 `experimental.ws.handshake` 钩子在每个模型调用中、连接被选中之前运行一次，并暴露连接的 `url` 与 `headers`；修改其中任一项都会重新打开套接字。对于 WebSocket 路由回退到的任何请求，HTTP 钩子仍会运行。
+通过 WebSocket 流式传输的提供商会在每个会话中复用同一个连接，因此 HTTP 钩子看不到这部分流量。实验性的 `experimental.ws.handshake` 钩子会在每次模型调用时、选定连接之前运行一次，并提供连接的 `url` 和 `headers`；修改其中任何一项都会重新打开 socket。如果 WebSocket 路由回退为 HTTP 请求，HTTP 钩子仍会对这些请求运行。
 
 ```ts
 effect: (ctx) =>
@@ -1285,7 +1297,7 @@ effect: (ctx) =>
   }),
 ```
 
-`experimental.ws.send` 与 `experimental.ws.receive` 暴露帧本身：`send` 在提供商驱动构建出站帧后运行，`receive` 在每个入站帧被驱动观察到之前运行。钩子返回时 `frame` 中的内容即为实际发送到线路或传递给驱动的内容；OpenCode 不对其进行校验。
+`experimental.ws.send` 和 `experimental.ws.receive` 会直接提供帧本身：`send` 在提供商驱动程序构建出站帧之后运行，`receive` 在驱动程序处理每个入站帧之前运行。钩子返回时 `frame` 中的内容，就是实际发送出去或交给驱动程序的内容；OpenCode 不会校验它。
 
 ```ts
 effect: (ctx) =>
@@ -1303,7 +1315,7 @@ effect: (ctx) =>
   }),
 ```
 
-覆盖提供商失败的重试决策，或替换其毫秒级延迟。该钩子在 OpenCode 对失败分类并提出其策略之后、任何重试被调度之前运行。它不暴露 OpenCode 内部如何执行下一次尝试。
+针对提供商故障覆盖重试决策，或替换以毫秒为单位的延迟。该钩子在 OpenCode 对故障分类并给出重试策略之后、安排任何重试之前运行。它不会透露 OpenCode 内部如何执行下一次尝试。
 
 ```ts
 effect: (ctx) =>
@@ -1324,7 +1336,7 @@ effect: (ctx) =>
   }),
 ```
 
-初始的 `decision` 是 OpenCode 的策略，因此钩子可以使原本终止性的提供商失败变为可重试，或否决已提议的重试。多个钩子按注册顺序运行，后运行的钩子能看到当前决策。内置的最大尝试次数仍是硬性上限。`attempt` 是被提议的实际尝试次数；初始请求为尝试 `1`，因此第一次重试为尝试 `2`。无效延迟（`NaN`、无穷大或负值）会回退到计算出的延迟。上下文溢出恢复仍然独立处理，因为它通过上下文压缩对话来替代重试同一请求。
+初始的 `decision` 就是 OpenCode 的策略，因此钩子既可以让通常不会重试的提供商故障变为可重试，也可以否决拟定的重试。多个钩子按注册顺序运行，后面的钩子能看到当前的决策。内置的最大尝试次数仍是硬性上限。`attempt` 是拟进行的实际尝试序号：初始请求是第 `1` 次尝试，因此第一次重试是第 `2` 次尝试。无效的延迟（`NaN`、无穷大或负值）会回退到计算出的延迟。上下文溢出的恢复机制与此无关，因为它会压缩对话，而不是重试同一个请求。
 
 #### 参考
 
@@ -1361,7 +1373,7 @@ interface SessionHookDomain {
 
 ### Shell
 
-在执行前修改 shell 命令、工作目录、超时、可执行文件或环境变量。
+在执行之前修改 shell 命令、工作目录、超时时间、可执行文件或环境变量。
 
 ```ts
 effect: (ctx) =>
@@ -1399,7 +1411,7 @@ interface ShellHookDomain {
 
 ### 工具
 
-before 钩子可以替换输入，或以 `Tool.Error` 失败。
+前置钩子可以替换输入，或以 `Tool.Error` 失败。
 
 ```ts
 effect: (ctx) =>
@@ -1413,7 +1425,7 @@ effect: (ctx) =>
   }),
 ```
 
-after 钩子可以检查或替换成功结果与失败。
+后置钩子可以检查或替换成功结果和失败结果。
 
 ```ts
 effect: (ctx) =>
@@ -1446,7 +1458,7 @@ interface ToolHookDomain {
 }
 ```
 
-共享的注册类型说明了哪些操作需要插件作用域。
+下面的共享注册类型说明了哪些操作需要插件作用域。
 
 ```ts
 interface Registration {
@@ -1463,7 +1475,7 @@ type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Regi
 
 ## 发布
 
-包插件使用与本地 Effect 插件相同的默认导出。从主入口导出 Effect 实现，并将 `effect` 声明为 `peerDependency`。在 `devDependencies` 下固定 `@opencode/plugin` 所使用的版本，使开发环境只安装一份副本。
+以包形式发布的插件使用与本地 Effect 插件相同的默认导出。从主入口导出 Effect 实现，并将 `effect` 声明为 `peerDependency`。在 `devDependencies` 中固定 `@opencode/plugin` 所用的版本，让开发环境只安装一份副本。
 
 ```json title="package.json"
 {
@@ -1485,12 +1497,12 @@ type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Regi
 }
 ```
 
-OpenCode 会将 `effect`、导出的 `effect/*` 子路径以及 `@opencode/plugin` 的导入（包括来自插件 `node_modules` 中依赖的导入）重定向到宿主的运行时实例，使 fiber、日志记录器与 `Schema` 解析器共享同一份运行时副本。
+OpenCode 会把对 `effect`、其导出的 `effect/*` 子路径以及 `@opencode/plugin` 的导入（包括插件 `node_modules` 中依赖的导入）重定向到宿主的运行时实例，让 fiber、日志记录器和 `Schema` 解析器共享同一份运行时副本。
 
-- 不要将 `effect` 打包进已发布的插件产物。如果使用打包器构建，请将 `effect` 与 `effect/*` 标记为 external。
-- 插件及其 `node_modules` 依赖始终针对宿主 OpenCode 版本的 `effect` 实例执行。请使用与目标 OpenCode 版本兼容的 `effect` API 与模块路径；基于另一个 `effect` 主版本（如 Effect 3）构建的依赖同样会收到宿主的 `effect`，且不受支持。
-- 仅提供公开的 `effect` 子路径。导入 Effect 私有 `internal` 模块的插件会加载失败，并报出标明该路径的错误。
-- 编译后的 OpenCode 二进制文件不包含 Effect 的 HTTP API 文档页面所使用的 Scalar 与 Swagger UI 资源；从插件提供这些页面会显示提示信息。
+- 不要把 `effect` 打包进发布的插件产物。如果使用打包工具构建，请将 `effect` 和 `effect/*` 标记为 external。
+- 插件及其 `node_modules` 依赖始终使用宿主 OpenCode 版本的 `effect` 实例运行。请使用与目标 OpenCode 版本兼容的 `effect` API 和模块路径；基于其他 `effect` 主版本（例如 Effect 3）构建的依赖同样会拿到宿主的 `effect`，因此不受支持。
+- 只提供公开的 `effect` 子路径。如果插件导入了 Effect 私有的 `internal` 模块，加载会失败，错误信息会指出该路径。
+- 编译后的 OpenCode 二进制文件不包含 Effect HTTP API 文档页面所用的 Scalar 和 Swagger UI 资源；从插件提供这些页面时，只会显示一条提示。
 
 包入口导出带有 `effect` 函数的 `Plugin.define`。
 
@@ -1508,8 +1520,9 @@ export default Plugin.define({
 })
 ```
 
-请使用与目标 OpenCode 版本兼容的版本，并测试已安装的包，而不仅仅是工作区链接的副本。
+请使用与目标 OpenCode 版本兼容的依赖版本，并测试实际安装后的包，而不只是测试通过工作区链接的副本。
 
 ```sh
 bun pm pack
 bun add ./opencode-acme-effect-plugin-1.0.0.tgz
+```

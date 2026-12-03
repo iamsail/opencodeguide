@@ -6,9 +6,9 @@ export const metadata = {
   },
 }
 
-在 `opencode.json(c)` 中配置的、暴露 TUI 组件的插件，会由 CLI 自动加载。要了解如何构建插件，请参阅[构建插件](/zh/docs/develop/plugins)。你无需将同一软件包再添加到 `cli.json`。CLI 从已连接的 OpenCode 服务器获取当前插件列表，因此当服务器为远程时同样适用。
+在 `opencode.json(c)` 中配置且提供 TUI 组件的插件会由 CLI 自动加载。如需了解如何开发插件，请参阅[构建插件](/zh/docs/develop/plugins)。你无需在 `cli.json` 中重复添加同一个包。CLI 会从已连接的 OpenCode 服务器获取当前启用的插件列表，因此服务器在远程时同样适用。
 
-使用 `cli.json` 配置仅用于 CLI 的插件。这些插件在本地终端中运行，当 CLI 连接到远程服务器时仍保持激活：
+仅用于 CLI 的插件请配置在 `cli.json` 中。这类插件在本地终端中运行，即使 CLI 连接到远程服务器也会保持启用：
 
 ```json title="cli.json"
 {
@@ -25,7 +25,7 @@ export const metadata = {
 }
 ```
 
-条目按顺序处理。在 ID 或通配符前加 `-` 可禁用匹配的插件：
+条目按顺序处理。在 ID 或通配符前加上 `-` 可禁用匹配的插件：
 
 ```json title="cli.json"
 {
@@ -48,7 +48,7 @@ export const metadata = {
 }
 ```
 
-OpenCode 还会在全局配置目录和项目的 `.opencode` 目录下发现插件。每个插件采用与已发布软件包相同的目录结构，服务端与 TUI 入口文件放在一起。
+OpenCode 还会在全局配置目录和项目的 `.opencode` 目录中查找插件。每个插件的目录结构与已发布的包相同，服务器入口和 TUI 入口放在一起。
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
@@ -57,4 +57,4 @@ OpenCode 还会在全局配置目录和项目的 `.opencode` 目录下发现插�
 <project>/.opencode/plugins/status/tui.ts
 ```
 
-发现的插件可直接导入 `@opencode/plugin/tui`；OpenCode 会在运行时解析该软件包。示例请参阅[构建 CLI 插件](/zh/docs/develop/plugins/cli)。
+通过这种方式发现的插件可以直接导入 `@opencode/plugin/tui`，OpenCode 会在运行时解析该包。示例请参阅[构建 TUI 插件](/zh/docs/develop/plugins/cli)。

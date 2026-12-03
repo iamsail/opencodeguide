@@ -9,39 +9,39 @@ export const metadata = {
   },
 }
 
-OpenCode 是一款开源 AI 编码智能体（agent）。你可以通过终端界面、桌面应用或 Web 应用使用它。
+OpenCode 是一款开源编程 agent，可通过终端界面、桌面应用或 Web 应用使用。
 
 
 ## CLI
 
 <CodeTabs id="install" label="Install method" tabs='[{"label":"curl","code":"curl -fsSL https://opencode.ai/v2/install | bash"},{"label":"homebrew","code":"brew install anomalyco/tap/opencode-v2"},{"label":"npm","code":"npm install -g @opencode/cli"},{"label":"bun","code":"bun install -g --trust @opencode/cli"},{"label":"pnpm","code":"pnpm add -g --allow-build=@opencode/cli @opencode/cli"},{"label":"yarn","code":"yarn global add @opencode/cli"},{"label":"vite+","code":"vp install -g @opencode/cli"},{"label":"aur","code":"paru -S opencode-beta"},{"label":"mise","code":"mise use -g opencode"}]' />
 
-npm 包会通过 postinstall 脚本为你所用的平台选择对应的原生 `opencode` 二进制文件。Bun 与 pnpm 命令显式允许运行该必需脚本；Vite+ 无需附加标志。mise 命令需要 mise 2026.10.9 或更高版本；较早版本会安装 OpenCode 1。
+npm 包通过 postinstall 脚本选取适用于你当前平台的原生 `opencode` 二进制文件。上面的 Bun 和 pnpm 命令已明确允许该脚本运行，Vite+ 则无需额外参数。请使用 mise 2026.10.9 或更高版本，否则会装上 OpenCode 1。
 
 不支持 Windows 包管理器。
 
 
 下载适用于你平台的独立 CLI 二进制文件。
 
-- **macOS:** [Apple 芯片](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-arm64.zip) · [Intel](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64.zip) · [Intel (基线版)](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64-baseline.zip)
-- **Windows:** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-arm64.zip) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip) · [x64 (基线版)](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64-baseline.zip)
-- **Linux (glibc):** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64.tar.gz) · [x64 (基线版)](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline.tar.gz)
-- **Linux (musl):** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64-musl.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-musl.tar.gz) · [x64 (基线版)](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline-musl.tar.gz)
+- **macOS：** [Apple 芯片](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-arm64.zip) · [Intel](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64.zip) · [Intel（baseline）](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64-baseline.zip)
+- **Windows：** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-arm64.zip) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip) · [x64（baseline）](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64-baseline.zip)
+- **Linux（glibc）：** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64.tar.gz) · [x64（baseline）](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline.tar.gz)
+- **Linux（musl）：** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64-musl.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-musl.tar.gz) · [x64（baseline）](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline-musl.tar.gz)
 
-## 桌面版
+## 桌面应用
 
 下载适用于你平台的最新 OpenCode Desktop 版本。
 
-- **macOS:** [Apple 芯片](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
-- **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
-- **Linux (.deb):** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb)
-- **Linux (.rpm):** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.rpm) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-aarch64.rpm)
-- **Linux (AppImage):** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.AppImage) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.AppImage)
+- **macOS：** [Apple 芯片](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
+- **Windows：** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
+- **Linux（.deb）：** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb)
+- **Linux（.rpm）：** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.rpm) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-aarch64.rpm)
+- **Linux（AppImage）：** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-x86_64.AppImage) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.AppImage)
 
 
-## 网页版
+## Web
 
-使用 `opencode pair` 命令访问 OpenCode 网页界面。
+使用 `opencode pair` 命令访问 OpenCode Web 界面。
 
 ```bash
 $ opencode pair
@@ -53,28 +53,33 @@ $ opencode pair
 
 ## Docker
 
-Docker 镜像使用带版本号的标签，例如 `ghcr.io/anomalyco/opencode:2.0.0`。
+Docker 镜像使用带版本号的标签，例如 `ghcr.io/anomalyco/opencode:2.0.0`。要在容器中运行服务器，请参阅 [Docker](/zh/docs/cli/web#docker)。
 
 ---
 
-## 连接
+## 连接提供商
 
-OpenCode 内置支持众多 LLM 提供商。你可以直接[在 TUI 中](/zh/docs/cli/providers)使用 `/connect` 进行连接。
+OpenCode 内置了对多家 LLM 提供商的支持。你可以在 TUI 中通过 `/connect` [直接连接提供商](/zh/docs/cli/providers)。
 
-参见[提供商](/zh/docs/providers)以配置自定义提供商。
+要添加自定义提供商，请参阅[提供商](/zh/docs/providers)。
 
-如果你想便捷地使用所有最佳编码模型，可以试试 [OpenCode Console](/zh/docs/console)。
+如果你想轻松用上优质的编程模型，可以试试
+[OpenCode 控制台](/zh/docs/console)。
 
-你也可以试试 [OpenCode Go](/zh/docs/console/go)——一项每月 $10 的订阅计划，可让你使用最佳编码模型。
+你也可以订阅 [OpenCode Go](/zh/docs/console/go)，每月 $10 即可使用优质的编程模型。
 
 ---
 
 ## 自定义
 
-你可以通过编辑 [OpenCode 配置](/zh/docs/config)、[加载插件](/zh/docs/configure/plugins)、[连接 MCP 服务器](/zh/docs/configure/mcp-servers)或[创建命令](/zh/docs/configure/commands)来打造专属你的 OpenCode。有关终端界面的主题与快捷键，请参阅 [CLI 设置](/zh/docs/cli/config)。
+你可以编辑 [OpenCode 配置](/zh/docs/config)、[加载插件](/zh/docs/configure/plugins)、[连接 MCP
+服务器](/zh/docs/configure/mcp-servers)或[创建命令](/zh/docs/configure/commands)，让 OpenCode 更符合你的使用习惯。有关终端界面的主题和快捷键，请参阅 [CLI
+设置](/zh/docs/cli/config)。
 
 ---
 
 ## 学习
 
-如果你想系统深入地学习 OpenCode，Boot.dev 与我们团队合作编写了出色的[使用 OpenCode 进行 AI 编码](https://www.boot.dev/courses/learn-ai-coding)课程。课程中的所有内容均可免费阅读和观看，但部分互动功能可能需要付费。
+想深入学习 OpenCode，可以看看 Boot.dev 在我们团队的协助下制作的优质课程
+[AI Coding with
+OpenCode](https://www.boot.dev/courses/learn-ai-coding)。课程内容均可免费阅读和观看，部分互动功能可能需要付费。

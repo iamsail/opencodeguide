@@ -1,11 +1,8 @@
 export const metadata = {
-  title: 'Agent Configuration',
-  description: 'Reference documentation for configuring agents in OpenCode. Covers permissions, tools, overrides, and agent-specific settings.',
-  keywords: [
-    'opencode agent configuration',
-    'agent permissions',
-    'opencode tools',
-  ],
+  title: 'Agent Configuration Reference',
+  description:
+    'Configure OpenCode v2 agents: Markdown files or the agents map, modes, models with variants, permissions rules, built-in overrides, and the v1 fields to stop using.',
+  keywords: ['opencode agent configuration', 'agent permissions', 'opencode subagent'],
   alternates: {
     canonical: '/en/docs/configure/agents',
     languages: {
@@ -16,147 +13,129 @@ export const metadata = {
 
 # Agent Configuration
 
-This page documents **all supported agent configuration options** in OpenCode.
+An agent bundles a system prompt, a model preference, permissions, and a mode. V2 keeps agents under the plural
+`agents` key and uses an ordered `permissions` list — the v1 `agent` / `permission` / `tools` shape is no longer read.
 
-Agent configuration controls:
-- Tool availability
-- Skill access
-- Permission boundaries
-- Agent-specific overrides
-
-This is a **reference page**. For conceptual guidance, see:
-- [Opencode Agents Guide](/en/opencode-agents)
+For concepts and when to use subagents, see [OpenCode agents](/en/opencode-agents).
 
 ---
 
-## Configuration locations
+## Where agents live
 
-Agent configuration can appear in two places:
+```text
+~/.config/opencode/agents/<name>.md   # global
+.opencode/agents/<name>.md            # project
+```
 
-### 1. Built-in agents
+OpenCode discovers project `.opencode` directories from the current directory up to the filesystem root. A nested path
+becomes part of the agent ID:
 
-Configured in `opencode.json`:
+```text
+.opencode/agents/team/reviewer.md  →  team/reviewer
+```
 
-```json
+Add a string `name` field to the frontmatter to set the ID explicitly instead of deriving it from the path. Any
+`agents.<id>` entry in config must use that same ID to merge with the file.
+
+---
+
+## Markdown agent
+
+```md title=".opencode/agents/reviewer.md"
+---
+description: Reviews changes for correctness and regressions
+mode: subagent
+model: anthropic/claude-sonnet-5-5#high
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+---
+
+Review the current changes. List findings in severity order with file and line references.
+```
+
+The body becomes the agent's system prompt. Ask the primary agent to use it:
+
+```text
+Use the reviewer subagent to review my current changes.
+```
+
+---
+
+## JSONC agent
+
+The same agent in config:
+
+```jsonc title="opencode.jsonc"
 {
-  "agent": {
-    "<agent-name>": {
-      // agent configuration
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "reviewer": {
+      "description": "Reviews current changes",
+      "mode": "subagent",
+      "system": "Report findings in severity order.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
     }
   }
 }
 ```
 
-### 2. Custom agents
-
-Defined using YAML frontmatter in agent files:
-
-```yaml
----
-# agent configuration
----
-```
+Use `system` only in JSONC. In a Markdown agent the body is the system prompt.
 
 ---
 
-## permission
+## Modes
 
-Controls what an agent is allowed to access.
+| Mode | Behavior |
+| :--- | :--- |
+| `primary` | The main agent for a session. Default for a new custom agent. |
+| `subagent` | Runs only in a child session through the `subagent` tool. |
+| `all` | Can run as either. |
 
-### Schema
+Subagents run in fresh child contexts, always in the background, and report back when idle. The parent's `subagent`
+permission controls which agents it may launch; the child uses its own permissions.
 
-```json
-permission:
-  <resource-type>:
-    <pattern>: allow | deny | ask
-```
+Set the default primary agent:
 
-### Supported resource types
-
-<div className="my-6 w-full overflow-y-auto"><table className="w-full border-collapse"><thead><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Resource</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Description</th></tr></thead><tbody><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">skill</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">Agent skills</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">tool</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">Tools (including MCP tools)</td></tr></tbody></table></div>
-
-> Unknown resource types are ignored.
-
----
-
-### Patterns
-
-Patterns are matched by name and support wildcards.
-
-<div className="my-6 w-full overflow-y-auto"><table className="w-full border-collapse"><thead><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Pattern</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Matches</th></tr></thead><tbody><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">&#42;</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">All resources</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">internal-&#42;</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm"><code className="text-sm">internal-docs</code>, <code className="text-sm">internal-tools</code></td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">review-&#42;</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm"><code className="text-sm">review-code</code>, <code className="text-sm">review-security</code></td></tr></tbody></table></div>
-
----
-
-### Values
-
-<div className="my-6 w-full overflow-y-auto"><table className="w-full border-collapse"><thead><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Value</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Behavior</th></tr></thead><tbody><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">allow</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">Resource is immediately available</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">deny</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">Resource is hidden and inaccessible</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm font-mono">ask</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800 text-sm">User approval required before access</td></tr></tbody></table></div>
-
----
-
-### Example
-
-```yaml
-permission:
-  skill:
-    "*": allow
-    "internal-*": deny
-  tool:
-    "browser": ask
-```
-
----
-
-## tools
-
-Enables or disables tools for the agent.
-
-### Schema
-
-```json
-tools:
-  <tool-name>: true | false
-```
-
-If a tool is set to `false`, it is completely disabled and hidden.
-
----
-
-### Example
-
-```yaml
-tools:
-  skill: true
-  browser: false
-```
-
----
-
-## Overrides and precedence
-
-Configuration is merged in the following order (lowest → highest priority):
-
-1. Global configuration
-2. Built-in agent configuration
-3. Custom agent configuration
-
-Higher-priority settings override lower ones.
-
----
-
-## Built-in agent override example
-
-```json
+```jsonc
 {
-  "agent": {
-    "plan": {
-      "permission": {
-        "skill": {
-          "internal-*": "allow"
-        }
-      },
-      "tools": {
-        "skill": true
-      }
+  "default_agent": "writer",
+  "agents": {
+    "writer": { "mode": "primary" }
+  }
+}
+```
+
+The selected agent must exist, be visible, and support primary use; otherwise OpenCode falls back to `build`.
+
+---
+
+## Built-in agents
+
+| Agent | Mode | Purpose |
+| :--- | :--- | :--- |
+| `build` | primary | Default coding agent; broad tool access, sensitive env reads ask |
+| `plan` | primary | Explores and plans without editing project files |
+| `general` | subagent | Research and multi-step work; cannot launch more subagents |
+| `explore` | subagent | Searches and reads code or web sources |
+
+`compaction`, `title`, and `summary` are hidden maintenance agents. V2 has no `scout` agent. Override a built-in by using
+its ID:
+
+```jsonc
+{
+  "agents": {
+    "build": {
+      "permissions": [
+        { "action": "shell", "resource": "git push *", "effect": "ask" }
+      ]
     }
   }
 }
@@ -164,46 +143,109 @@ Higher-priority settings override lower ones.
 
 ---
 
-## Custom agent example
+## Options
 
-```yaml
----
-permission:
-  skill:
-    "documents-*": allow
-    "experimental-*": ask
-tools:
-  skill: true
----
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `description` | string | Shown to the model when it picks a subagent — write it for selection |
+| `mode` | `primary` / `subagent` / `all` | Defaults to `primary` for new agents |
+| `model` | `provider/model` or `provider/model#variant` | Subagents inherit the parent model when omitted |
+| `system` | string | JSONC only; replaces the provider base prompt for this agent |
+| `permissions` | list | Ordered rules, see below |
+| `steps` | positive integer | Max model steps; on the last step tools are removed and the model summarizes |
+| `hidden` | boolean | Removes the agent from listings and the subagent catalog; not a security boundary |
+| `color` | hex string | UI color, e.g. `#ff6b6b` |
+| `disabled` | boolean | Removes the agent at that point in config loading |
+| `request` | object | Header/body overlays; V2 preserves but does not yet send them — configure providers instead |
+
+Expanded model form is also accepted:
+
+```jsonc
+{
+  "agents": {
+    "reviewer": {
+      "model": { "providerID": "anthropic", "model": "claude-sonnet-5-5", "variant": "high" }
+    }
+  }
+}
 ```
 
 ---
 
-## Disable all skills for an agent
+## Permissions
 
-To prevent an agent from using skills entirely:
+`permissions` is an ordered list of `{ action, resource, effect }` rules. **The last matching rule wins**, so put broad
+rules first and exceptions after.
 
-```yaml
-tools:
-  skill: false
+```jsonc
+{
+  "agents": {
+    "reviewer": {
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "src/**", "effect": "allow" }
+      ]
+    }
+  }
+}
 ```
 
-When disabled, skills are omitted from the agent’s tool list.
+| Field | Meaning |
+| :--- | :--- |
+| `action` | Tool or permission action; wildcards allowed |
+| `resource` | Path, command, agent ID, or other value; wildcards allowed |
+| `effect` | `allow`, `ask`, or `deny` |
+
+Common actions:
+
+| Action | Covers |
+| :--- | :--- |
+| `shell` | Shell commands |
+| `edit` | Edit, write, and patch tools |
+| `subagent` | Child agents |
+| `read`, `glob`, `grep` | Local discovery tools |
+| `webfetch`, `websearch` | Web tools |
+| `skill` | Skill loading |
+
+`read`, `edit`, and `external_directory` resources expand `~` and `$HOME`; shell resources stay raw command text.
 
 ---
 
-## Notes and constraints
+## Merging and precedence
 
-* Permission patterns are evaluated per resource type
-* `deny` always hides a resource
-* Tool disablement overrides permission rules
-* Unknown fields are ignored
-* Invalid patterns are skipped silently
+Definitions merge in configuration order: later scalar values replace earlier ones, request maps merge by key, and
+permission rules append.
+
+```jsonc
+{
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ],
+  "agents": {
+    "build": {
+      "permissions": [
+        { "action": "shell", "resource": "git status", "effect": "allow" }
+      ]
+    }
+  }
+}
+```
+
+Global `permissions` apply before agent-specific rules, so the agent can refine them.
 
 ---
 
-## Related references
+## Stop using v1 fields
 
-* [Agent Skills Configuration](/en/docs/configure/agent-skills)
-* [MCP Configuration](/en/docs/configure/mcp-servers)
-* [Permissions Overview](/en/docs/configure/permissions)
+Do not use legacy top-level fields in new V2 agents: `temperature`, `top_p`, `prompt`, `permission` (singular),
+`tools`, `disable`, `maxSteps`. They are deprecated and V1 files that still use them are read through a compatibility
+path. Configure `request.body` / `request.headers` on the provider, model, or variant instead.
+
+---
+
+## Related guides
+
+- [OpenCode agents overview](/en/opencode-agents)
+- [Agent skills](/en/opencode-skills)
+- [MCP configuration](/en/mcp-configuration)
+- [CLI commands](/en/cli-commands)

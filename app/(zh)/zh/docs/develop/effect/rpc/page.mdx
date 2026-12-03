@@ -6,11 +6,11 @@ export const metadata = {
   },
 }
 
-Effect 插件可以暴露返回带类型 Effect 与 Stream 的方法和事件。
+Effect 插件可以对外提供方法和事件，其返回值为带类型的 Effect 和 Stream。
 
 ## 定义
 
-使用 `Rpc.define` 配合 Effect Schema 来定义 RPC。
+使用 `Rpc.define` 和 Effect Schema 定义 RPC。
 
 ```ts title="src/rpc.ts"
 import { Rpc } from "@opencode/plugin/rpc"
@@ -37,17 +37,17 @@ export const Acme = Rpc.define({
 
 ### 校验
 
-Effect Schema 会对值进行校验，并推断出它们的 TypeScript 类型。
+Effect Schema 负责校验值，并推断出对应的 TypeScript 类型。
 
 ```ts
 input: Schema.Struct({ query: Schema.String })
 ```
 
-同时支持 JSON Schema 和 Standard Schema。
+同样支持 JSON Schema 和 Standard Schema。
 
 ### 输入与输出
 
-用 `input` 表示方法参数，用 `output` 表示其返回值。若没有值，可省略其中之一。
+`input` 定义方法的参数，`output` 定义方法的返回值，两项均为必填。没有输入或输出数据时，对应的 schema 用 `Schema.Struct({})`：不接收参数时传入 `{}`，不提供输出数据时返回 `{}`。
 
 ```ts
 search: {
@@ -58,7 +58,7 @@ search: {
 
 ### 错误
 
-将预期的失败情况添加到 `errors` 中。每个键会成为错误的 `type`。
+将预期的失败情况添加到 `errors` 中。每个键都会成为对应错误的 `type`。
 
 ```ts
 errors: {
@@ -68,7 +68,7 @@ errors: {
 
 ### 事件
 
-将事件添加到顶层的 `events` 映射中。事件数据必须是对象。
+将事件添加到顶层的 `events` 映射中。事件数据必须是对象。映射必填；如果 RPC 没有事件，请用 `events: {}`。
 
 ```ts
 events: {
@@ -110,15 +110,15 @@ export default Plugin.define({
 })
 ```
 
-错误映射会成为各个方法 Effect 的错误类型。使用 `context.error(...)` 创建已声明的错误。
+错误映射会成为每个方法 Effect 的错误类型。使用 `context.error(...)` 创建已声明的错误。
 
 ## 调用
 
-RPC 注册后，即可通过 HTTP 或从其他插件调用。
+RPC 注册完成后，既可以通过 HTTP 调用，也可以从其他插件调用。
 
 ### HTTP
 
-创建 Effect 客户端，然后创建 RPC 子客户端：
+先创建 Effect 客户端，再创建 RPC 子客户端：
 
 ```ts
 import { OpenCode } from "@opencode/client/effect"
@@ -137,7 +137,7 @@ const result = await Effect.runPromise(program.pipe(Effect.provide(FetchHttpClie
 
 ### 插件
 
-另一个 Effect 插件可以从其上下文创建本地子客户端：
+其他 Effect 插件可以从自己的上下文中创建本地子客户端：
 
 ```ts
 import { Effect } from "effect"
@@ -152,7 +152,7 @@ effect: (ctx) =>
 
 ### 订阅
 
-RPC 事件是 Stream。按事件名称订阅，并在有作用域的 fiber 中运行该 Stream：
+RPC 事件是 Stream。按事件名订阅，并在作用域内的 fiber 中运行该 Stream：
 
 {/* prettier-ignore */}
 ```ts
@@ -166,4 +166,4 @@ yield* acme.events.subscribe("updated").pipe(
 )
 ```
 
-订阅仅在实时状态下有效，Stream 消费停止时会关闭。
+订阅只接收实时事件，Stream 停止消费时订阅随之关闭。

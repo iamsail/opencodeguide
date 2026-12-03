@@ -7,32 +7,32 @@ export const metadata = {
 }
 
 <Callout type="tip">
-  你可以让 OpenCode 自行调试。描述问题，并要求它使用本故障排除页面；它可以阅读以下步骤、检查其服务与日志，并帮助定位问题。
+  你可以让 OpenCode 自己调试自己。描述问题，并让它参考本页的故障排查步骤；它可以阅读下面的步骤，检查自身的服务和日志，帮你找出问题所在。
 </Callout>
 
-OpenCode 采用客户端-服务器架构。后台服务持有会话、插件、权限及其他应用状态。排查时请先判断问题出在客户端、共享服务，还是特定项目。
+OpenCode 采用客户端-服务器架构。会话、插件、权限以及其他应用状态都由一个后台服务器管理。排查问题时，先判断问题出在客户端、共享服务器，还是某个特定项目。
 
 ## 检查后台服务
 
-显示当前服务信息：
+查看当前服务器信息：
 
 ```bash
 opencode service status
 ```
 
-验证其 API 是否健康：
+确认其 API 运行正常：
 
 ```bash
 opencode api get /api/info
 ```
 
-如果服务卡住或不健康，重启它：
+如果服务卡住或状态异常，请重启它：
 
 ```bash
 opencode service restart
 ```
 
-也可以显式停止并启动：
+也可以显式地停止再启动：
 
 ```bash
 opencode service stop
@@ -40,104 +40,131 @@ opencode service start
 ```
 
 <Callout type="note">
-  OpenCode 通常会自动发现或启动共享的后台服务。仅在诊断服务生命周期时才需要这些服务命令。
+  OpenCode 通常会自动发现或启动共享的后台服务。只有在诊断服务的生命周期问题时，才需要用到这些 service 命令。
 </Callout>
 
 ## 允许浏览器来源
 
-如果其他来源的浏览器客户端因 CORS 无法连接，请将该客户端的来源添加到服务配置中：
+如果其他来源的浏览器客户端因为 CORS 无法连接，请将该客户端的来源添加到服务配置中：
 
 ```bash
 opencode service set cors http://192.168.1.10:3001
 opencode service get cors
 ```
 
-请使用精确的 HTTP 或 HTTPS 来源，必要时包含端口，且不含路径或结尾斜杠。要允许多个来源，请以单个参数传入以逗号分隔的列表；每个来源前后的空白会被去除：
+请使用精确的 HTTP 或 HTTPS 来源，必要时带上端口，不要包含路径或末尾斜杠。如需允许多个来源，请将它们用逗号分隔后作为一个参数传入，每个来源两侧的空白会被自动去除：
 
 ```bash
 opencode service set cors "http://192.168.1.10:3001, https://app.example.com"
 ```
 
-`service get cors` 会打印一个 JSON 数组。使用以下命令移除已配置的列表：
+`service get cors` 会输出一个 JSON 数组。使用以下命令删除已配置的列表：
 
 ```bash
 opencode service unset cors
 ```
 
-设置或取消设置服务配置会停止后台服务。下次启动时会读取新配置；使用 `opencode service start` 可显式启动。
+设置或取消设置服务配置都会停止后台服务。服务下次启动时会应用新配置；也可以用 `opencode service start` 显式启动它。
 
-对于前台服务器，为每个额外允许的来源重复 `--cors`：
+对于前台服务器，每多允许一个来源，就重复传入一次 `--cors`：
 
 ```bash
 opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 ```
 
-使用 `serve --service` 时，提供的 `--cors` 标志会覆盖该进程的持久化列表。若不提供这些标志，服务模式将使用持久化列表。CORS 不会改变监听地址，也不会绕过服务端认证。
+使用 `serve --service` 时，传入的 `--cors` 参数会覆盖该进程的已保存列表；不传这些参数时，服务模式会使用已保存的列表。CORS 不会改变监听地址，也不会绕过服务器认证。
 
 ## 检查 API
 
-`api` 命令使用本地服务发现与认证流程。它接受 HTTP 方法与路径，或 OpenAPI 操作 ID。
+`api` 命令会使用本地的服务发现和认证流程。它既可以接受 HTTP 方法加路径，也可以接受 OpenAPI 操作 ID。
 
-有关全部端点与操作 ID，请参阅 [API 参考](https://opencode.ai/v2/docs/api)。
+所有端点和操作 ID 请参阅 [API 参考](https://opencode.ai/v2/docs/api)。
 
-使用 `--data` 或 `-d` 传递 JSON 请求体，使用 `--header` 或 `-H` 添加请求头。
+使用 `--data` 或 `-d` 传入 JSON 请求体，使用 `--header` 或 `-H` 添加请求头。
 
 <Callout type="warning">
-  当没有兼容的健康服务可用时，运行 `opencode api` 可能会启动后台服务。
+  如果当前没有可用的兼容且健康的服务，运行 `opencode api` 可能会启动后台服务。
 </Callout>
 
-## 读取日志
+## 查看日志
 
-已安装的构建会将日志写入：
+正式安装的版本会将日志写入：
 
 ```text
 ~/.local/share/opencode/log/opencode.log
 ```
 
-复现问题时跟踪日志：
+复现问题时实时跟踪日志：
 
 ```bash
 tail -f ~/.local/share/opencode/log/opencode.log
 ```
 
-每行都包含进程 `run` ID 和 `role` 字段。使用 `role=server` 查看会话、提供商、插件、权限与工具相关活动。
+每一行都包含进程的 `run` ID 和 `role` 字段。会话、提供商、插件、权限和工具相关的活动，请筛选 `role=server`。
 
 ```bash
 grep 'role=server' ~/.local/share/opencode/log/opencode.log
 grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
 ```
 
-## 捕获堆快照
+## 导出遥测数据
 
-在任意平台上为正在运行的后台服务写入内存（堆）快照：
+OpenCode 可以将日志和追踪数据发送到 OpenTelemetry 收集器，也可以发送到支持通过 HTTP 接收 OTLP 数据的 APM 后端。请设置收集器的基础 URL，不要带路径：
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
+export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
+opencode
+```
+
+| 变量 | 行为 |
+| --- | --- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | 基础 URL。日志发往 `<endpoint>/v1/logs`，追踪数据发往 `<endpoint>/v1/traces`。不设置此变量就不会导出数据。 |
+| `OTEL_EXPORTER_OTLP_HEADERS` | 每次导出时发送的请求头，格式为 `key=value`，以逗号分隔，例如可用于发送 API 密钥。 |
+| `OTEL_RESOURCE_ATTRIBUTES` | 附加到每条记录的属性，格式为经过 URL 编码的 `key=value`，以逗号分隔。只要有一项格式错误，所有属性都会被忽略。 |
+
+每条记录还包含 `service.name`（`opencode`）、`service.version`、`deployment.environment.name`（发布渠道）、`opencode.client` 和 `opencode.run`（与日志文件中的运行 ID 相同）。
+
+后台服务是独立进程，不会继承当前 shell 的环境变量。要追踪模型调用和工具运行，也要为后台服务设置这些变量：
+
+```bash
+opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+opencode service start
+```
+
+## 采集堆快照
+
+在任意平台上为正在运行的后台服务器写入内存（堆）快照：
 
 ```bash
 opencode debug heap-dump
 ```
 
-该命令会等待快照完成，然后打印其路径：
+命令会等待快照完成，然后输出其路径：
 
 ```text
 /home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
-使用 `--directory` 可将快照写入其他位置。若目录不存在，服务会创建它：
+使用 `--directory` 可以写入其他位置。目录不存在时，服务器会创建它：
 
 ```bash
 opencode debug heap-dump --directory ./snapshots
 ```
 
-- 它只使用已在运行的服务。绝不会启动、替换或重启服务。
-- 使用 `--server <url>` 可捕获你通过 `opencode serve` 启动的服务器。若其设置了密码，请设置 `OPENCODE_PASSWORD`。此时 `--directory` 是服务器所在机器上的路径。
+- 它只会使用已经在运行的服务器，绝不会启动、替换或重启服务器。
+- 使用 `--server <url>` 可以为用 `opencode serve` 启动的服务器采集快照。如果该服务器有密码，请设置 `OPENCODE_PASSWORD`。此时 `--directory` 指的是服务器所在机器上的路径。
 - 在 Chrome DevTools 的 Memory 面板中打开该文件。
 
 <Callout type="warning">
-  服务在写入快照期间会暂停，其内存占用可能短时上升。快照可能包含提示词、文件内容与凭据。请勿公开分享。
+  写入快照时服务器会暂停，内存占用也可能短暂增加。快照可能包含提示词、文件内容和凭据，请勿公开分享。
 </Callout>
 
 ### 在桌面应用中
 
-从命令面板运行 **捕获堆快照**。它会在你的下载文件夹中写入一个文件夹，内含应用各部分的快照，以及快照无法展示的内存明细：
+从命令面板运行 **Capture heap snapshots**。它会在你的下载文件夹中写入一个文件夹，其中包含应用各部分各自的快照，以及快照无法体现的内存明细：
 
 ```text
 opencode-heap-2026-10-23T013012345Z/
@@ -150,52 +177,52 @@ opencode-heap-2026-10-23T013012345Z/
   manifest.json                processes, PIDs, and memory before and after; written last
 ```
 
-- 堆快照只包含 JavaScript 对象与页面。图像、布局、合成器层与 GPU 内存则记录在 `memory.json` 与 `memory-infra.json` 中。
-- 不会捕获远程服务器。请改为在该机器上使用 `opencode debug heap-dump`。
-- 服务会直接将快照写入该文件夹，因此不会移动或复制大文件。
-- 不包含浏览器标签页，因为其快照会包含你访问过的页面内容。
+- 堆快照只包含 JavaScript 对象和页面本身。图片、布局、合成器图层和 GPU 内存位于 `memory.json` 和 `memory-infra.json` 中。
+- 不会采集远程服务器。请改为在那台机器上运行 `opencode debug heap-dump`。
+- 服务器会直接把快照写入该文件夹，因此不会移动或复制大型文件。
+- 不包含浏览器标签页，因为它们的快照会含有你访问过的页面内容。
 
-## 捕获 CPU 与内存分析数据
+## 采集 CPU 和内存分析数据
 
-在 macOS 与 Linux 上，可以向运行中的 OpenCode 进程发送信号以捕获诊断数据。从健康端点获取后台服务 PID：
+在 macOS 和 Linux 上，你可以向正在运行的 OpenCode 进程发送信号来采集诊断数据。先通过健康检查端点获取后台服务器的 PID：
 
 ```bash
 opencode api get /api/info
 ```
 
-将响应中的 `pid` 与以下信号之一配合使用：
+使用响应中的 `pid`，发送以下信号之一：
 
-- `SIGPROF` 会捕获十秒的 CPU 分析数据：
+- `SIGPROF` 会采集 10 秒的 CPU 性能分析数据：
 
   ```bash
   kill -SIGPROF <pid>
   ```
 
-  结果以 `cpu-<pid>-<timestamp>.cpuprofile` 的形式写入日志目录。
+  结果会以 `cpu-<pid>-<timestamp>.cpuprofile` 的文件名写入日志目录。
 
-- `SIGUSR1` 会捕获内存（堆）快照：
+- `SIGUSR1` 会采集内存（堆）快照：
 
   ```bash
   kill -SIGUSR1 <pid>
   ```
 
-  结果以 `heap-<pid>-<timestamp>.heapsnapshot` 的形式写入日志目录。
+  结果会以 `heap-<pid>-<timestamp>.heapsnapshot` 的文件名写入日志目录。
 
-打开文件前，请等待 `opencode.log` 中出现 `CPU profile written` 或 `heap snapshot written`。对应的日志条目包含完整路径。这两种文件都可以在 Chrome DevTools 中查看。
+打开文件之前，请等待 `opencode.log` 中出现 `CPU profile written` 或 `heap snapshot written`，对应的日志条目中包含文件的完整路径。这两种文件都可以在 Chrome DevTools 中查看。
 
 <Callout type="note">
-  Windows 上不支持通过信号触发的分析数据。请改用 `opencode debug heap-dump` 捕获堆快照。写入堆快照可能会暂停进程，并暂时增加其内存占用。
+  Windows 不支持通过信号触发的性能分析。堆快照请改用 `opencode debug heap-dump`。写入堆快照可能会让进程暂停，并暂时增加其内存占用。
 </Callout>
 
 ## 服务文件
 
-共享服务会将自己注册于：
+共享服务器会在以下位置注册自身：
 
 ```text
 ~/.local/state/opencode/service.json
 ```
 
-其私有服务配置单独存储于：
+其私有服务配置单独存放在：
 
 ```text
 ~/.config/opencode/service.json
@@ -207,22 +234,22 @@ opencode api get /api/info
 ~/.local/share/opencode/opencode.db
 ```
 
-`OPENCODE_DB` 可覆盖数据库位置。
+可以用 `OPENCODE_DB` 覆盖数据库位置。
 
 <Callout type="warning">
-  排查期间请勿删除或编辑服务文件或数据库。请使用服务命令管理守护进程，并在使用外部工具检查持久化数据前先进行备份。
+  排查问题时，不要删除或编辑服务文件和数据库。请使用 service 命令管理守护进程；如需用外部工具检查持久化数据，请先做好备份。
 </Callout>
 
-## 报告问题
+## 反馈问题
 
-报告可复现的问题时，请附上以下内容：
+反馈可复现的问题时，请附上以下信息：
 
 - `opencode --version` 的输出
 - `opencode service status` 的输出
-- 能复现该问题的最少步骤序列
-- 该问题影响的是共享服务、特定客户端，还是某个项目
-- 相关日志行，包括其 `run` 与 `role` 字段
+- 能复现问题的最少操作步骤
+- 问题影响的是共享服务、某个特定客户端，还是某个项目
+- 相关的日志行，包括其中的 `run` 和 `role` 字段
 
-分享日志前，请移除 API 密钥、授权请求头、提示词、文件内容及其他敏感数据。
+分享日志之前，请删除 API 密钥、授权请求头、提示词、文件内容以及其他敏感数据。
 
-可复现的问题请提交至 [GitHub Issues](https://github.com/anomalyco/opencode/issues)。
+请在 [GitHub Issues](https://github.com/anomalyco/opencode/issues) 中提交可复现的问题。

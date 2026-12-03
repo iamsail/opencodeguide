@@ -71,7 +71,8 @@ curl -sS https://learn.opencodeguide.com/health | head -c 200
 
 ### 2.1 操作步骤（约 10 分钟）
 
-> 状态（2026-11-22）：已在项目 `opencodeguide-learn` 建好客户端（网页应用），重定向 URI 为 `https://learn.opencodeguide.com/auth/google/callback` 与 `http://localhost:3022/auth/google/callback`，scope 仅 `openid email profile`。发布状态仍是「测试」（未点发布）——本地登录不受影响，但**买家能否登录要在部署后用非 owner 账号实测**。
+> 状态（2026-11-30 修正）：客户端在项目 `opencodeguide-learn`（网页应用，重定向 URI `https://learn.opencodeguide.com/auth/google/callback` 与 `http://localhost:3022/auth/google/callback`），scope 仅 `openid email profile`。
+> **发布状态不影响登录**：非敏感 scope 不受「测试用户名单 / 100 人上限」限制，停在 `Testing` 时普通账号同样能登录 —— 2026-11-30 用不在测试名单的账号实测通过。发布只影响授权页显示的品牌名/Logo 与会话时长等高级设置，因此**不是收款前置条件**（此前文档写的「停在测试只有测试用户能登录」仅对敏感/受限 scope 成立）。
 
 1. 打开 <https://console.cloud.google.com/>，新建项目，例如 `opencodeguide-learn`。
 2. **APIs & Services → OAuth consent screen**
@@ -89,7 +90,7 @@ curl -sS https://learn.opencodeguide.com/health | head -c 200
      ```
    - 本地联调再额外加一条（可选）：`http://localhost:8787/auth/google/callback`
 4. 复制 **Client ID** 与 **Client secret**。
-5. **Publishing status → PUBLISH APP**（非敏感 scope 立即可用）。停在 `Testing` 的话只有测试用户能登录，且上限 100 人。
+5. **Publishing status → PUBLISH APP**（可选）：非敏感 scope 下 `Testing` 也能让普通账号登录，发布只为授权页品牌名与高级设置；若将来申请敏感/受限 scope，则必须发布并通过 Google 审核。
 
 ### 2.2 代码侧的对应关系（改配置不用改代码）
 
@@ -124,8 +125,11 @@ npx wrangler secret put GOOGLE_CLIENT_SECRET
 > live webhook 目的地 `opencode-course-delivery` 监听 9 个事件（5 个核心 + `checkout.session.expired`、
 > `refund.updated`、`charge.dispute.closed` 等）。
 >
-> **仍未做**：一笔真卡 $79 支付 + 全额退款的端到端验收（§3.8）；`refund.updated` / `charge.dispute.closed`
-> 的 handler 尚未实现（事件会被记录后忽略）；公开站未发版（`main` 落后 `dev` 29 个提交，`/zh/courses` 仍 404）。
+> 2026-11-30 更新：**真卡支付 + 全额退款验收通过**（$1 一笔，见 §3.8 实测表）；**公开站已发版**
+> （PR #63 + 修复 `npm ci` 的 PR #64），`/zh/courses/`、`/en/courses/`、课程详情页均为 200。
+>
+> **仍未做**：`refund.updated` / `refund.failed` 与 `charge.dispute.closed` 的 handler（事件已订阅，
+> 处理逻辑返回 ignored，只在 `processed_events` 留痕）；`/account` 在未配 Resend 时的邮件文案。
 
 ### 3.1 账号结构（已定：单账号，多产品）
 
@@ -264,6 +268,17 @@ curl -sS https://learn.opencodeguide.com/health | grep -o '"stripeMode":"[a-z]*"
 | 3 | Stripe Dashboard → 该 endpoint 的投递记录 | `200 {"received":true,…}`，不应有 `processing failed` |
 | 4 | Dashboard 全额退款 | `entitlements.revoked_at` 非空；1 分钟内该用户访问正文 → 403 |
 | 5 | `/buy/ai-coding-workflow/single` 与 Stripe 结账页的金额 | 两处一致（$79），行项目名形如 `OpenCode Guide · AI 编程实战 · 单课版` |
+
+**2026-11-30 实测结果**（为了省钱把 catalog 临时改成 100 美分，测完立即还原为 7900）：
+
+| 步骤 | 实测 |
+| :--- | :--- |
+| 运行时改价 | `ai-coding-workflow:single` 7900 → 100 美分，`/buy` 与 Stripe 结账页同步显示 $1（证明「显示价 = 收款价」来自同一份 catalog） |
+| 支付 | `session_id` 为 `cs_live_…`；`orders` 落库 `amount_cents=100`、`status=paid`、`email_status=skipped_no_resend` |
+| webhook | `checkout.session.completed` 于 12:48:32Z 收到（签名验证通过，否则 400 且不落库） |
+| 权益 | `entitlements` 新增一行，`/account` 立即显示课程（TASK111 对账生效） |
+| 退款 | `charge.refunded` 12:55:10.011Z → `orders.status=refunded`、`revoked_at` 12:55:10.280Z、`entitlements.revoked_at` 12:55:10.402Z；课程页随即 403 |
+| 收尾 | catalog 已还原为 $79（`sync-worker-catalog.mjs --apply` 输出 9 档金额） |
 
 ### 3.9 现有 secret 清单（2026-11-25 实测）
 

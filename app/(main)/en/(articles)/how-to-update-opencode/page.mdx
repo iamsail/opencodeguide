@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'How to Update OpenCode',
-  description: 'Official guide: Learn OpenCode\'s automatic update mechanism, manual update commands, and configuration options to manage versions safely.',
+  description: 'OpenCode v2 update guide: how the update config works (auto / notify / disable), manual opencode upgrade, method flags, and safe downgrades.',
   alternates: {
     canonical: '/en/how-to-update-opencode',
     languages: {
@@ -11,31 +11,29 @@ export const metadata = {
 
 # How to Update OpenCode
 
-Keeping OpenCode up to date ensures access to the latest features, fixes known issues, and maintains system security. This guide covers automatic updates, manual update commands, and configuration options.
+OpenCode 2 controls updates through the global config field `update` and the CLI command `opencode upgrade`. This guide covers the three update modes, manual upgrades, method flags, and how to downgrade safely.
 
 ---
 
-## Automatic Updates (Default Behavior)
+## How Updates Work
 
-By default, OpenCode automatically checks for and downloads new versions at startup:
+The `update` field lives in the global config file. It has three values:
 
-- **Background Check**: Connects to the update server automatically at startup  
-- **Automatic Download**: Downloads new versions if available  
-- **Next Startup Activation**: Updates are applied on the next launch  
+| Value | Behavior |
+| :--- | :--- |
+| `"notify"` | Check for updates and show available versions. Nothing installs until you run `opencode upgrade`. **Default.** |
+| `"auto"` | Download and install new versions automatically. A running server keeps the old binary until you restart it. |
+| `"disable"` | Skip update checks entirely. |
 
-> Note: Most users do not need to manually update. OpenCode will stay up to date automatically.
+Only the global config is read. A project-level `opencode.json` with an `update` field is ignored.
 
-### When to Review This Section
-
-- You want to manually update to a specific version  
-- You want to disable or adjust automatic updates  
-- Automatic updates fail due to network or other issues  
+> Upgrading from v1? `autoupdate` is still accepted and normalized: `false` maps to `"disable"`, `"notify"` stays `"notify"`, and `true` maps to `"auto"`. New configs should use `update`.
 
 ---
 
-## Manual Updates (Optional)
+## Manual Updates
 
-### Update to the Latest Version
+Run the upgrade command:
 
 ```bash
 opencode upgrade
@@ -46,38 +44,34 @@ Example output:
 ```
 ┌  Upgrade
 │
-●  Using method: curl
-●  From 1.1.5 → 1.1.6
+●  Using method: bun
+●  From 2.0.20 → 2.0.21
 ◇  Upgrading...
 │
 └  Upgrade complete
 ```
 
-### Update to a Specific Version
+`opencode update` is an alias for the same command. To pin a version:
 
 ```bash
-opencode upgrade 1.1.5
-# or with v prefix
-opencode upgrade v1.1.5
+opencode upgrade 2.0.21
 ```
 
-### Update Using a Specific Installation Method
+If OpenCode was installed through a specific package manager, pass the method explicitly:
 
 ```bash
 opencode upgrade --method npm
 ```
 
-Supported methods: `curl`, `npm`, `pnpm`, `bun`, `brew`
+Supported methods are the ones you installed with: `curl`, `npm`, `pnpm`, `bun`, `brew`.
 
 ---
 
-## Configuring Automatic Updates (Optional)
+## Configure Update Mode
 
-Automatic updates are controlled via the `autoupdate` field in the configuration file.
+Edit the global config file.
 
-### Edit Configuration File
-
-* macOS / Linux
+### macOS / Linux
 
 ```bash
 vim ~/.config/opencode/opencode.json
@@ -85,7 +79,7 @@ vim ~/.config/opencode/opencode.json
 code ~/.config/opencode/opencode.json
 ```
 
-* Windows
+### Windows
 
 ```powershell
 notepad $env:USERPROFILE\.config\opencode\opencode.json
@@ -96,23 +90,21 @@ notepad $env:USERPROFILE\.config\opencode\opencode.json
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": false
+  "update": "notify"
 }
 ```
 
-### Possible Values
+- Use `"auto"` if you want updates installed without running a command; restart the server afterwards to activate them.
+- Use `"disable"` on metered, offline, or version-pinned machines.
+- Use `"notify"` (the default) when you want to review versions before installing.
 
-<div className="my-6 w-full overflow-y-auto"><table className="w-full border-collapse"><thead><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Value</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">Description</th></tr></thead><tbody><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800"><code>true</code></td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">Automatically download updates (default)</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800"><code>false</code></td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">Do not check for updates</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800"><code>"notify"</code></td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">Notify when a new version is available but do not download automatically</td></tr></tbody></table></div>
+### Restart Required
 
-### Environment Variable Option
-
-```bash
-export OPENCODE_DISABLE_AUTOUPDATE=true
-```
+Automatic installation does not restart a running OpenCode server. Restart it, or start a new session, to run the new binary. `opencode upgrade` prints the version it moved from and to, so read that output instead of assuming the update applied.
 
 ---
 
-## Frequently Asked Questions
+## Troubleshooting
 
 ### 1. Network Timeout or Download Failure
 
@@ -122,25 +114,28 @@ export OPENCODE_DISABLE_AUTOUPDATE=true
 Error: connect ETIMEDOUT
 ```
 
-**Cause**: Network unreachable or GitHub connection timed out
+**Cause**: The update server is unreachable, often because of a proxy or firewall.
 
-**Solution**:
+**Solution**: Set the standard proxy variables before running the CLI:
 
-* Check network connectivity
-* Use a proxy (see [Network Configuration](/en/docs/network))
-* Temporarily disable automatic updates and manually update when network is stable
+```bash
+export HTTPS_PROXY=http://127.0.0.1:7890
+export HTTP_PROXY=http://127.0.0.1:7890
+```
+
+OpenCode excludes loopback addresses from proxying automatically. Retry `opencode upgrade` once the proxy is reachable.
 
 ---
 
 ### 2. Downgrading to an Older Version
 
-**Scenario**: A new version contains a bug and you need to revert
+**Scenario**: A new version contains a regression and you need to revert.
 
 ```bash
-opencode upgrade 1.1.5
+opencode upgrade 2.0.20
 ```
 
-> Updating and downgrading use the same command; just specify the target version.
+> Upgrading and downgrading use the same command; specify the target version.
 
 ---
 
@@ -156,43 +151,39 @@ error: rate limit exceeded
 
 **Solutions**:
 
-1. Wait about 1 hour and retry
-2. Specify a version number manually to bypass API calls
-3. Use npm to install:
+1. Wait about an hour and retry.
+2. Specify a version number to skip the release lookup.
+3. Reinstall the package directly:
 
 ```bash
-npm install -g opencode-ai@latest
+npm install -g @opencode/cli@latest
 ```
 
-**Tips to Avoid Issues**:
+**Tips to avoid issues**:
 
-* Prefer the default automatic update mechanism
-* Avoid frequent repeated `opencode upgrade` commands in a short time
+- Let the default `notify` mode handle checks instead of polling manually.
+- Avoid running `opencode upgrade` repeatedly in a short window.
 
 ---
 
-## Updating Specific Components (Optional)
-
-For MCP, TUI, or provider plugins, you can update individually:
+### 4. Check the Current Version
 
 ```bash
-opencode mcp update
-opencode tui update
-opencode providers update
+opencode --version
 ```
 
 ---
 
-## Best Practices
+## Notes
 
-* Backup configuration files before updating
-* Review release notes for new features
-* Avoid updating during critical workflows
+- The v2 installer replaces a v1 binary; do not keep both. If you are migrating, remove the v1 package-managed install first.
+- Back up `opencode.json` before a major upgrade.
+- Updates ship the CLI, desktop app, and bundled components together. There is no separate `mcp update` or `tui update` command in v2.
 
 ---
 
 ## References
 
-* [OpenCode CLI Guide](/en/cli-commands)
-* [Oh My OpenCode Best Practices](/en/oh-my-opencode-best-practices)
-* [Troubleshooting Guide](/en/opencode-claude)
+- [OpenCode CLI Guide](/en/cli-commands)
+- [Oh My OpenCode Best Practices](/en/oh-my-opencode-best-practices)
+- [Installation Guide](/en/installation)

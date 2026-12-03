@@ -282,6 +282,14 @@
 - **未做**: 真卡 $79 支付 + 全额退款的端到端验收；`refund.updated` / `refund.failed`（异步退款失败回滚权益）与 `charge.dispute.closed`（争议结案）的 handler —— 事件已订阅，处理逻辑目前返回 ignored，只在 `processed_events` 留痕；公开站未发版（`main` 落后 `dev` 29 个提交，`/zh/courses` 仍 404）；Google OAuth 发布状态待确认。
 - **数据现状**: 远程 D1 `orders` / `entitlements` 均 0 行，首单是干净的第一单，没有测试脏数据要清。
 
+## 公开站发版上线 (2026-11-30)
+- **发版**：PR [#63](https://github.com/iamsail/opencodeguide/pull/63)（`dev` → `main`，30 提交 / 145 文件）合并后，Pages 首次部署 **14 秒失败**：`npm ci` 报 `Missing: @img/sharp-win32-ia32@0.35.2 from lock file`。根因是 devDependency `miniflare` 自带嵌套的 `sharp@0.35.2`，锁文件缺 win32-ia32 这个平台包；`npm ci` 校验整棵依赖树，所以 Linux runner 也报错，本地因为 `node_modules` 已存在而看不出来。
+- **修复**：PR [#64](https://github.com/iamsail/opencodeguide/pull/64)，`npm install --package-lock-only` 只补了 20 行，`npm ci --dry-run` 通过；重新部署成功。
+- **验收**：`/zh/courses/`、`/en/courses/`、`/zh/courses/ai-coding-workflow/`、`/en/courses/all-access/` 全部 200；首页出现课程入口；详情页价格 `$79`/`$149` 与 JSON-LD Offer 一致；抽查付费课时 `agents-md-layers` 渲染锁定页（`data-locked-lesson` + `robots: noindex, follow`）；页面里 `buy.stripe.com` 0 处；购买按钮指向 `learn./buy/<slug>/<plan>` 并带 utm；sitemap 含 56 条课程 URL。
+- **真卡验收（同日）**：把 catalog 临时改成 100 美分 → 买课 → 全额退款，全链路通过：`orders.amount_cents=100`、`status=refunded`、`revoked_at` 写入，`entitlements.revoked_at` 比 `charge.refunded` 晚 0.4 秒，课程页随即 403；测完 catalog 已还原 $79。
+- **结论**：课程板块**正式上线**（公开站可见 + 试听 + live 收款 + 站内交付）。
+- **遗留**（记录在 `docs/courses/06-todo.md` §7.5）：`/account` 未配 Resend 时的邮件文案、`refund.updated`/`refund.failed` 与 `charge.dispute.closed` handler、runbook OAuth 表述修正、`/zh/` 首页 404、Resend、测试单留存。
+
 ## Known Issues
 -   Screenshots are still text-based placeholders.
 -   Chinese documentation depth still needs to be expanded for Providers/Configuration sections.

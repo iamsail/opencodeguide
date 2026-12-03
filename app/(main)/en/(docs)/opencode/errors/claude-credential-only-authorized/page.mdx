@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "This credential is only authorized for use with Claude Code (Opencode Fix)",
+  title: "Claude Code Credential Error in OpenCode (Fix)",
   description: "Fix the 'this credential is only authorized for use with Claude Code' error when using opencode. Learn why it happens and how to configure Anthropic keys correctly.",
   keywords: ["opencode claude credential error", "this credential is only authorized for use with claude code", "opencode anthropic auth"],
   alternates: {
@@ -31,16 +31,32 @@ Common causes:
 
 ## Claude Code vs Anthropic API Key
 
-| Credential Type | Works With | Works With Opencode |
+| Credential Type | Works With | Works With OpenCode |
 |---|---|---|
-| Claude Code credential | Claude Code UI | ❌ No |
-| Anthropic API key | Anthropic API | ✅ Yes |
+| Claude Code credential | Claude Code, and OpenCode via **Claude Agent** | ✅ Only through Claude Agent |
+| Anthropic API key | Anthropic API | ✅ Yes, as a provider |
 
-Opencode requires an **Anthropic API key**, not a Claude Code–only credential.
+The Anthropic provider needs an Anthropic API key. A Claude Code login is not an API key — but since v2 you do not have
+to discard it: **Claude Agent** runs Claude Code on your machine and uses that login, including a Claude plan.
+
+## If you have a Claude plan or Claude Code login
+
+Use Claude Agent instead of exporting the credential:
+
+```bash
+claude auth login
+opencode auth login claude-agent
+```
+
+Then pick a `claude-agent/*` model in `/models`. Setup and caveats: [OpenCode + Claude](/en/opencode-claude).
+
+## If you want to use the Anthropic API
+
+Create an **Anthropic API key**, not a Claude Code credential.
 
 ---
 
-## How to fix it (Step by step)
+## How to fix it (step by step)
 
 1. Create a valid **Anthropic API key**
 2. Set the key in your environment:

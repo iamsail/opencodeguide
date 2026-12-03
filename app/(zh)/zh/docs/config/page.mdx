@@ -6,7 +6,7 @@ export const metadata = {
   },
 }
 
-在你的项目中创建 `opencode.jsonc` 来配置 OpenCode。添加 schema 以启用编辑器校验，然后只设置你需要的选项。
+在项目中创建 `opencode.jsonc` 即可配置 OpenCode。先添加 schema 以便编辑器校验，然后只设置你需要的选项。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -15,11 +15,11 @@ export const metadata = {
 }
 ```
 
-你也可以让 OpenCode 代你更新此文件。
+你也可以直接让 OpenCode 帮你修改这个文件。
 
 ## 格式
 
-OpenCode 支持 JSON 和 JSONC。需要注释或尾随逗号时使用 JSONC。
+OpenCode 支持 JSON 和 JSONC。如果需要注释或尾随逗号，请使用 JSONC。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -31,7 +31,7 @@ OpenCode 支持 JSON 和 JSONC。需要注释或尾随逗号时使用 JSONC。
 
 ## 配置位置
 
-将受管的、整机范围的设置放入系统配置目录：
+由管理员统一管理、对整台机器生效的设置，放在系统配置目录中：
 
 | 平台 | 目录 |
 | -------- | --------------------------------------- |
@@ -39,7 +39,7 @@ OpenCode 支持 JSON 和 JSONC。需要注释或尾随逗号时使用 JSONC。
 | Linux    | `/etc/opencode`                         |
 | Windows  | `%ProgramData%\opencode`                |
 
-系统目录的工作方式与全局目录相同。除 `opencode.json(c)` 外，它还为机器上的每个用户加载 `agents/`、`commands/`、`skills/` 和 `plugins/`：
+系统目录的用法与全局目录相同。除了 `opencode.json(c)`，它还会为这台机器上的每个用户加载 `agents/`、`commands/`、`skills/` 和 `plugins/`：
 
 ```text
 /etc/opencode/
@@ -49,31 +49,31 @@ OpenCode 支持 JSON 和 JSONC。需要注释或尾随逗号时使用 JSONC。
 └── skills/deploy/SKILL.md
 ```
 
-在 macOS 上，OpenCode 还会读取 MDM 工具为 `ai.opencode.managed` 域部署的受管偏好设置。用户专属配置文件会取代整机范围的配置文件：
+在 macOS 上，OpenCode 还会读取 MDM 工具为 `ai.opencode.managed` 域部署的托管偏好设置。针对特定用户的配置描述文件会取代整机范围的配置描述文件：
 
 ```text
 /Library/Managed Preferences/<user>/ai.opencode.managed.plist
 /Library/Managed Preferences/ai.opencode.managed.plist
 ```
 
-受管设置具有最高优先级，因此用户和项目无法覆盖其所设置的值，受管偏好设置会覆盖系统目录。仅靠设置无法阻止用户添加提供商、MCP 服务器、智能体或插件；要强制执行限制，请在受管配置中使用[策略](/zh/docs/configure/policies#precedence)。
+托管设置的优先级最高，用户和项目都无法覆盖其中设定的值；托管偏好设置又会覆盖系统目录。不过，仅靠设置无法阻止用户添加提供商、MCP 服务器、agent 或插件。如需强制执行限制，请在托管配置中使用[策略](/zh/docs/configure/policies#precedence)。
 
-将适用于所有项目的用户设置放入全局配置：
+对所有项目生效的用户设置放在全局配置中：
 
 ```text
 ~/.config/opencode/opencode.json(c)
 ```
 
-将项目设置放入以下任一文件：
+项目设置可以放在以下任一文件中：
 
 ```text
 /home/user/projects/my-app/opencode.json(c)
 /home/user/projects/my-app/.opencode/opencode.json(c)
 ```
 
-OpenCode 会从当前目录一直搜索到文件系统根目录。它首先按从最远目录到最近目录的顺序合并直接的 `opencode.json(c)` 文件，然后按相同顺序合并 `.opencode` 目录内的文件。这意味着每个被发现的 `.opencode` 配置都会覆盖所有直接配置。除非你需要这种行为，否则请在整个目录树中统一使用其中一种形式。
+OpenCode 会从当前目录一直向上查找到文件系统根目录。它先按从最远到最近的顺序合并各目录下直接放置的 `opencode.json(c)` 文件，再按同样的顺序合并 `.opencode` 目录中的文件。因此，任何一个找到的 `.opencode` 配置都会覆盖所有直接放置的配置。除非确实需要这种行为，否则请在整个目录树中只使用其中一种形式。
 
-例如，从 `/home/user/projects/acme/packages/web` 启动 OpenCode：
+例如，在 `/home/user/projects/acme/packages/web` 中启动 OpenCode：
 
 ```text
 /etc/opencode/opencode.json
@@ -87,20 +87,20 @@ OpenCode 会从当前目录一直搜索到文件系统根目录。它首先按�
         └── src/
 ```
 
-OpenCode 按从最低到最高的优先级应用这些文件：
+OpenCode 按优先级从低到高依次应用这些文件：
 
 1. `~/.config/opencode/opencode.json`
 2. `/home/user/projects/acme/opencode.json`
 3. `/home/user/projects/acme/packages/web/opencode.json`
 4. `/etc/opencode/opencode.json`
 
-包配置会覆盖仓库配置中的同名设置，仓库配置覆盖全局配置。系统配置覆盖以上所有配置。不冲突的设置会被保留。来自全局与项目文件的[策略](/zh/docs/configure/policies#precedence)按相反顺序求值，系统策略的优先级高于它们全部。
+子包配置会覆盖仓库配置中的同名设置，仓库配置又会覆盖全局配置，而系统配置会覆盖以上所有配置。互不冲突的设置都会保留。全局和项目文件中的[策略](/zh/docs/configure/policies#precedence)则按相反的顺序求值，系统策略的优先级高于所有这些策略。
 
 ## Schema
 
 完整的 OpenCode 配置 schema 位于 [opencode.ai/config.json](https://opencode.ai/config.json)。
 
-在配置文件中添加 `$schema` 字段，即可在支持 JSON Schema 的编辑器中启用校验与自动补全：
+在配置文件中添加 `$schema` 字段，即可在支持 JSON Schema 的编辑器中获得校验和自动补全：
 
 ```json title="opencode.json"
 {
@@ -108,11 +108,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-请以该 schema 作为可用字段、可接受值与嵌套配置结构的权威来源。
+可用字段、合法取值以及嵌套配置的结构，一律以 schema 为准。
 
 ### Shell
 
-设置终端与 shell 工具使用的 shell。
+设置终端和 shell 工具使用的 shell。
 
 ```jsonc
 {
@@ -122,7 +122,7 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 
 ### 模型
 
-以 `provider/model` 格式设置默认模型。根级默认值目前不会保留 `#variant`；智能体与命令中的模型引用则可以选择 variant。
+以 `provider/model` 格式设置默认模型。根级默认模型目前不会保留 `#variant`；agent 和命令中的模型引用可以选择变体。
 
 ```jsonc
 {
@@ -130,11 +130,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-模型选择与本地模型详见[模型指南](/zh/docs/configure/models)。
+关于模型选择和本地模型，请参阅[模型指南](/zh/docs/configure/models)。
 
-### 智能体
+### Agent
 
-选择会话未明确指定时所使用的主要智能体。
+设置会话未明确指定 agent 时使用的主 agent。
 
 ```jsonc
 {
@@ -142,14 +142,13 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-内置与自定义智能体详见[智能体指南](/zh/docs/configure/agents)。
+关于内置 agent 和自定义 agent，请参阅[agent 指南](/zh/docs/configure/agents)。
 
 ### 更新
 
-在全局配置中控制更新检查。将 `update` 设为 `"disable"` 可跳过检查，设为 `"notify"` 可在安装前显示可用更新，设为 `"auto"` 可自动安装更新。省略时，`update` 默认为 `"notify"`。
+在全局配置中控制更新检查。将 `update` 设为 `"disable"` 可跳过检查，设为 `"notify"` 会在安装前提示有可用更新，设为 `"auto"` 则自动安装更新。未设置时，`update` 默认为 `"notify"`。
 
-自动安装不会重启正在运行的服务器。请手动重启以激活已安装的更新。
-项目级的值会被忽略。
+自动安装不会重启正在运行的服务器，需要手动重启才能启用已安装的更新。项目级的设置值会被忽略。
 
 ```jsonc
 {
@@ -159,7 +158,7 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 
 ### 用户名
 
-设置用户名。OpenCode 会接受该字段，但不会在对话中显示它。
+设置用户名。OpenCode 接受此字段，但不会在对话中显示它。
 
 ```jsonc
 {
@@ -169,7 +168,7 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 
 ### 权限
 
-定义有序的规则，在智能体对匹配资源使用工具之前允许、拒绝或询问。
+定义一组有序规则，在 agent 对匹配的资源使用工具前允许、拒绝或询问。
 
 ```jsonc
 {
@@ -183,11 +182,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-规则匹配与可用动作详见[权限指南](/zh/docs/configure/permissions)。
+关于规则匹配和可用操作，请参阅[权限指南](/zh/docs/configure/permissions)。
 
 ### 策略
 
-通过有序声明来允许或拒绝使用某个提供商、硬性拒绝权限检查，或阻止 MCP 服务器、技能或插件；范围更大的配置可以覆盖这些声明。
+使用一组有序语句来允许或拒绝使用某个提供商、强制拒绝某项权限检查，或者屏蔽某个 MCP 服务器、技能或插件。范围更广的配置可以覆盖这些语句。
 
 ```jsonc
 {
@@ -199,11 +198,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-匹配规则、跨配置文件的优先级以及 Console 托管的策略详见[策略指南](/zh/docs/configure/policies)。
+关于匹配规则、跨配置文件的优先级以及由控制台管理的策略，请参阅[策略指南](/zh/docs/configure/policies)。
 
-### 智能体
+### Agent 配置
 
-覆盖内置智能体，或定义拥有自己的模型、指令、模式和权限的专用智能体。
+覆盖内置 agent，或定义拥有独立模型、指令、模式和权限的专用 agent。
 
 ```jsonc
 {
@@ -218,11 +217,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-全部智能体选项与基于文件的智能体详见[智能体指南](/zh/docs/configure/agents)。
+关于全部 agent 选项以及基于文件的 agent，请参阅[agent 指南](/zh/docs/configure/agents)。
 
 ### 快照
 
-启用或禁用撤销与还原行为所使用的文件系统快照。
+启用或禁用文件系统快照，撤销和还原功能依赖于它。
 
 ```jsonc
 {
@@ -230,9 +229,9 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-撤销与重做行为详见[快照指南](/zh/docs/configure/snapshots)。
+关于撤销和重做的行为，请参阅[快照指南](/zh/docs/configure/snapshots)。
 
-### 文件监视
+### 文件监听
 
 忽略不应触发文件系统更新的文件和目录。
 
@@ -244,9 +243,9 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-### 格式化工具
+### 格式化程序
 
-在 `write`、`edit` 或 `patch` 工具修改文件后对其进行格式化。将 `formatter` 设为 `true` 可启用可用的内置格式化工具。
+在 `write`、`edit` 或 `patch` 工具修改文件后对其进行格式化。将 `formatter` 设为 `true` 可启用所有可用的内置格式化程序。
 
 ```jsonc
 {
@@ -254,11 +253,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-内置与自定义格式化工具详见[格式化工具指南](/zh/docs/configure/formatters)。
+关于内置格式化程序和自定义格式化程序，请参阅[格式化程序指南](/zh/docs/configure/formatters)。
 
 ### 媒体
 
-控制 `read` 工具加载的超大图片在发送给模型之前如何缩放或拒绝。
+控制 `read` 工具加载的超大图片在发送给模型之前如何缩放或被拒绝。
 
 ```jsonc
 {
@@ -273,11 +272,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-图片处理与限制详见[附件指南](/zh/docs/configure/attachments)。
+关于图片处理和限制，请参阅[附件指南](/zh/docs/configure/attachments)。
 
 ### 输出
 
-设置从工具结果中保留的最大行数与字节数。
+设置工具结果最多保留的行数和字节数。
 
 ```jsonc
 {
@@ -290,7 +289,7 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 
 ### 搜索
 
-选择 OpenCode 进行网络搜索的方式。使用 `"random"` 可自动选择可用的提供商。
+选择 OpenCode 搜索网页的方式。使用 `"random"` 可自动选择一个可用的提供商。
 
 ```jsonc
 {
@@ -300,11 +299,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-提供商、凭据、选择方式、速率限制与禁用搜索详见[网络搜索指南](/zh/docs/configure/websearch)。
+提供商、凭据、选择方式、速率限制以及如何禁用搜索，请参阅[网页搜索指南](/zh/docs/configure/websearch)。
 
 ### MCP
 
-配置本地和远程 Model Context Protocol 服务器。全局的 `mcp.timeout` 值适用于配置文件中定义的服务器；每个服务器的 `timeout` 会覆盖它们。
+配置本地和远程 Model Context Protocol 服务器。全局 `mcp.timeout` 适用于配置文件中的服务器；每个服务器自己的 `timeout` 会覆盖它。
 
 ```jsonc
 {
@@ -319,11 +318,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-远程服务器、OAuth、环境变量与超时详见 [MCP 指南](/zh/docs/configure/mcp-servers)。
+关于远程服务器、OAuth、环境变量和超时，请参阅 [MCP 指南](/zh/docs/configure/mcp-servers)。
 
 ### 上下文压缩
 
-控制自动上下文压缩，以及它保留多少最近的上下文。
+控制自动上下文压缩，以及压缩时保留多少最近的上下文。
 
 ```jsonc
 {
@@ -332,12 +331,14 @@ OpenCode 按从最低到最高的优先级应用这些文件：
     "keep": {
       "tokens": 15000,
     },
-    "buffer": 20000,
+    "buffer": "15%",
   },
 }
 ```
 
-本地摘要仍是默认方式。对于自动与手动请求，可通过提供商或模型策略选择启用提供商原生的上下文压缩：
+`buffer` 是在自动压缩开始前保留为空的模型上下文窗口比例。
+
+默认仍使用本地摘要。你可以在提供商或模型上设置，让自动和手动压缩请求都改用提供商原生压缩：
 
 ```jsonc
 {
@@ -352,27 +353,27 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-模型级设置会覆盖提供商设置。自动上下文压缩使用所选模型的可用输入预算。提供商检查点会在本地摘要用于保留尾部内容的同一 `compaction.keep.tokens` 预算内保留最近的用户消息。顶层的 `compaction.auto: false` 会禁用新的自动上下文压缩，而不会丢弃已安装的检查点。预算设定与溢出恢复详见[上下文压缩指南](/zh/docs/configure/compaction)。
+模型设置会覆盖提供商设置。自动压缩以所选模型的可用输入预算为准。提供商检查点会把最近的用户消息保留在同一个 `compaction.keep.tokens` 预算内，本地摘要保留尾部内容时使用的也是这个预算。将顶层的 `compaction.auto` 设为 `false` 会停止新的自动压缩，但不会丢弃已生成的检查点。关于预算计算和溢出恢复，请参阅[上下文压缩指南](/zh/docs/configure/compaction)。
 
-### 预热
+### 会话预热
 
-通过周期性的瞬时请求保持最近活跃的模型会话处于预热状态。预热默认禁用；将其设为 `true` 可使用 4 分钟的空闲间隔和 30 分钟的活跃窗口。
+定期发送临时请求，让最近活跃的模型会话保持预热。预热默认关闭；设为 `true` 后，会在每个模型的缓存过期前进行预热，最长持续 30 分钟。
 
 ```jsonc
 {
   "warming": {
     "prompt": "Do not perform any work. Reply with exactly: OK",
-    "interval": "4 minutes",
+    "interval": "auto",
     "duration": "30 minutes",
   },
 }
 ```
 
-请求行为、自定义方式与成本考量详见[预热指南](/zh/docs/configure/warming)。
+提供商或模型的 `settings.cache.warming` 会覆盖此设置，`settings.cache.ttl` 设置提供商保留缓存的时长。请求行为、自定义方式和费用方面的考量请参阅[预热指南](/zh/docs/configure/warming)，`cache.ttl` 请参阅[缓存生命周期](/zh/docs/configure/models#cache-lifetime)。
 
-### 智能体技能
+### 技能
 
-添加 OpenCode 应当用于搜索智能体技能的目录或 URL。
+添加 OpenCode 查找 agent 技能时要搜索的目录或 URL。
 
 ```jsonc
 {
@@ -380,7 +381,7 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-技能结构与 `.opencode/skills/` 下的自动发现详见[技能指南](/zh/docs/configure/agent-skills)。
+关于技能的结构以及 `.opencode/skills/` 下的自动发现，请参阅[技能指南](/zh/docs/configure/agent-skills)。
 
 ### 命令
 
@@ -397,11 +398,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-参数、模型、智能体与基于文件的命令详见[命令指南](/zh/docs/configure/commands)。
+关于参数、模型、agent 以及基于文件的命令，请参阅[命令指南](/zh/docs/configure/commands)。
 
 ### 指令
 
-声明额外的指令文件、glob 或 HTTP(S) URL。OpenCode 会将它们与所发现的 `AGENTS.md` 文件一并加载。
+声明额外的指令文件、glob 模式或 HTTP(S) URL。OpenCode 会把它们与发现的 `AGENTS.md` 文件一起加载。
 
 ```jsonc
 {
@@ -409,11 +410,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-项目指令与 `AGENTS.md` 详见[指令指南](/zh/docs/configure/rules)。
+关于项目指令和 `AGENTS.md`，请参阅[指令指南](/zh/docs/configure/rules)。
 
 ### 引用
 
-将本地目录或 Git 仓库作为具名的辅助上下文提供使用。
+将本地目录或 Git 仓库以具名辅助上下文的形式提供给 OpenCode。
 
 ```jsonc
 {
@@ -430,11 +431,11 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-简写形式、可见性与路径解析详见[引用指南](/zh/docs/configure/references)。
+关于简写形式、可见性和路径解析，请参阅[引用指南](/zh/docs/configure/references)。
 
-### 工作树
+### Worktree
 
-设置新本地工作树的父目录。OpenCode 会附加所请求或生成的工作树名称。
+设置新建本地 worktree 的父目录。OpenCode 会在其后追加指定的或自动生成的 worktree 名称。
 
 ```jsonc
 {
@@ -444,9 +445,9 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-相对路径基于项目保存的规范检出进行解析。这同样适用于全局与项目配置；绝对路径按原样使用，`~/` 则基于用户的主目录解析。
+相对路径基于项目已保存的规范检出目录解析，全局配置和项目配置都是如此。绝对路径按原样使用，`~/` 则解析为用户主目录。
 
-例如，以下全局配置将新工作树放在各项目自己的 `.lane/trees/` 目录下：
+例如，下面的全局配置会把新的 worktree 放在每个项目自己的 `.lane/trees/` 目录下：
 
 ```jsonc
 {
@@ -456,13 +457,13 @@ OpenCode 按从最低到最高的优先级应用这些文件：
 }
 ```
 
-若无此设置，创建时将使用服务器数据目录下的 `worktree/<first-six-project-ID-characters>`。工作树的创建与刷新会从项目保存的规范检出加载配置，包括其他克隆共享其项目 ID 的情况。修改该设置不会移动已有工作树。
+如果没有这项设置，worktree 会创建在服务器数据目录的 `worktree/<first-six-project-ID-characters>` 下。创建和刷新 worktree 时，会从项目已保存的规范检出目录加载配置，即使有其他克隆共享该项目 ID 也是如此。修改此设置不会移动已有的 worktree。
 
-Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#worktrees)会自动成为该插件运行时中的默认值。项目操作使用规范检出的运行时。策略相关的选项属于该插件，而非 `worktree` 配置对象。
+Git 是内置的默认策略。注册了策略的[插件](/zh/docs/develop/plugins#worktrees)会自动成为该插件运行时中的默认策略。项目操作使用规范检出目录所在的运行时。特定策略的选项属于对应插件，不放在 `worktree` 配置对象中。
 
 ### 插件
 
-从包或本地插件目录加载插件。当插件接受选项时，使用对象形式。
+从包或本地插件目录加载插件。插件接受选项时，请使用对象形式。
 
 ```jsonc
 {
@@ -478,11 +479,11 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
 }
 ```
 
-插件加载与配置详见[插件指南](/zh/docs/configure/plugins)。
+关于插件的加载和配置，请参阅[插件指南](/zh/docs/configure/plugins)。
 
 ### 提供商
 
-配置提供商，并添加或覆盖其模型、请求设置、请求头与模型变体。
+配置提供商，并添加或覆盖其模型、请求设置、请求头和模型变体。
 
 ```jsonc
 {
@@ -503,13 +504,13 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
 }
 ```
 
-提供商的 `settings.transport: "websocket"` 会选择其会话 WebSocket。
+提供商的 `settings.transport: "websocket"` 会让该提供商的会话使用 WebSocket。
 
-凭据、自定义端点、提供商包、WebSocket 传输与模型配置详见[提供商指南](/zh/docs/providers)。
+关于凭据、自定义端点、提供商包、WebSocket 传输方式和模型配置，请参阅[提供商指南](/zh/docs/providers)。
 
 ## 变量
 
-你可以在配置文件中使用变量替换来引用环境变量与文件内容。将引用放在 JSON 字符串内。
+你可以在配置文件中使用变量替换来引用环境变量和文件内容。请将引用放在 JSON 字符串中。
 
 ### 环境变量
 
@@ -529,7 +530,7 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
 }
 ```
 
-如果环境变量未设置，它将被替换为空字符串。
+如果环境变量未设置，会被替换为空字符串。
 
 ### 文件
 
@@ -553,17 +554,17 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
 - 相对于配置文件所在目录
 - 绝对路径，或以 `~/` 开头表示你的主目录
 
-如果文件不存在，它将被替换为空字符串。
+如果文件不存在，会被替换为空字符串。
 
-这些适用于：
+这些变量适用于：
 
 - 将 API 密钥等敏感数据保存在单独的文件中。
-- 在多个配置文件之间共享通用配置片段。
+- 在多个配置文件之间共享通用的配置片段。
 
-## 实验性
+## 实验性设置
 
 <Callout type="warning">
-  实验性设置可能在任何版本中变更、损坏或被移除，且不另行通知。不要在稳定工作流中依赖它们。
+  实验性设置可能在任何版本中更改、失效或被移除，且不会另行通知。请不要依赖它们来维持稳定的工作流。
 </Callout>
 
 所有实验性设置都位于 `experimental` 键下：
@@ -574,40 +575,37 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
   "experimental": {
     "todo": true,
     "subagent_depth": 2,
-    "portable_shell_scanner": true,
-    "background_compaction": true,
+    "image_generate": { "model": "openai/gpt-image-2" },
     "location_idle_timeout": "4 hours",
   },
 }
 ```
 
-### 待办事项
+### 待办
 
-将 `todo` 设为 `true` 可为智能体提供 `todowrite` 工具，用于跟踪多步骤工作。默认为 `false`。
+将 `todo` 设为 `true`，可以为 agent 提供一个 `todowrite` 工具，用于跟踪多步骤工作。默认为 `false`。
 
-### 子智能体深度
+### subagent 深度
 
-`subagent_depth` 设置子智能体可以启动自身子智能体的嵌套深度。默认为 `1`，即子智能体不能再启动另一个子智能体。
+`subagent_depth` 设置 subagent 可以再启动 subagent 的层数。默认为 `1`，因此 subagent 不能再启动 subagent。
 
-### 可移植 shell 扫描器
+### 图片生成
 
-将 `portable_shell_scanner` 设为 `true` 可替换权限检查所使用的默认 tree-sitter shell 扫描器。默认为 `false`。其行为详见[权限](/zh/docs/configure/permissions#scanner)。
-
-### 后台上下文压缩
-
-将 `background_compaction` 设为 `true` 可在需要之前于后台写入上下文压缩摘要，从而使自动上下文压缩不会暂停会话。默认为 `false`。工作原理详见[上下文压缩](/zh/docs/configure/compaction#background-compaction)。
+`image_generate` 设置 [`generate_image`](/zh/docs/configure/tools#image-generate) 工具的默认模型，格式为 `providerID/modelID`，可以带 `#variant`。当该模型不可用或无法处理请求时，OpenCode 会自动选择另一个图片模型。
 
 ```jsonc
 {
   "experimental": {
-    "background_compaction": true,
+    "image_generate": {
+      "model": "openai/gpt-image-2",
+    },
   },
 }
 ```
 
-### 位置空闲超时
+### Location 空闲超时
 
-`location_idle_timeout` 控制项目位置在多长时间内没有会话活动后，OpenCode 会卸载其服务。它接受如 `"2 hours"` 这样的时长，默认为 `"60 minutes"`。正在运行的会话和后台任务会保持位置处于加载状态。将其设为 `false` 可永不卸载空闲位置。项目配置可覆盖全局值。
+`location_idle_timeout` 控制一个项目 Location 在多久没有会话活动后，OpenCode 会卸载其服务。它接受 `"2 hours"` 这样的时长，默认为 `"60 minutes"`。运行中的会话和后台任务会让 Location 保持加载。设为 `false` 可永不卸载空闲 Location。项目配置可以覆盖全局值。
 
 ```jsonc
 {
@@ -619,4 +617,4 @@ Git 是内置默认值。注册了策略的[插件](/zh/docs/develop/plugins#wor
 
 ### 已弃用的策略
 
-`experimental.policies` 已弃用。请改用顶层的 [`policies`](/zh/docs/configure/policies)。旧键仍然有效，并会合并进 `policies`。
+`experimental.policies` 已弃用。请改用顶层的 [`policies`](/zh/docs/configure/policies)。旧键仍然有效，并会合并到 `policies` 中。

@@ -9,11 +9,11 @@ export const metadata = {
   },
 }
 
-OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型目录。对于大多数提供商，请先连接账户，然后选择模型。
+OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商和模型目录。对于大多数提供商，先连接账号，再选择模型即可。
 
 ## 设置
 
-运行 `/connect`，选择提供商并输入其凭证。然后运行 `/models` 选择其中一个模型。
+运行 `/connect`，选择一个提供商并输入其凭据。然后运行 `/models`，从该提供商的模型中选择一个。
 
 ```text
 /connect
@@ -22,7 +22,7 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 
 ## Go
 
-[OpenCode Go](/zh/docs/console/go) 是一项可选订阅，提供由 OpenCode 团队测试过的编程模型。在[控制台](https://opencode.ai/console)中订阅，复制你的 API 密钥，然后以 **OpenCode Go** 身份进行连接。
+[OpenCode Go](/zh/docs/console/go) 是一项可选订阅，提供经 OpenCode 团队测试的编程模型。在[控制台](https://opencode.ai/console)订阅并复制 API 密钥，再选择 **OpenCode Go** 作为提供商并连接。
 
 ```text
 /connect
@@ -30,27 +30,27 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 /models
 ```
 
-参阅 [Go 指南](/zh/docs/console/go)了解用量限制、端点与隐私详情。
+用量限制、端点和隐私等详情请参阅 [Go 指南](/zh/docs/console/go)。
 
 ## ChatGPT
 
-使用 ChatGPT Plus 或 Pro 计划代替 OpenAI API 密钥。连接 **OpenAI**，然后选择 **Sign in with ChatGPT** 或任一旧版 **Codex** 登录方式。用量计入你的订阅计划，因此这些模型不显示费用。
+使用 ChatGPT Plus 或 Pro 套餐，而不是 OpenAI API 密钥。连接 **OpenAI**，然后选择 **Sign in with ChatGPT** 或某个旧版 **Codex** 登录方式。用量会计入你的套餐，因此这些模型不会显示费用。
 
 ```text
 /connect
 /models
 ```
 
-### 上下文限制
+### 上下文上限
 
-默认情况下，OpenCode 会将这些登录方式的上下文窗口上限设为低于各模型的真实上限。该上限与 Codex 的默认值一致，因此你的套餐用量消耗速率与其他 OpenAI 产品相近。
+使用这些方式登录时，OpenCode 默认会将上下文窗口设得比模型的实际上限更小。这些上限与 Codex 的默认值一致，因此消耗套餐额度的速度和其他 OpenAI 产品相近。
 
-| 模型 | 输入上限 |
+| 模型                 | 输入上限 |
 | --------------------- | ----------- |
-| GPT-6.1 Sol 及更新版本 | 500,000 |
-| 更早的模型 | 272,000 |
+| GPT-6.1 Sol 及更新模型 | 500,000     |
+| 更早的模型          | 272,000     |
 
-如需退出该行为，请在配置中禁用该上限插件。`-` 前缀表示关闭内置插件；其余插件保持启用。
+要取消该限制，请在配置中禁用上限插件。`-` 前缀会关闭内置插件，其他插件保持启用。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -58,9 +58,27 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 }
 ```
 
-## 自定义
+## Claude Agent
 
-当某个提供商的 API 尚未收录在目录中时，可添加提供商。以下 OpenAI 兼容示例一并定义了凭证、运行时包、端点和首个模型。
+使用你的 Claude 套餐或其他 Claude Code 登录。Claude Agent 会在你的机器上运行 Claude Code，因此请先安装 Claude Code 2.1.248 或更高版本并登录。
+
+```bash
+claude auth login
+```
+
+然后连接 **Claude Agent** 并选择一个模型。模型列表来自 Claude Code。推理强度以变体形式表示，例如 `claude-agent/opus#high`。
+
+```text
+/connect
+# Select Claude Agent.
+/models
+```
+
+详情请参阅 [Claude Agent](/zh/opencode-claude)。
+
+## 自定义提供商
+
+如果某个提供商的 API 不在目录中，可以自行添加。下面这个兼容 OpenAI 的示例同时定义了凭据、运行时包、端点和第一个模型。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -83,23 +101,23 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 }
 ```
 
-`providers` 对象以模型引用中使用的提供商 ID 作为键，例如 `acme/qwen3-coder`。
+`providers` 对象以提供商 ID 为键。引用模型时会用到这个 ID，例如 `acme/qwen3-coder`。
 
 | 字段 | 用途 |
 | --- | --- |
 | `name` | 显示名称。 |
-| `env` | 可提供凭证的环境变量名称，按优先顺序排列。 |
-| `package` | 运行时提供商包。 |
-| `canonical` | 内置提供商 ID，本提供商继承其目录默认值。 |
-| `compatibility` | 应用于该提供商所有模型的请求与响应兼容性覆盖。模型的 `compatibility` 可覆盖个别字段。`supportsThinkingBlockBinding` 与 `supportsEffortUpdates` 仅限模型级。 |
-| `settings` | 传递给运行时包的类型化 OpenCode 控件与 JSON 选项。 |
-| `headers` | 添加到请求的字符串值 HTTP 头。 |
-| `body` | 合并到请求体的 JSON 字段。 |
+| `env` | 可提供凭据的环境变量名，按顺序排列。 |
+| `package` | 提供商的运行时包。 |
+| `canonical` | 内置提供商 ID，当前提供商会继承它的目录默认值。 |
+| `compatibility` | 该提供商所有模型共用的 API 特性。请参阅[兼容性](/zh/docs/configure/models#compatibility)。 |
+| `settings` | 带类型的 OpenCode 控制项，以及传给运行时包的 JSON 选项。 |
+| `headers` | 添加到请求中的 HTTP 请求头，值为字符串。 |
+| `body` | 合并到请求体中的 JSON 字段。 |
 | `models` | 要添加或覆盖的模型，以 OpenCode 模型 ID 为键。 |
 
 ## 端点
 
-覆盖 `settings.baseURL` 可让目录中的提供商经由代理或兼容端点发出请求。其现有的包、模型与连接仍然适用。
+覆盖 `settings.baseURL`，就可以把发给目录中某个提供商的请求改发到代理或兼容端点，原来的包、模型和连接不变。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -114,11 +132,11 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 }
 ```
 
-`settings` 与具体包相关。只有当所选包支持该字段时才会生效。
+`settings` 的内容取决于具体的包。只有所选包支持的字段才会生效。
 
 ## 请求
 
-`headers` 用于附加 HTTP 头，`body` 用于应合并到每个请求体的 JSON 字段。
+使用 `headers` 添加额外的 HTTP 请求头，使用 `body` 添加要合并到每个请求体的 JSON 字段。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -138,7 +156,7 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 }
 ```
 
-当提供商仅有部分流量需要覆盖时，也可在模型或变体上设置这两个字段。
+如果只有部分请求需要覆盖，也可以在模型或变体上设置这两个字段。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -163,7 +181,7 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商与模型�
 
 ## 超时
 
-HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分钟。将提供商的 `settings.headerTimeout` 或 `settings.chunkTimeout` 设为毫秒数可更改上限，设为 `false` 可禁用该限制。`settings.timeout` 额外限制从发送到响应完成的整个请求时长；它没有默认值。这些配置项在整个提供商范围内生效，而非按模型或变体生效。在 WebSocket 传输上，`chunkTimeout` 改为限制帧之间的间隔，默认为三十分钟。
+HTTP 请求等待响应头的时间最长为五分钟，流式响应中两个数据块之间的等待时间最长为十五分钟。将提供商的 `settings.headerTimeout` 或 `settings.chunkTimeout` 设为毫秒数可以修改对应的上限，设为 `false` 则禁用该上限。`settings.timeout` 还可以限制整个请求从发送到响应完成的总时长，它没有默认值。这些配置作用于整个提供商，不能按模型或变体单独设置。在 WebSocket 传输中，`chunkTimeout` 改为限制两帧之间的间隔，默认值为三十分钟。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -179,11 +197,11 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 }
 ```
 
-超过任一限制的请求将以传输错误失败。OpenCode 会对超时请求最多重试三次后放弃。
+超过任一上限的请求都会以传输错误失败。OpenCode 会对超时的请求最多重试三次，然后放弃。
 
 ## 请求编码
 
-`settings.encoding` 以 `"zstd"` 或 `"gzip"` 压缩 HTTP 请求体，或以 `"none"` 发送纯 JSON。可在提供商、模型或变体上设置；取最具体的值。仅启用端点能解码的编码：大多数提供商与网关会拒绝压缩请求体。在使用 ChatGPT 登录且未配置自定义 `baseURL` 时，OpenAI 默认为 `"zstd"`；API 密钥则发送纯 JSON。WebSocket 消息不受影响。
+`settings.encoding` 可以使用 `"zstd"` 或 `"gzip"` 压缩 HTTP 请求体，或者用 `"none"` 发送未压缩的 JSON。它可以设置在提供商、模型或变体上，以最具体的值为准。只有当端点能够解码时才应启用压缩：大多数提供商和网关会拒绝压缩过的请求体。使用 ChatGPT 登录且未配置自定义 `baseURL` 时，OpenAI 默认使用 `"zstd"`；使用 API 密钥时发送未压缩的 JSON。WebSocket 消息不受影响。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -198,7 +216,7 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 
 ## 包
 
-`package` 字段选择与提供商通信的运行时。对于实现 OpenAI 请求格式的 API，请使用兼容运行时。
+`package` 字段用于选择与提供商通信的运行时。对于实现了 OpenAI 请求格式的 API，请使用兼容运行时。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -217,7 +235,7 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 }
 ```
 
-原生包选项包括：
+可用的原生包包括：
 
 - `@opencode/ai/providers/openai`
 - `@opencode/ai/providers/openai/chat`
@@ -243,7 +261,7 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 - `@opencode/ai/providers/openrouter`
 - `@opencode/ai/providers/xai`
 
-也可使用 npm 包（如 `@acme/opencode-provider`）或本地包的绝对 `file://` URL。
+你也可以使用 npm 包（例如 `@acme/opencode-provider`），或者用绝对 `file://` URL 指向本地包。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -259,7 +277,7 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 
 ## 模型
 
-在提供商的 `models` 映射中添加或覆盖模型。映射键是 OpenCode 使用的模型 ID；`modelID` 更改发送给提供商的 ID。
+在提供商的 `models` 映射中添加或覆盖模型。映射的键是 OpenCode 使用的模型 ID；`modelID` 用于修改发送给提供商的 ID。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -280,26 +298,27 @@ HTTP 请求等待响应头最多五分钟，流式响应块之间最多十五分
 
 | 字段 | 用途 |
 | --- | --- |
-| `modelID` | 发送给提供商的模型或部署 ID。 |
+| `modelID` | 发送给提供商的模型 ID 或部署 ID。 |
 | `name` | 显示名称。 |
-| `family` | 用于对相关模型分组的模型系列。 |
+| `family` | 模型系列，用于对相关模型分组。 |
+| `type` | 模型产出的内容：`chat`、`decision`、`image`、`video`、`realtime`、`embedding` 或 `transcription`。默认为 `chat`，只有对话模型会提供给会话使用。以语音作答的实时模型会提供给语音使用，将其设为 `disabled: true` 则不会提供。 |
 | `releaseDate` | 发布日期，格式为 `YYYY-MM-DD` 或 `YYYY-MM`。 |
-| `package` | 该模型的运行时覆盖。 |
-| `settings` | 模型级 OpenCode 控件与包相关的 JSON 设置。 |
-| `headers` | 额外的字符串值请求头。 |
+| `package` | 为该模型覆盖运行时。转写模型需指定其转写协议，例如 `@opencode/ai/protocols/openai-transcription`；实时模型无需指定，因为语音会话通过其 API 启动。 |
+| `settings` | 模型级的 OpenCode 控制项，以及特定于包的 JSON 设置。 |
+| `headers` | 额外的字符串类型请求头。 |
 | `body` | 额外的 JSON 请求体字段。 |
-| `capabilities` | 工具支持、可接受的输入与输出媒体类型、温度支持，以及推理控件。 |
-| `compatibility` | 请求与响应兼容性覆盖。 |
-| `variants` | 具有各自 `settings`、`headers` 与 `body` 的命名变体。 |
-| `cost` | 每百万 token 的输入、输出及可选缓存定价。 |
-| `limit` | 上下文、输入与输出 token 上限。 |
-| `disabled` | 为 `true` 时从可选列表中移除该模型。 |
+| `capabilities` | 工具支持、可接受的输入和输出媒体类型、对采样温度的支持，以及推理控制项。 |
+| `compatibility` | 此模型的 API 特性，会覆盖提供商的设置。请参阅[兼容性](/zh/docs/configure/models#compatibility)。 |
+| `variants` | 命名变体，各自拥有独立的 `settings`、`headers` 和 `body`。 |
+| `cost` | 每百万 token 的输入、输出价格，以及可选的缓存价格。 |
+| `limit` | 上下文、输入和输出的 token 上限。 |
+| `disabled` | 设为 `true` 时，该模型不再出现在可选列表中。 |
 
-参阅[模型](/zh/docs/configure/models)了解选择、默认值、能力、上限、费用与变体。
+模型的选择、默认值、能力、上限、费用和变体请参阅[模型](/zh/docs/configure/models)。
 
 ## Azure
 
-Azure 的标准目录端点除凭证外还需要资源名称。设置一次 `settings.resourceName`，然后连接 API 密钥，或按[提供商账户](/zh/docs/cli/providers)所述使用来自 Azure CLI 的 Microsoft Entra ID 会话。
+Azure 的标准目录端点除了凭据之外，还需要资源名称。设置一次 `settings.resourceName`，然后按照[提供商账号](/zh/docs/cli/providers)中的说明，连接 API 密钥或使用 Azure CLI 中的 Microsoft Entra ID 会话。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -314,7 +333,7 @@ Azure 的标准目录端点除凭证外还需要资源名称。设置一次 `set
 }
 ```
 
-可在 [Azure 门户](https://portal.azure.com/) 或 [Microsoft Foundry](https://ai.azure.com/) 中找到 **Resource name**。它也是端点的第一部分，例如 `https://my-models.openai.azure.com/` 与 `https://my-models.services.ai.azure.com/`。
+可以在 [Azure portal](https://portal.azure.com/) 或 [Microsoft Foundry](https://ai.azure.com/) 中找到 **Resource name**（资源名称）。例如，在 `https://my-models.openai.azure.com/` 和 `https://my-models.services.ai.azure.com/` 这两个端点中，域名的第一段就是资源名称。
 
 ```bash
 az cognitiveservices account list \
@@ -322,39 +341,39 @@ az cognitiveservices account list \
   --output table
 ```
 
-如需使用 Entra ID，请安装 [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) 并登录，然后在连接 Azure 时选择 **Microsoft Entra ID (Azure CLI)**。
+要使用 Entra ID，请安装 [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) 并登录，然后在连接 Azure 时选择 **Microsoft Entra ID (Azure CLI)**。
 
 ```bash
 az login
 ```
 
-若配置或环境尚未提供资源名称，请在连接时输入。随连接保存的资源名称优先于配置；如需更改请重新连接。
+如果配置或环境中尚未提供资源名称，请在连接时输入。随连接保存的资源名称优先于配置；如需修改，请重新连接。
 
-Azure CLI 连接使用 Azure CLI 中所选的账户。对于其他租户或订阅中的资源，请显式选择二者。
+Azure CLI 连接使用 Azure CLI 中当前选中的账号。如果资源位于其他租户或订阅中，请显式选择两者。
 
 ```bash
 az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-`AZURE_RESOURCE_NAME` 可向 OpenCode 服务器提供资源名称，无需配置。旧版 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` 变量同样有效。
+除了配置之外，也可以通过 `AZURE_RESOURCE_NAME` 向 OpenCode 服务器提供资源名称。旧的 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` 变量同样有效。
 
 ### 部署
 
-Azure 仅通过部署提供模型，因此 OpenCode 会列出你资源下的部署并显示它们，而非整个 Azure 目录。该列表会在启动后、连接后以及切换账户后于后台加载。若要纳入之后新增的部署，请重启 OpenCode 或重新连接。
+Azure 必须先部署模型才能提供服务，因此 OpenCode 会显示你的资源下的部署列表，而不是整个 Azure 目录。该列表会在启动、连接或切换账号后在后台加载。要获取后来添加的部署，请重启 OpenCode 或重新连接。
 
-- 在连接的列表加载完成之前，或加载失败时，整个目录保持可用。
-- 同一连接的重新加载失败时，保留其上一次完整清单。
-- 切换账户绝不会显示前一账户的清单；新账户从整个目录开始。
-- 部署从其目录模型继承上限、费用与能力。
+- 在某个连接的列表加载完成之前，或者加载失败时，整个目录仍然可用。
+- 同一连接重新加载失败时，会保留上一次完整的部署清单。
+- 切换账号后不会显示上一个账号的部署清单。新账号会先显示整个目录。
+- 部署会继承其对应目录模型的上限、费用和能力。
 
-部署名称即其模型 ID，采用小写，因为 Azure 在名称中忽略大小写，例如 `azure/gpt-production`。以模型命名的部署（如 `gpt-6-luna`）保留目录 ID。当其他部署被添加或移除时，这些 ID 保持稳定。
+OpenCode 用部署名称作为模型 ID。Azure 的名称不区分大小写，因此 ID 统一使用小写，例如 `azure/gpt-production`。以模型命名的部署（例如 `gpt-6-luna`）会保留目录中的 ID。添加或删除其他部署时，这些 ID 保持不变。
 
-OpenCode 通过部署所部署的模型将部署与目录匹配；当 Azure 对模型的拼写不同时（例如用 `gpt-4` 表示 GPT-4 Turbo），则按名称匹配。以其他模型命名的部署（例如部署 `gpt-6-luna` 的 `gpt-6.1-sol`）将显示该模型的名称、上限与费用。
+OpenCode 会先按部署所用的模型匹配目录。如果 Azure 的模型名称写法不同，例如将 GPT-4 Turbo 写作 `gpt-4`，则按部署名称匹配。如果部署以另一个模型命名，例如名为 `gpt-6.1-sol` 的部署实际用的是 `gpt-6-luna`，OpenCode 会显示实际模型的名称、上限和费用。
 
-使用 Azure CLI 时，OpenCode 通过 Azure 管理 API 列出部署，这需要对资源的读取权限。若失败，以及始终在使用 API 密钥的情况下，将使用该资源的旧版部署清单。发现过程会在发布列表前读取所有分页。自定义 `settings.baseURL` 时保留目录。
+使用 Azure CLI 时，OpenCode 通过 Azure 管理 API 获取部署列表，需要有权读取该资源。如果获取失败，或使用的是 API 密钥，OpenCode 就会改读该资源的旧版部署清单。OpenCode 会读完所有分页再显示列表。如果配置了自定义 `settings.baseURL`，则仍显示目录。
 
-当部署的模型不在目录中（例如微调模型），或需自行将模型 ID 映射到部署时，请显式配置部署。OpenCode 会记录一条警告并指名这些部署。显式配置的模型始终保留。
+如果部署的模型不在目录中（例如微调模型），或者你想自己将模型 ID 映射到某个部署，请显式配置该部署。OpenCode 会记录一条警告，列出这类部署的名称。显式配置的模型始终会保留。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -371,12 +390,12 @@ OpenCode 通过部署所部署的模型将部署与目录匹配；当 Azure 对�
 }
 ```
 
-你的身份需要具备以下角色之一：
+你的身份需要具有以下角色之一：
 
-- 针对 Azure OpenAI 模型：**Cognitive Services OpenAI User**。
-- 针对其他 Foundry 模型：**Cognitive Services User**。
+- **Cognitive Services OpenAI User**，用于 Azure OpenAI 模型。
+- **Cognitive Services User**，用于其他 Foundry 模型。
 
-如果请求使用了错误租户的令牌，请使用所需租户重新登录。
+如果请求使用了其他租户的令牌，请切换到正确的租户，再重新登录。
 
 ```bash
 az login --tenant TENANT_ID
@@ -384,14 +403,14 @@ az login --tenant TENANT_ID
 
 ## Bedrock
 
-Amazon Bedrock 使用 AWS 默认凭证链。命名的 AWS 配置文件是最简单的持久化设置；OpenCode 也识别访问密钥环境变量、Web 身份与容器凭证。
+Amazon Bedrock 使用 AWS 默认凭据链。使用具名的 AWS 凭据配置是最简单的长期设置方式。OpenCode 也支持通过环境变量提供访问密钥，以及使用 Web 身份或容器凭据。
 
 ```bash
 aws configure sso --profile work
 aws sso login --profile work
 ```
 
-在提供商设置中选择配置文件与区域。已配置的 `profile`、`AWS_PROFILE`、`AWS_ACCESS_KEY_ID`、Web 身份令牌文件或容器凭证 URI 会激活该提供商；仅有区域则不会。
+在提供商设置中选择凭据配置和区域。只要配置了 `profile`、`AWS_PROFILE`、`AWS_ACCESS_KEY_ID`、Web 身份令牌文件或容器凭据 URI，就能启用该提供商；仅设置区域还不够。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -407,7 +426,7 @@ aws sso login --profile work
 }
 ```
 
-若未显式指定区域，OpenCode 依次使用 `AWS_REGION`、`AWS_DEFAULT_REGION`，最后为 `us-east-1`。对于私有或 VPC 端点，设置 `baseURL` 并保持相同的配置文件与区域。
+如果没有显式指定区域，OpenCode 会先读取 `AWS_REGION`，其次是 `AWS_DEFAULT_REGION`；两者都未设置时用 `us-east-1`。如需使用私有端点或 VPC 端点，请设置 `baseURL`，凭据配置和区域保持不变。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -424,11 +443,11 @@ aws sso login --profile work
 }
 ```
 
-Bedrock API 密钥使用 `AWS_BEARER_TOKEN_BEDROCK`。其他 AWS 变量用于 SigV4，不会作为 OpenCode API 密钥账户存储。
+Bedrock API 密钥使用 `AWS_BEARER_TOKEN_BEDROCK`。其他 AWS 变量用于 SigV4 签名，不会作为 OpenCode 的 API 密钥账号保存。
 
 ## Vertex
 
-Google Vertex 使用应用默认凭证（Application Default Credentials，ADC），并在其模型可用前需要一个项目。先创建本地 ADC，然后在提供商设置中设置项目与位置。
+Google Vertex 使用应用默认凭据（ADC），指定项目后才能使用模型。先创建本地 ADC，再在提供商设置中指定项目和位置。
 
 ```bash
 gcloud auth application-default login
@@ -448,13 +467,13 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode 也会按 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT`、`GCLOUD_PROJECT` 的顺序解析项目。位置从 `GOOGLE_VERTEX_LOCATION`、`GOOGLE_CLOUD_LOCATION` 或 `VERTEX_LOCATION` 解析，默认为 `us-central1`。
+OpenCode 也会依次从 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT` 或 `GCLOUD_PROJECT` 中解析项目。位置则从 `GOOGLE_VERTEX_LOCATION`、`GOOGLE_CLOUD_LOCATION` 或 `VERTEX_LOCATION` 中解析，默认为 `us-central1`。
 
 ```bash
 GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
 ```
 
-服务账号通过相同的 ADC 路径工作。将 `GOOGLE_APPLICATION_CREDENTIALS` 指向服务账号 JSON 文件，并仍通过设置或上述项目变量之一提供项目。
+服务账号同样通过 ADC 认证。将 `GOOGLE_APPLICATION_CREDENTIALS` 指向服务账号的 JSON 文件，再通过设置或上述环境变量指定项目。
 
 ```bash
 GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
@@ -462,11 +481,11 @@ GOOGLE_CLOUD_PROJECT=my-project \
 opencode --standalone
 ```
 
-对 Gemini、Anthropic 与 OpenAI 兼容的 Vertex 目录模型，统一使用 `google-vertex` 提供商 ID。旧的 `google-vertex-anthropic` 提供商 ID 在 V2 中不可用。
+Gemini、Anthropic 以及兼容 OpenAI 的 Vertex 目录模型统一使用 `google-vertex` 这一个提供商 ID。旧的 `google-vertex-anthropic` 提供商 ID 在 V2 中已不可用。
 
 ## Copilot
 
-GitHub Copilot 支持设备 OAuth，而非手动输入 API 密钥。连接 **GitHub Copilot**，选择 GitHub.com 或 GitHub Enterprise，完成设备流程，然后打开 `/models`。
+GitHub Copilot 使用设备 OAuth 授权，不支持手动输入 API 密钥。连接 **GitHub Copilot**，选择 GitHub.com 或 GitHub Enterprise，完成设备授权流程，然后打开 `/models`。
 
 ```text
 /connect
@@ -474,24 +493,24 @@ GitHub Copilot 支持设备 OAuth，而非手动输入 API 密钥。连接 **Git
 /models
 ```
 
-对于 GitHub Enterprise，请在提示时输入部署 URL 或域名。若可用，OpenCode 使用 GitHub 返回的 Copilot API 端点；否则从企业域名推导端点。
+对于 GitHub Enterprise，请在提示时输入部署 URL 或域名。如果 GitHub 返回了 Copilot API 端点，OpenCode 会直接使用；否则会根据企业域名推导端点。
 
 ```text
 company.ghe.com
 ```
 
-所连接的账户需要 Copilot Chat 访问权限。如果 GitHub 报告无相应权益，请注册 Copilot Free 或请组织分配 Copilot 席位，然后重新连接。OpenCode 会在登录后以及当前 Copilot 账户变更时获取该账户的当前模型列表。
+已连接的账号需要拥有 Copilot Chat 访问权限。如果 GitHub 提示没有使用资格，请注册 Copilot Free，或请组织为你分配 Copilot 席位，然后重新连接。登录后以及当前 Copilot 账号变更时，OpenCode 都会获取该账号最新的模型列表。
 
 ## Ollama
 
-启动 Ollama 并拉取模型。OpenCode 会探测 `http://127.0.0.1:11434`，发现补全模型，并无需连接账户即可将它们添加到 `/models`。
+启动 Ollama 并拉取一个模型。OpenCode 会探测 `http://127.0.0.1:11434`，发现补全模型并将其添加到 `/models` 中，无需连接账号。
 
 ```bash
 ollama serve
 ollama pull qwen3:8b
 ```
 
-使用 `settings.baseURL` 将 OpenCode 指向远程或代理的 Ollama 服务器。请包含 `/v1`；OpenCode 会据此推导原生的 `/api/tags` 与 `/api/show` 发现路径。`apiKey` 为可选项，会作为 bearer 令牌随发现与模型请求发送。
+使用 `settings.baseURL` 可以让 OpenCode 连接远程或经过代理的 Ollama 服务器。地址中需要包含 `/v1`，OpenCode 会据此推导出用于发现模型的原生路径 `/api/tags` 和 `/api/show`。如果设置了 `apiKey`，OpenCode 会将其作为 Bearer 令牌随模型发现请求和模型调用请求一起发送。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -507,11 +526,11 @@ ollama pull qwen3:8b
 }
 ```
 
-发现过程会定期刷新，并在临时故障期间保留上一次成功的清单。仅用于嵌入的模型不会出现，因为 OpenCode 只添加 Ollama 元数据中包含 `completion` 能力的模型。
+发现结果会定期刷新，在临时中断期间会保留上一次成功获取的模型清单。仅支持嵌入的模型不会出现，因为 OpenCode 只添加 Ollama 元数据中包含 `completion` 能力的模型。
 
-## 运行时
+## 本地运行时
 
-LM Studio 与 vLLM 也具备内置的本地发现能力。它们的默认端点分别为 `http://127.0.0.1:1234/v1` 与 `http://127.0.0.1:8000/v1`。
+LM Studio 和 vLLM 同样内置了本地发现功能。它们的默认端点分别是 `http://127.0.0.1:1234/v1` 和 `http://127.0.0.1:8000/v1`。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -527,11 +546,11 @@ LM Studio 与 vLLM 也具备内置的本地发现能力。它们的默认端点�
 }
 ```
 
-LM Studio 从 `/api/v1/models` 发现语言模型。vLLM 会先检查 `/health` 再读取 `/v1/models`；其发现过程无法推断工具支持，因此发现的 vLLM 模型默认禁用工具。对于其他 OpenAI 兼容运行时，请使用[自定义提供商](#custom)方案并显式列出其模型。
+LM Studio 从 `/api/v1/models` 发现语言模型。vLLM 会先检查 `/health`，再读取 `/v1/models`；它的发现机制无法推断是否支持工具，因此发现的 vLLM 模型默认禁用工具。对于其他兼容 OpenAI 的运行时，请按照[自定义提供商](#custom)的方法显式列出其模型。
 
 ## 网关
 
-OpenRouter 使用其原生运行时与目录。向 OpenCode 服务器提供 `OPENROUTER_API_KEY` 或连接 OpenRouter 账户，然后在提供商前缀之后使用完整的 OpenRouter 模型 ID 引用模型。
+OpenRouter 使用其原生运行时和目录。向 OpenCode 服务器提供 `OPENROUTER_API_KEY`，或者连接 OpenRouter 账号，然后在提供商前缀之后使用完整的 OpenRouter 模型 ID 引用模型。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -540,7 +559,7 @@ OpenRouter 使用其原生运行时与目录。向 OpenCode 服务器提供 `OPE
 }
 ```
 
-覆盖其端点或通过 OpenRouter 兼容网关路由时，请保留原生 OpenRouter 包。这会保留 OpenRouter 的请求与推理行为。
+覆盖 OpenRouter 的端点或通过兼容 OpenRouter 的网关路由时，请保留原生 OpenRouter 包。这样可以保留 OpenRouter 的请求和推理行为。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -558,7 +577,7 @@ OpenRouter 使用其原生运行时与目录。向 OpenCode 服务器提供 `OPE
 }
 ```
 
-对于暴露 OpenAI 兼容 API 但拥有自身模型清单的网关，请改为定义自定义提供商。配置键成为提供商前缀，每个 `models` 键成为可选的模型 ID。
+如果网关提供兼容 OpenAI 的 API，但有自己的模型清单，请改为定义自定义提供商。配置的键会成为提供商前缀，`models` 中的每个键都会成为可选的模型 ID。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -581,24 +600,27 @@ OpenRouter 使用其原生运行时与目录。向 OpenCode 服务器提供 `OPE
 
 ## 错误
 
-提供商与模型错误通常会指明失败的阶段。在更改包之前，请检查服务器进程环境与确切的模型 ID。
+提供商和模型的错误信息通常会指出失败的环节。在更换包之前，请先检查服务器进程的环境变量和确切的模型 ID。
 
-| 错误或症状 | 检查 |
+| 错误或现象 | 检查项 |
 | --- | --- |
-| `No model is available for session ...` | 当前没有可选的已启用模型。完成提供商相关设置，然后在 `/models` 中选择模型。 |
-| `Model unavailable: provider/model` | 提供商未激活、模型 ID 不存在或已禁用，或动态发现不再返回该模型。对于自定义别名，请检查 `models` 映射键而非 `modelID`。 |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | `baseURL` 中仍存在 `${NAME}` 占位符。请在 OpenCode 服务器上设置该变量，或将模板替换为完整端点。 |
-| `Azure resource name is missing` | 设置 `providers.azure.settings.resourceName`、`AZURE_RESOURCE_NAME`，或完整的 `settings.baseURL`。 |
-| Vertex 未出现 | 在提供商设置或受支持的项目变量中设置可解析的项目。仅有 ADC 不会激活该提供商。 |
-| Bedrock 未出现 | 提供配置文件或其他受支持的 AWS 凭证链输入。仅有 `AWS_REGION` 只会选择区域。 |
-| Ollama 没有模型 | 确认服务器在由 `baseURL` 推导的路径上暴露 `/api/tags` 与 `/api/show`，且 `/api/show` 报告 `completion` 能力。 |
-| Copilot 没有模型 | 确认当前 OAuth 账户具有 Copilot Chat 访问权限。模型同步失败会记录为 `failed to sync GitHub Copilot models`。 |
+| `No model is available for session ...` | 当前没有可选的已启用模型。完成对应提供商的设置，然后在 `/models` 中选择模型。 |
+| `Model unavailable: provider/model` | 提供商未激活，模型 ID 不存在或已禁用，或者动态发现不再返回该模型。对于自定义别名，请检查 `models` 映射的键，而不是 `modelID`。 |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | `baseURL` 中仍有未替换的 `${NAME}` 占位符。请在 OpenCode 服务器上设置该变量，或将模板替换为完整的端点。 |
+| `Azure resource name is missing` | 设置 `providers.azure.settings.resourceName`、`AZURE_RESOURCE_NAME` 或完整的 `settings.baseURL`。 |
+| Vertex 未出现 | 在提供商设置或支持的项目变量中设置可解析的项目。仅有 ADC 不会激活该提供商。 |
+| Bedrock 未出现 | 选择具名的凭据配置，或提供 AWS 凭据链支持的其他凭据。单独设置 `AWS_REGION` 只会选择区域。 |
+| Ollama 没有模型 | 确认服务器在根据 `baseURL` 推导出的路径上提供 `/api/tags` 和 `/api/show`，并且 `/api/show` 报告了 `completion` 能力。 |
+| Copilot 没有模型 | 确认当前 OAuth 账号拥有 Copilot Chat 访问权限。模型同步失败时会记录日志 `failed to sync GitHub Copilot models`。 |
+| `Claude Code is not installed` | 安装 Claude Code，或将 `OPENCODE_CLAUDE_PATH` 设为其路径。 |
+| `Claude Code is not logged in` | 运行 `claude auth login`，然后重新连接 Claude Agent。使用 `configDir` 时，请运行错误中为该文件夹显示的命令。 |
+| `Claude Code ... is too old` | 运行 `claude update`。 |
 
-V2 会拒绝已弃用的提供商 ID，并给出直接替代方案。请使用 `azure/<model>` 代替 `azure-cognitive-services/<model>`，使用 `google-vertex/<model>` 代替 `google-vertex-anthropic/<model>`。
+V2 会拒绝已停用的提供商 ID，并给出直接的替代方案。请使用 `azure/<model>` 代替 `azure-cognitive-services/<model>`，使用 `google-vertex/<model>` 代替 `google-vertex-anthropic/<model>`。
 
-## WebSockets
+## WebSocket
 
-OpenAI、xAI 与受支持的 Azure Responses 模型可为每个会话保持一条 WebSocket 连接。连续步骤会复用未变更的请求前缀，仅发送自上一次响应以来新增的内容，从而减少长会话中的上传量。
+OpenAI、xAI 以及受支持的 Azure Responses 模型可以为每个会话保持一个 WebSocket 连接。连续的步骤会复用未改变的请求前缀，只发送上一次响应之后新增的内容，从而在长会话中减少上传量。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -611,12 +633,12 @@ OpenAI、xAI 与受支持的 Azure Responses 模型可为每个会话保持一�
 }
 ```
 
-WebSocket 行为遵循以下规则：
+WebSocket 的行为遵循以下规则：
 
-- 内置提供商依据各自策略选择支持的路由启用该能力。
-- 提供商的 `settings.transport: "websocket"` 启用该能力；`"http"` 禁用该能力。
-- 在没有 WebSocket 通道的路由上使用 `"websocket"` 会记录警告并回退到 HTTP。
-- OpenAI 提供商的上下文压缩使用同一连接。
-- xAI 仅从已存储的响应继续。在其默认的 `store: false` 下，每一步都通过复用的连接完整发送。
-- 已关闭的套接字会在下一步重连。若连接无法建立，会话将通过 HTTP 继续。
-- 具有 `http.request` 或 `http.response` 钩子的提供商插件保持使用 HTTP，以便每个请求仍可观测。
+- 内置提供商会根据各自的策略为支持的路由启用 WebSocket。
+- 提供商的 `settings.transport: "websocket"` 用于启用，`"http"` 用于禁用。
+- 在没有 WebSocket 通道的路由上设置 `"websocket"` 时，会记录一条警告并回退到 HTTP。
+- OpenAI 提供商的上下文压缩使用同一个连接。
+- xAI 只能基于已存储的响应续接。在默认的 `store: false` 下，每个步骤仍会复用连接，但会发送完整的请求。
+- WebSocket 关闭后，OpenCode 会在下一步尝试重新连接。连不上时，会话会改用 HTTP 继续。
+- 使用 `http.request` 或 `http.response` 钩子的提供商插件仍会使用 HTTP，以便观察每个请求。

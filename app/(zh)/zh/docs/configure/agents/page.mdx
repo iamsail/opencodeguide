@@ -6,7 +6,7 @@ export const metadata = {
   },
 }
 
-创建 Markdown 文件即可添加可复用的智能体。以下示例添加一个只读的审查智能体，主智能体可将其启动用于代码审查：
+创建一个 Markdown 文件即可添加可复用的 agent。下面的示例添加了一个只读的审查 agent，主 agent 可以启动它来审查代码：
 
 ```md title=".opencode/agents/reviewer.md"
 ---
@@ -25,24 +25,24 @@ permissions:
 Review the current changes. List findings in severity order with file and line references.
 ```
 
-请你的主智能体使用它：
+让主 agent 使用它：
 
 ```text
 Use the reviewer subagent to review my current changes.
 ```
 
-智能体将系统提示、模型偏好、权限与展示信息组合为一个具名的助手配置。
+agent 把系统提示词、模型偏好、权限和显示信息组合成一个具名的助手配置。
 
-## 位置
+## 存放位置
 
-可将 Markdown 智能体保存在全局位置（适用于所有项目），或保存在项目内部：
+Markdown agent 可以保存在全局目录中供所有项目使用，也可以保存在某个项目内：
 
 ```text
 ~/.config/opencode/agents/<name>.md
 .opencode/agents/<name>.md
 ```
 
-OpenCode 会从当前目录向上查找项目根目录中的 `.opencode` 目录。嵌套路径会成为智能体 ID 的一部分：
+OpenCode 会从当前目录逐级向上查找项目中的 `.opencode` 目录，一直查到文件系统根目录。嵌套路径会成为 agent ID 的一部分：
 
 ```text
 .opencode/agents/team/reviewer.md  →  team/reviewer
@@ -52,7 +52,7 @@ OpenCode 会从当前目录向上查找项目根目录中的 `.opencode` 目录�
 
 ### Markdown
 
-Frontmatter 接受与 `agents` 配置项相同的字段。Markdown 正文将作为智能体的 `system` 提示：
+文件头元数据支持的字段与 `agents` 配置条目相同。Markdown 正文会成为 agent 的 `system` 提示词：
 
 ```md title=".opencode/agents/explainer.md"
 ---
@@ -63,11 +63,11 @@ mode: subagent
 Explain the relevant code with short examples. Do not edit files.
 ```
 
-V1 frontmatter 字段已弃用。仍使用这些字段的文件将如何被读取，请参阅[智能体文件](/zh/docs/migrating-to-v2#agent-files)。
+V1 的文件头元数据字段已弃用。关于如何解析仍在使用这些字段的文件，请参阅 [agent 文件](/zh/docs/migrating-to-v2#agent-files)。
 
 ### JSONC
 
-在任意 [OpenCode 配置文件](/zh/docs/config)的 `agents` 下定义智能体：
+在任意 [OpenCode 配置文件](/zh/docs/config)的 `agents` 下定义 agent：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -85,9 +85,9 @@ V1 frontmatter 字段已弃用。仍使用这些字段的文件将如何被读�
 }
 ```
 
-## 选择
+## 选择 agent
 
-设置会话尚未选择智能体时所使用的主智能体：
+设置会话未选择 agent 时使用的主 agent：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -99,11 +99,11 @@ V1 frontmatter 字段已弃用。仍使用这些字段的文件将如何被读�
 }
 ```
 
-所选的默认智能体必须存在、可见，并支持作为主智能体使用。否则 OpenCode 会依次使用 `build`，再退回第一个可见的、可担任主智能体的智能体。更改此设置不会替换已存储在现有会话上的智能体。
+所选的默认 agent 必须存在、可见，并且可以作为主 agent 使用。否则 OpenCode 会使用 `build`，再不行就使用第一个可见且能作为主 agent 的 agent。修改此设置不会替换已有会话中保存的 agent。
 
 ## 模式
 
-根据智能体应当运行的位置设置 `mode`：
+根据 agent 的运行方式设置 `mode`：
 
 ```jsonc
 {
@@ -115,11 +115,11 @@ V1 frontmatter 字段已弃用。仍使用这些字段的文件将如何被读�
 
 | 模式 | 行为 |
 | --- | --- |
-| `primary` | 作为会话的主智能体运行。这是新建自定义智能体的默认值。 |
-| `subagent` | 仅在子会话中通过 `subagent` 工具运行。 |
-| `all` | 既可作为主智能体运行，也可作为子智能体运行。 |
+| `primary` | 作为会话的主 agent 运行。这是新建自定义 agent 的默认值。 |
+| `subagent` | 只能通过 `subagent` 工具在子会话中运行。 |
+| `all` | 既可以作为主 agent 运行，也可以作为 subagent 运行。 |
 
-子智能体在前台或后台子会话中以全新上下文运行。父智能体的 `subagent` 权限控制其可启动哪些智能体；子智能体则使用其自身配置的权限。
+subagent 会在自己的子会话中以全新的上下文运行。它们始终在后台运行：subagent 空闲时父 agent 会收到报告，之后每完成一轮工作还会再次收到报告。父 agent 的 `subagent` 权限决定它可以启动哪些 agent；subagent 则使用自己配置的权限。
 
 ```jsonc
 {
@@ -134,18 +134,18 @@ V1 frontmatter 字段已弃用。仍使用这些字段的文件将如何被读�
 }
 ```
 
-## 内置智能体
+## 内置 agent
 
-OpenCode 包含以下可见的智能体：
+OpenCode 内置了以下可见 agent：
 
-| 智能体 | 模式 | 用途 |
+| Agent | 模式 | 用途 |
 | --- | --- | --- |
-| **Build** (`build`) | `primary` | 默认的编码智能体。默认允许工作区之外的工具与访问；读取敏感环境文件时会请求批准。 |
-| **Plan** (`plan`) | `primary` | 在不编辑普通项目文件的前提下进行探索与规划。被要求时可写入 OpenCode plan 文件，shell 命令仍受权限控制。 |
-| **General** (`general`) | `subagent` | 以广泛的工具访问权限处理研究与多步骤工作，但不能启动更多子智能体。 |
-| **Explore** (`explore`) | `subagent` | 搜索并阅读代码或网络来源，不编辑文件。 |
+| **Build** (`build`) | `primary` | 默认的编程 agent。默认允许使用所有工具，也允许访问工作区之外的内容；读取敏感的环境变量文件时会请求批准。 |
+| **Plan** (`plan`) | `primary` | 负责探索和规划，不会编辑普通的项目文件。在你要求时，它可以写入 OpenCode 计划文件，shell 命令仍受权限控制。 |
+| **General** (`general`) | `subagent` | 拥有广泛的工具访问权限，负责调研和多步骤任务，但不能再启动其他 subagent。 |
+| **Explore** (`explore`) | `subagent` | 搜索并阅读代码或网页资料，不会编辑文件。 |
 
-使用相同 ID 即可覆盖内置智能体：
+使用相同的 ID 即可覆盖内置 agent：
 
 ```jsonc
 {
@@ -159,11 +159,11 @@ OpenCode 包含以下可见的智能体：
 }
 ```
 
-隐藏的 `compaction`、`title` 与 `summary` 智能体负责维护工作，无法被直接选择。V2 没有内置的 `scout` 智能体。
+隐藏的 `compaction`、`title` 和 `summary` agent 负责执行维护任务，不能直接选择。V2 没有内置的 `scout` agent。
 
-## 合并
+## 合并规则
 
-智能体定义按配置顺序合并。较后的标量值会替换较早的值，request 映射按键合并，权限规则则追加：
+agent 定义按配置顺序合并。后出现的标量值会替换先前的值，请求映射按键合并，权限规则则依次追加：
 
 ```jsonc
 {
@@ -180,13 +180,13 @@ OpenCode 包含以下可见的智能体：
 }
 ```
 
-全局 `permissions` 先于智能体专属规则生效，因此后续的智能体规则可对其加以细化。
+全局 `permissions` 会先于 agent 专属规则应用，因此后面的 agent 规则可以对其进一步细化。
 
 ## 选项
 
 ### 描述
 
-`description` 说明智能体的用途。请为子智能体添加该字段，因为 OpenCode 会将其展示给负责选择要启动哪个智能体的模型：
+`description` 用于说明 agent 的用途。请为 subagent 添加此字段，因为 OpenCode 会把它展示给负责选择启动哪个 agent 的模型：
 
 ```yaml
 description: Reviews database migrations for safety
@@ -194,7 +194,7 @@ description: Reviews database migrations for safety
 
 ### 模式
 
-`mode` 接受 `primary`、`subagent` 或 `all`。新建自定义智能体若省略该字段，默认为 `primary`：
+`mode` 可选 `primary`、`subagent` 或 `all`。新建自定义 agent 时如果省略，默认为 `primary`：
 
 ```yaml
 mode: all
@@ -202,7 +202,7 @@ mode: all
 
 ### 模型
 
-`model` 使用 `provider/model` 格式，并可附带可选的 `#variant`：
+`model` 使用 `provider/model` 格式，可以附加可选的 `#variant`：
 
 ```yaml
 model: anthropic/claude-sonnet-5-5#high
@@ -224,12 +224,12 @@ JSON 配置也接受展开形式：
 }
 ```
 
-- 子智能体使用其配置的模型；若未配置，则继承父会话的模型。
-- 会话单独存储其所选模型。按 ID 选择主智能体不会更改该模型。
+- subagent 使用自己配置的模型；如果没有配置，则继承父会话的模型。
+- 会话会单独保存所选的模型。按 ID 选择主 agent 不会改变该模型。
 
-### 系统提示
+### 系统提示词
 
-`system` 设置智能体的系统提示。非空值会替换提供商为该智能体提供的基础提示：
+`system` 用于设置 agent 的系统提示词。非空值会替换提供商为该 agent 提供的基础提示词：
 
 ```jsonc
 {
@@ -239,7 +239,7 @@ JSON 配置也接受展开形式：
 }
 ```
 
-项目指令、技能、引用及其他指令来源仍会被添加。在 Markdown 智能体中，请将此文本写在文档正文中，而不是 `system` frontmatter 字段里。
+项目指令、技能、引用和其他来源的指令仍会照常加入。如果用 Markdown 定义 agent，请把这段文字写在文件正文里，不要写在文件头元数据的 `system` 字段里。
 
 ### 权限
 
@@ -260,52 +260,52 @@ JSON 配置也接受展开形式：
 
 | 字段 | 含义 |
 | --- | --- |
-| `action` | 工具或权限动作。支持通配符。 |
-| `resource` | 被该动作匹配的路径、命令、智能体 ID 或其他值。支持通配符。 |
+| `action` | 工具或权限操作。支持通配符。 |
+| `resource` | 操作所匹配的路径、命令、agent ID 或其他值。支持通配符。 |
 | `effect` | `allow`、`ask` 或 `deny`。 |
 
-最后一条匹配的规则生效，因此请将宽泛规则放在例外规则之前。常见动作包括：
+最后一条匹配的规则生效，因此请把宽泛的规则放在例外规则之前。常用的操作包括：
 
-| 动作 | 覆盖范围 |
+| 操作 | 涵盖范围 |
 | --- | --- |
 | `shell` | Shell 命令 |
-| `edit` | 编辑、写入与补丁工具 |
-| `subagent` | 子智能体 |
-| `read`、`glob`、`grep` | 本地发现工具 |
-| `webfetch`、`websearch` | 网络工具 |
+| `edit` | 编辑、写入和补丁工具 |
+| `subagent` | 子 agent |
+| `read`, `glob`, `grep` | 本地查找工具 |
+| `webfetch`, `websearch` | 网络工具 |
 | `skill` | 技能加载 |
 
-对于 `read`、`edit` 与 `external_directory` 资源，OpenCode 会展开 `~` 与 `$HOME`：
+对于 `read`、`edit` 和 `external_directory` 的资源，OpenCode 会展开 `~` 和 `$HOME`：
 
 ```jsonc
 { "action": "read", "resource": "~/notes/**", "effect": "allow" }
 ```
 
-Shell 资源保持原始命令文本，不会展开这些值。
+Shell 资源仍是原始的命令文本，不会展开这些值。
 
-### 步骤
+### 步数
 
-`steps` 设置正整数形式的模型步骤上限：
+`steps` 用于设置模型步数的上限，必须为正数：
 
 ```yaml
 steps: 8
 ```
 
-在最后一步，OpenCode 会移除工具，并要求模型以文本形式进行总结。新的用户输入会重置该额度。
+在最后一步，OpenCode 会移除所有工具，并要求模型用文字总结。新的用户输入会重置步数额度。
 
 ### 隐藏
 
-`hidden` 会将智能体从常规列表、交互式发现与子智能体目录中移除：
+`hidden` 会把 agent 从常规列表、交互式发现和 subagent 目录中移除：
 
 ```yaml
 hidden: true
 ```
 
-这控制的是可见性，而非安全性。请使用权限来限制行为。
+这只控制可见性，与安全无关。如需限制 agent 的行为，请使用权限。
 
 ### 颜色
 
-`color` 使用六位十六进制值设置智能体的 UI 颜色：
+`color` 使用六位十六进制值设置 agent 在界面中的颜色：
 
 ```yaml
 color: "#ff6b6b"
@@ -313,7 +313,7 @@ color: "#ff6b6b"
 
 ### 禁用
 
-`disabled` 会在配置加载的相应位置移除内置或自定义智能体：
+`disabled` 会在配置加载到该位置时移除一个内置或自定义 agent：
 
 ```jsonc
 {
@@ -325,7 +325,7 @@ color: "#ff6b6b"
 
 ### 请求
 
-`request` 接受按智能体分别设置的请求头与 JSON 请求体覆盖项：
+`request` 接受按 agent 叠加的请求头和 JSON 请求体：
 
 ```jsonc
 {
@@ -341,7 +341,7 @@ color: "#ff6b6b"
 ```
 
 <Callout type="warning">
-  V2 会话运行器会保留这些值，但尚未随模型请求一起发送。请改为在提供商、模型或模型变体上配置实际生效的请求设置。
+  V2 会话运行器会保留这些值，但目前还不会在模型请求中发送它们。请改为在提供商、模型或模型变体上配置实际生效的请求设置。
 </Callout>
 
-在新的 V2 智能体配置中，请勿使用遗留的顶层字段，例如 `temperature`、`top_p`、`prompt`、`permission`、`tools`、`disable` 或 `maxSteps`。
+在新的 V2 agent 配置中，不要使用 `temperature`、`top_p`、`prompt`、`permission`、`tools`、`disable` 或 `maxSteps` 等旧的顶层字段。

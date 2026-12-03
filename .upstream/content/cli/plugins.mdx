@@ -1,5 +1,6 @@
 ---
-title: "Plugins"
+title: "CLI plugins"
+description: "Load TUI plugins from your OpenCode config in the CLI, and add CLI-only plugins and their options in cli.json."
 ---
 
 Plugins configured in `opencode.json(c)` that expose a TUI component are loaded automatically by the CLI. To learn how
@@ -58,4 +59,4 @@ the same layout as a published package, with server and TUI entrypoints kept tog
 ```
 
 Discovered plugins can import `@opencode/plugin/tui` directly; OpenCode resolves the package at runtime. See
-[Building CLI plugins](/build/plugins/cli) for examples.
+[Building TUI plugins](/build/plugins/cli) for examples.

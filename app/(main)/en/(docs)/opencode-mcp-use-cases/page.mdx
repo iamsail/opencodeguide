@@ -1,347 +1,134 @@
 export const metadata = {
-  title: "OpenCode MCP Use Cases (Practical Workflows & Examples)",
-  description: "Real-world MCP use cases in OpenCode. Learn how to use MCP servers for code analysis, refactoring, data access, automation, and multi-step developer workflows.",
-  date: "2026-01-12",
-  category: "opencode",
-  author: "OpenCode Guide",
-  keywords: [
-    "opencode mcp use cases",
-    "mcp workflows",
-    "model context protocol examples",
-    "opencode tools",
-    "ai coding workflows"
-  ],
+  title: 'OpenCode MCP Use Cases: Browser, Docs, and Sentry',
+  description:
+    'Four MCP workflows that run in OpenCode v2: Playwright browser control, Context7 docs, Sentry triage, and a local stdio server — with commands and prompts.',
+  keywords: ['opencode mcp use cases', 'opencode mcp server', 'playwright mcp', 'context7 opencode'],
   alternates: {
-    canonical: "/en/opencode-mcp-use-cases",
-    languages: {
-      en: "/en/opencode-mcp-use-cases",
-      zh: "/zh/docs/mcp",
-    },
+    canonical: '/en/opencode-mcp-use-cases',
   },
-};
-
-> **[!TIP] 中文用户注意**  
-> 如果您正在寻找模型上下文协议 (MCP) 的基础介绍或配置指南，可以先参考我们的中文文档：**[MCP 概览与配置指南](/zh/docs/mcp)**。
+}
 
 # OpenCode MCP Use Cases
 
-MCP (Model Context Protocol) becomes powerful **only when used in real workflows**.
+MCP is worth the setup when the model needs to **see or do something outside the conversation**: open a page, read
+current docs, look at production errors, or call a local tool.
 
-This page focuses on **practical, production-oriented MCP use cases** you can run inside OpenCode today — not abstract protocol explanations.
+This page gives four workflows with the exact command and a prompt. For the field reference see
+[MCP configuration](/en/mcp-configuration); for the concepts see the [MCP overview](/en/mcp).
 
-If you are new to MCP, start with the overview first:
-
-👉 **[What is MCP in OpenCode?](/en/mcp)**
-
----
-
-## What MCP Is Best At (Quick Summary)
-
-MCP shines when tasks are:
-
-- Multi-step
-- Tool-heavy
-- Repetitive
-- Context-sensitive
-- Too complex for a single prompt
-
-Typical MCP-powered workflows include:
-
-- Codebase-wide analysis
-- Automated refactors
-- Structured data access
-- Long-running development tasks
-- AI + tool orchestration
+| Use case | Server | Transport | Setup |
+| :--- | :--- | :--- | :--- |
+| Control a browser | Playwright MCP | local stdio | `npx @playwright/mcp@latest` |
+| Read current library docs | Context7 | remote HTTP | `https://mcp.context7.com/mcp` |
+| Triage production errors | Sentry | remote HTTP + OAuth | `https://mcp.sentry.dev/mcp` |
+| Test MCP itself | Everything server | local stdio | `npx -y @modelcontextprotocol/server-everything` |
 
 ---
 
-## Use Case 1: Codebase Analysis & Architecture Review
+## 1. Browser automation with Playwright MCP
 
-### Problem
+The model gets a real browser: navigate, click, type, screenshot, read the accessibility tree.
 
-You want an AI assistant to:
+```bash
+opencode mcp add playwright -- npx @playwright/mcp@latest
+opencode mcp list
+```
 
-- Understand a large codebase
-- Identify architecture issues
-- Suggest improvements consistently
+Prompt with a visible assertion so the result is checkable:
 
-Plain prompts fail because:
-- Context is too large
-- Analysis needs tooling (AST, file traversal)
+```text
+Open http://localhost:3000/signup, fill the form with test@example.com,
+submit it, and tell me whether the success banner appears. Screenshot the result.
+```
 
-### MCP Solution
-
-Use an MCP server that can:
-
-- Read files
-- Traverse directories
-- Parse code structure
-- Return structured summaries
-
-### Example Workflow
-
-1. OpenCode connects to a **code-analysis MCP server**
-2. MCP scans:
-   - Project structure
-   - Dependency graph
-   - Entry points
-3. MCP returns structured context
-4. AI reasons on top of that context
-
-### Typical MCP Servers
-
-- Node.js-based AST analyzers
-- Language Server Protocol (LSP) adapters
-- Custom static analysis tools
-
-### Result
-
-- Faster onboarding
-- Consistent architecture reviews
-- Reliable high-level insights
+Good for reproducing UI bugs, E2E smoke checks, and scraping rendered tables. Full setup and troubleshooting:
+[Playwright MCP with OpenCode](/en/opencode-mcp-playwright).
 
 ---
 
-## Use Case 2: Large-Scale Refactoring Pipelines
+## 2. Current library docs with Context7
 
-### Problem
+The model's training data lags the release you actually installed. Context7 resolves a library to its current docs
+instead of guessing an API signature.
 
-You need to:
+```bash
+opencode mcp add context7 --url https://mcp.context7.com/mcp
+```
 
-- Rename APIs
-- Migrate patterns
-- Update imports
-- Enforce conventions
+With an API key, pass a header (quote the braces so the shell keeps them literal):
 
-Across hundreds of files.
+```bash
+opencode mcp add context7 --url https://mcp.context7.com/mcp \
+  --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
+```
 
-Manual work is slow and error-prone.
+```text
+Use context7 to look up the current Next.js route handler signature for a POST endpoint,
+then rewrite src/app/api/order/route.ts to match it.
+```
 
-### MCP Solution
-
-MCP enables **repeatable refactoring pipelines**.
-
-### Example Workflow
-
-1. MCP server scans for target patterns
-2. MCP applies transformations
-3. MCP validates output
-4. OpenCode reviews or applies changes
-
-### Why MCP Works Well Here
-
-- Deterministic tools do the edits
-- AI focuses on decision-making
-- Changes remain auditable
-
-### Common Refactor Tasks
-
-- Framework migrations
-- Deprecated API removal
-- Monorepo restructuring
-- Style or lint normalization
+Use it whenever the answer depends on a version: framework migrations, SDK upgrades, CLI flags.
 
 ---
 
-## Use Case 3: Data Access & Transformation
+## 3. Production errors with Sentry
 
-### Problem
+Sentry's remote server uses OAuth, so no token goes into the config:
 
-You want AI to:
+```bash
+opencode mcp add sentry --url https://mcp.sentry.dev/mcp
+opencode mcp auth sentry
+```
 
-- Query databases
-- Read CSV / JSON / logs
-- Transform data
-- Generate reports
+(Or run `/mcps` in the TUI, pick Sentry, and finish sign-in in the browser.)
 
-Without leaking credentials or embedding raw data into prompts.
+```text
+List unresolved Sentry issues from the last 24 hours, pick the one with the most events,
+and summarize its stack trace with the most likely file in this repo.
+```
 
-### MCP Solution
-
-Use a **data-access MCP server**.
-
-### Example Workflow
-
-1. MCP connects to:
-   - Databases
-   - Local files
-   - Data warehouses
-2. MCP executes queries
-3. MCP returns structured results
-4. AI interprets and summarizes
-
-### Typical MCP Servers
-
-- Python-based data processors
-- SQL query executors
-- Analytics pipelines
-
-### Benefits
-
-- Secure data handling
-- Structured results
-- Repeatable analysis
+The useful part is the join: the stack trace comes from Sentry, the file contents from your working tree.
 
 ---
 
-## Use Case 4: External API Integration
+## 4. Test the plumbing with the Everything server
 
-### Problem
+Before wiring a real server, confirm MCP itself works:
 
-You want AI to:
+```bash
+opencode mcp add everything -- npx -y @modelcontextprotocol/server-everything
+```
 
-- Fetch live data
-- Trigger actions
-- Integrate with third-party services
+```text
+Call the echo tool with "hello" and show me the raw result.
+```
 
-Without brittle prompt-based HTTP logic.
-
-### MCP Solution
-
-Expose APIs via MCP servers.
-
-### Example Integrations
-
-- GitHub API (issues, PRs, commits)
-- CI/CD systems
-- Cloud providers
-- Internal services
-
-### Example Workflow
-
-1. MCP server wraps API logic
-2. AI calls MCP functions
-3. MCP handles authentication & retries
-4. AI reasons over responses
-
-### Result
-
-- Safer automation
-- Cleaner separation of concerns
-- Less prompt engineering
+If this works, a broken real server is a server-specific problem (command, URL, auth), not an OpenCode problem.
 
 ---
 
-## Use Case 5: Long-Running Development Context
+## What these have in common
 
-### Problem
+- **The tool returns facts, not opinions.** A page's text, an error's stack trace, or a library's signature is
+  something the model cannot invent reliably.
+- **The loop is short.** One tool call should produce evidence you can verify in the output.
+- **Permissions still apply.** MCP calls go through OpenCode's normal approval flow; connecting a server does not
+  bypass it.
 
-Complex tasks span multiple sessions:
+## When not to use MCP
 
-- Feature development
-- Debugging investigations
-- Design iterations
+- Pure reasoning, refactoring, or writing code from the repo — the model already has those tools.
+- A single API call you can make faster with `curl`.
+- Anything that needs a secret in `opencode.json`; use `{env:NAME}` or OAuth instead.
 
-AI loses context between runs.
-
-### MCP Solution
-
-MCP servers can maintain **long-lived state**.
-
-### Example Workflow
-
-1. MCP stores:
-   - Intermediate results
-   - Decisions
-   - Logs
-2. OpenCode reconnects later
-3. Context resumes seamlessly
-
-### Ideal For
-
-- Debug sessions
-- Incremental refactors
-- Research-heavy tasks
+Each connected server consumes model context. Keep one or two enabled for the task and disable the rest with
+`"disabled": true`.
 
 ---
 
-## Use Case 6: Automation & Tool Orchestration
+## Related guides
 
-### Problem
-
-You need AI to coordinate multiple tools:
-
-- Linters
-- Test runners
-- Formatters
-- Build systems
-
-In a controlled way.
-
-### MCP Solution
-
-MCP acts as an **orchestration layer**.
-
-### Example Workflow
-
-1. MCP runs tests
-2. MCP analyzes failures
-3. MCP applies fixes
-4. MCP re-runs validation
-
-### Why MCP Beats Scripts
-
-- AI decides *when* and *why*
-- Tools execute *how*
-- Clear boundaries and logs
-
----
-
-## When You Should NOT Use MCP
-
-MCP is not always necessary.
-
-Avoid MCP when:
-
-- Task is simple or one-off
-- No external tools are needed
-- Context fits comfortably in prompts
-
-MCP introduces structure — use it when structure pays off.
-
----
-
-## Choosing the Right MCP Server Type
-
-| Use Case | Recommended Server |
-|--------|--------------------|
-| Code analysis | Node.js / LSP |
-| Refactoring | AST-based tools |
-| Data processing | Python |
-| API integration | Language-native SDKs |
-| Automation | Task runners |
-
----
-
-## How These Use Cases Fit Into OpenCode
-
-OpenCode acts as:
-
-- The **orchestrator**
-- The **UX layer**
-- The **reasoning engine**
-
-MCP servers act as:
-
-- Tool providers
-- Context managers
-- Execution layers
-
-Together, they enable workflows that plain chat-based coding tools cannot handle.
-
----
-
-## Next Steps
-
-- Learn how to configure MCP servers  
-  👉 **[MCP Server Configuration Guide](/en/mcp-configuration)**
-
-- Compare MCP support in OpenCode vs Claude Code  
-  👉 **[OpenCode vs Claude Code (MCP Support)](/en/opencode-vs-claude-code)**
-
-- Explore the authoritative guide  
-  👉 **[What is MCP?](/en/mcp)**
-
----
-
-This page will evolve as new MCP servers and OpenCode workflows emerge.
+- [MCP overview](/en/mcp)
+- [MCP configuration reference](/en/mcp-configuration)
+- [Playwright MCP with OpenCode](/en/opencode-mcp-playwright)
+- [OpenCode CLI commands](/en/cli-commands)

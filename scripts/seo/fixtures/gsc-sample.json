@@ -1,0 +1,393 @@
+{
+  "siteUrl": "sc-domain:opencodeguide.com",
+  "startDate": "2026-11-24",
+  "endDate": "2026-11-30",
+  "prevStartDate": "2026-11-17",
+  "prevEndDate": "2026-11-23",
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "truncated": false,
+  "totals": {
+    "clicks": 189,
+    "impressions": 3060,
+    "ctr": 0.061764705882352944,
+    "position": 9.549019607843137
+  },
+  "prevTotals": {
+    "clicks": 202,
+    "impressions": 2800,
+    "ctr": 0.07214285714285713,
+    "position": 9.20357142857143
+  },
+  "daily": [
+    {
+      "keys": [
+        "2026-11-24"
+      ],
+      "clicks": 15,
+      "impressions": 300,
+      "ctr": 0.05,
+      "position": 9.8
+    },
+    {
+      "keys": [
+        "2026-11-25"
+      ],
+      "clicks": 20,
+      "impressions": 380,
+      "ctr": 0.0526,
+      "position": 9.7
+    },
+    {
+      "keys": [
+        "2026-11-26"
+      ],
+      "clicks": 24,
+      "impressions": 420,
+      "ctr": 0.0571,
+      "position": 9.6
+    },
+    {
+      "keys": [
+        "2026-11-27"
+      ],
+      "clicks": 28,
+      "impressions": 450,
+      "ctr": 0.0622,
+      "position": 9.5
+    },
+    {
+      "keys": [
+        "2026-11-28"
+      ],
+      "clicks": 32,
+      "impressions": 470,
+      "ctr": 0.0681,
+      "position": 9.5
+    },
+    {
+      "keys": [
+        "2026-11-29"
+      ],
+      "clicks": 35,
+      "impressions": 500,
+      "ctr": 0.07,
+      "position": 9.4
+    },
+    {
+      "keys": [
+        "2026-11-30"
+      ],
+      "clicks": 35,
+      "impressions": 540,
+      "ctr": 0.0648,
+      "position": 9.4
+    }
+  ],
+  "queries": [
+    {
+      "keys": [
+        "opencodeguide"
+      ],
+      "clicks": 140,
+      "impressions": 700,
+      "ctr": 0.2,
+      "position": 1.4
+    },
+    {
+      "keys": [
+        "open code guide"
+      ],
+      "clicks": 10,
+      "impressions": 40,
+      "ctr": 0.25,
+      "position": 2
+    },
+    {
+      "keys": [
+        "opencode 教程"
+      ],
+      "clicks": 12,
+      "impressions": 480,
+      "ctr": 0.025,
+      "position": 6.8
+    },
+    {
+      "keys": [
+        "opencode mcp"
+      ],
+      "clicks": 9,
+      "impressions": 300,
+      "ctr": 0.03,
+      "position": 11.2
+    },
+    {
+      "keys": [
+        "opencode 安装"
+      ],
+      "clicks": 7,
+      "impressions": 260,
+      "ctr": 0.0269,
+      "position": 7.5
+    },
+    {
+      "keys": [
+        "claude code vs opencode"
+      ],
+      "clicks": 5,
+      "impressions": 180,
+      "ctr": 0.0278,
+      "position": 13.4
+    },
+    {
+      "keys": [
+        "opencode windows"
+      ],
+      "clicks": 3,
+      "impressions": 120,
+      "ctr": 0.025,
+      "position": 9.9
+    },
+    {
+      "keys": [
+        "opencode 配置"
+      ],
+      "clicks": 3,
+      "impressions": 100,
+      "ctr": 0.03,
+      "position": 15.1
+    },
+    {
+      "keys": [
+        "opencode 中文文档"
+      ],
+      "clicks": 0,
+      "impressions": 880,
+      "ctr": 0,
+      "position": 22
+    }
+  ],
+  "pages": [
+    {
+      "keys": [
+        "https://opencodeguide.com/"
+      ],
+      "clicks": 120,
+      "impressions": 500,
+      "ctr": 0.24,
+      "position": 3.1
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/docs/config/"
+      ],
+      "clicks": 8,
+      "impressions": 1200,
+      "ctr": 0.006667,
+      "position": 9.2
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/en/cli-commands/"
+      ],
+      "clicks": 40,
+      "impressions": 800,
+      "ctr": 0.05,
+      "position": 12
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/courses/"
+      ],
+      "clicks": 18,
+      "impressions": 300,
+      "ctr": 0.06,
+      "position": 14.5
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/docs/troubleshooting/"
+      ],
+      "clicks": 1,
+      "impressions": 60,
+      "ctr": 0.0167,
+      "position": 18
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/docs/?utm_source=newsletter"
+      ],
+      "clicks": 2,
+      "impressions": 200,
+      "ctr": 0.01,
+      "position": 8
+    }
+  ],
+  "prevPages": [
+    {
+      "keys": [
+        "https://opencodeguide.com/"
+      ],
+      "clicks": 110,
+      "impressions": 600,
+      "ctr": 0.1833,
+      "position": 3.3
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/docs/config/"
+      ],
+      "clicks": 12,
+      "impressions": 900,
+      "ctr": 0.0133,
+      "position": 10.1
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/en/cli-commands/"
+      ],
+      "clicks": 36,
+      "impressions": 700,
+      "ctr": 0.0514,
+      "position": 11.2
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/zh/courses/"
+      ],
+      "clicks": 14,
+      "impressions": 260,
+      "ctr": 0.0538,
+      "position": 15
+    },
+    {
+      "keys": [
+        "https://opencodeguide.com/en/mcp/"
+      ],
+      "clicks": 30,
+      "impressions": 400,
+      "ctr": 0.075,
+      "position": 7.4
+    }
+  ],
+  "prevQueries": [
+    {
+      "keys": [
+        "opencodeguide"
+      ],
+      "clicks": 160,
+      "impressions": 800,
+      "ctr": 0.2,
+      "position": 1.5
+    },
+    {
+      "keys": [
+        "opencode 教程"
+      ],
+      "clicks": 10,
+      "impressions": 500,
+      "ctr": 0.02,
+      "position": 7.1
+    }
+  ],
+  "countries": [
+    {
+      "keys": [
+        "usa"
+      ],
+      "clicks": 120,
+      "impressions": 1800,
+      "ctr": 0.0667,
+      "position": 9.1
+    },
+    {
+      "keys": [
+        "chn"
+      ],
+      "clicks": 40,
+      "impressions": 700,
+      "ctr": 0.0571,
+      "position": 10.2
+    },
+    {
+      "keys": [
+        "deu"
+      ],
+      "clicks": 29,
+      "impressions": 560,
+      "ctr": 0.0518,
+      "position": 11.4
+    }
+  ],
+  "devices": [
+    {
+      "keys": [
+        "DESKTOP"
+      ],
+      "clicks": 150,
+      "impressions": 2200,
+      "ctr": 0.0682,
+      "position": 9
+    },
+    {
+      "keys": [
+        "MOBILE"
+      ],
+      "clicks": 39,
+      "impressions": 860,
+      "ctr": 0.0453,
+      "position": 10.9
+    }
+  ],
+  "baseline": {
+    "days": 5,
+    "startDate": "2026-09-01",
+    "endDate": "2026-11-28",
+    "daily": [
+      {
+        "keys": [
+          "2026-11-24"
+        ],
+        "clicks": 20,
+        "impressions": 1000,
+        "ctr": 0.02,
+        "position": 9.0
+      },
+      {
+        "keys": [
+          "2026-11-25"
+        ],
+        "clicks": 25,
+        "impressions": 1100,
+        "ctr": 0.0227,
+        "position": 9.0
+      },
+      {
+        "keys": [
+          "2026-11-26"
+        ],
+        "clicks": 30,
+        "impressions": 1200,
+        "ctr": 0.025,
+        "position": 9.0
+      },
+      {
+        "keys": [
+          "2026-11-27"
+        ],
+        "clicks": 35,
+        "impressions": 1300,
+        "ctr": 0.0269,
+        "position": 9.0
+      },
+      {
+        "keys": [
+          "2026-11-28"
+        ],
+        "clicks": 40,
+        "impressions": 1400,
+        "ctr": 0.0286,
+        "position": 9.0
+      }
+    ]
+  }
+}

@@ -1,94 +1,103 @@
 export const metadata = {
-  title: "Opencode MCP Client Explained: Architecture and Usage",
+  title: 'OpenCode MCP Client: How Connections Work',
   description:
-    "Client implementation details for Opencode MCP. Learn how it manages context, communicates with MCP servers, and executes tools.",
+    'OpenCode is the MCP client: it starts local stdio servers, connects to remote HTTP servers, discovers tools, handles OAuth and exposes them to the model.',
   alternates: {
-    canonical: "/en/mcp-client",
+    canonical: '/en/mcp-client',
     languages: {
-      en: "/en/mcp-client",
-      zh: "/zh/docs/develop/server",
+      'zh-CN': '/zh/docs/mcp',
     },
   },
-};
+}
 
-# Opencode MCP Client Explained
+# OpenCode MCP Client
 
-> This page is part of the OpenCode MCP documentation.
-> → See the complete MCP guide: [/en/mcp](/en/mcp)
+OpenCode is the **MCP client** in the relationship: your config lists servers, OpenCode connects to them, discovers
+their tools, and lets the model call those tools under its permission rules.
 
-The Opencode MCP client is the **runtime layer** responsible for executing MCP logic.
-
-This page explains how the client works and when customization is necessary.
-
----
-
-## What Is the MCP Client?
-
-The MCP client:
-
-- Sends structured context to the model
-- Receives model responses
-- Executes tool calls
-- Updates MCP state
-
-It acts as the bridge between **protocol definition and real execution**.
+There is no separate client daemon to install. The CLI, desktop app and web app all use the same client inside
+OpenCode.
 
 ---
 
-## MCP Client Responsibilities
+## What the client does
 
-The client is responsible for:
-
-1. Context serialization
-2. Tool dispatch and isolation
-3. Error handling
-4. State reconciliation
-
-This separation keeps agent behavior deterministic.
+1. Reads `mcp.servers` from config (project overrides global).
+2. Starts local servers as child processes over stdio, or connects to remote servers over Streamable HTTP.
+3. Performs the MCP handshake and fetches the server's tool catalog.
+4. Exposes those tools to the model — directly, or through Code Mode when `codemode` is not `false`.
+5. Brokers permission prompts and applies each server's timeouts.
+6. Reconnects or reports status when a server fails.
 
 ---
 
-## Client–Server Interaction
+## Local vs remote
 
-Typical interaction flow:
+| | Local | Remote |
+| :--- | :--- | :--- |
+| Transport | stdio | Streamable HTTP |
+| Config | `command` array | `url` |
+| Lifecycle | Started and stopped by OpenCode | Network endpoint, may require OAuth |
+| Secrets | `environment` + `{env:NAME}` | `headers` / `{env:NAME}`, or OAuth |
 
-1. Client sends context snapshot
-2. Server validates and processes context
-3. Tools execute in isolated environments
-4. Results return to the client
-5. Context is updated and persisted
-
----
-
-## Do You Need a Custom MCP Client?
-
-Most users do not.
-
-You only need a custom client if:
-
-- Embedding Opencode into another system
-- Implementing custom tool routing
-- Requiring non-standard persistence behavior
+A local server is a normal process: if the command fails, the tools simply do not appear. Test it in a terminal first
+when a server stays disconnected.
 
 ---
 
-## Performance Considerations
+## Tool exposure: Code Mode and `codemode`
 
-- Smaller context sizes improve performance
-- Limit tool calls per step
-- Avoid unnecessary global state
+By default, MCP tools are exposed through Code Mode: tools are grouped under the normalized server name and called
+from code, for example `tools.context_7.resolve_library_id(...)`.
 
----
-
-## Related Guides
-
-- [MCP Hub](/en/mcp)
-- [Opencode MCP Configuration](/en/mcp-configuration)
+Set `"codemode": false` on a server to expose each of its tools directly instead. Direct exposure is easier to
+inspect; Code Mode keeps the namespace tidy when a server has many tools.
 
 ---
 
-## Summary
+## Connections and pooling
 
-The MCP client turns **protocol design into working agents**.
+By default each project gets its own connection to a server. `"pool": true` shares one connection across directories —
+useful for a long-running remote server, unnecessary for a local command tied to one project.
 
-Understanding it helps you debug, optimize, and extend Opencode safely.
+Protocol negotiation defaults to `auto`. Override it only when a server needs `legacy` framing or the pinned
+`2026-07-28` version.
+
+---
+
+## Permissions
+
+MCP tool calls go through OpenCode's normal permission flow. The client does not bypass approvals: a tool that writes
+files or sends network requests still asks according to your permission configuration.
+
+That also means a server being connected is not the same as a server being safe to call. Only enable servers you
+trust, and disable the rest with `"disabled": true`.
+
+---
+
+## Inspecting the connection
+
+```bash
+opencode mcp list
+```
+
+The list shows configured servers and whether they are connected. In the TUI, `/mcps` opens the same view and lets
+you sign in to remote servers.
+
+For OAuth problems, `opencode mcp debug <name>` prints the authorization flow details.
+
+---
+
+## Context cost
+
+Every connected server's tools consume model context, even before you use them. A handful of servers is usually fine;
+a dozen is not. Disable servers per project rather than deleting them, and prefer remote servers with `pool` when
+several projects need the same connection.
+
+---
+
+## Related guides
+
+- [MCP overview](/en/mcp)
+- [MCP configuration reference](/en/mcp-configuration)
+- [Playwright MCP with OpenCode](/en/opencode-mcp-playwright)

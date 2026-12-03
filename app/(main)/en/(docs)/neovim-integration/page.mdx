@@ -1,6 +1,7 @@
 export const metadata = {
-  title: 'OpenCode with Neovim: A Seamless Workflow',
-  description: 'Integrate OpenCode directly into your Neovim configuration. Edit buffers, generate code, and run agent commands without leaving your editor.',
+  title: 'OpenCode + Neovim: Plugin, ACP, and Terminal Setup',
+  description:
+    'Run OpenCode inside Neovim three ways: the opencode.nvim plugin, opencode acp for ACP clients, and a toggleterm setup with one-shot runs.',
   alternates: {
     canonical: '/en/neovim-integration',
     languages: {
@@ -9,79 +10,146 @@ export const metadata = {
   },
 }
 
-# OpenCode with Neovim
+# OpenCode + Neovim
 
-OpenCode was born in the terminal, so it feels right at home inside Neovim. There are two primary ways to integrate OpenCode: as a CLI float or via the native plugin.
+OpenCode is a terminal-first agent, so Neovim does not need a special mode to use it. You pick how much editor context you want to share:
 
-## Method 1: The Native Plugin (Recommended)
+| Path | Best for | What you get |
+| :--- | :--- | :--- |
+| `opencode.nvim` plugin | Day-to-day pairing | Buffer/cursor/diagnostics context, prompt picker, edit review |
+| `opencode acp` | ACP-capable plugins | OpenCode as an agent behind your editor's own UI |
+| Terminal split | Minimal setup | Full TUI next to your code, no plugin |
 
-The community maintains `opencode.nvim`, a Lua plugin that wraps the SDK.
+---
 
-### Installation (Lazy.nvim)
+## Option 1: opencode.nvim (recommended)
+
+The maintained community plugin is [`nickjvandyke/opencode.nvim`](https://github.com/nickjvandyke/opencode.nvim). It talks to an OpenCode server and injects editor context instead of copying code by hand.
+
+> Branch matters: `main` supports OpenCode v2. The latest stable release (`version = "*"`) still targets OpenCode v1 — do not mix them.
+
+### Install with lazy.nvim
 
 ```lua
-return {
-  "opencode-ai/opencode.nvim",
-  cmd = { "OpenCode", "OpenCodeChat" },
-  opts = {
-    backend = "ollama", -- or "openai"
-    model = "deepseek-coder-v2",
-    keymaps = {
-        accept = "<C-y>",
-        reject = "<C-n>",
-    }
-  },
+{
+  "nickjvandyke/opencode.nvim",
+  -- main = OpenCode v2 (default). Use version = "*" only for OpenCode v1.
+  config = function()
+    ---@type opencode.Opts
+    vim.g.opencode_opts = {}
+
+    vim.keymap.set({ "n", "x" }, "<C-a>", function() require("opencode").ask("@this: ") end, { desc = "Ask OpenCode…" })
+    vim.keymap.set({ "n", "x" }, "<C-x>", function() require("opencode").select() end, { desc = "Select OpenCode…" })
+    vim.keymap.set({ "n", "x" }, "go", function() return require("opencode").operator("@this") end, { desc = "Send range to OpenCode", expr = true })
+    vim.keymap.set({ "n" }, "goo", function() return require("opencode").operator("@this") .. "_" end, { desc = "Send line to OpenCode", expr = true })
+  end,
 }
 ```
 
-### Features
+`snacks.nvim` is optional; with it the plugin gets a nicer input, picker and terminal.
 
-*   **Ghost Text**: Similar to Copilot, but driven by your local OpenCode agent.
-*   **Chat Buffer**: Open a split to discuss the current file.
-*   **Refactor Selection**: Visual select a block -> `:OpenCode Refactor "Simplify this logic"`
+### What the context placeholders mean
 
-## Method 2: The CLI Wrapper (`toggleterm`)
+- `@this` — the current selection, or the cursor position when nothing is selected
+- `@buffer` — the whole buffer
+- `@diagnostics` — current LSP diagnostics
 
-If you prefer the raw CLI experience but want it inside Neovim, `toggleterm.nvim` is excellent.
+So `<C-a>` with a visual selection sends exactly that block, not the file.
 
-```lua
-require("toggleterm").setup{
-  direction = "float",
-  float_opts = {
-    border = "curved",
+### How it connects
+
+The plugin can start its own OpenCode server or attach to one you already run. If a prompt fails with "no server", start `opencode` in the project root once, or check the plugin's `opencode_opts` for an explicit server URL.
+
+Edits requested by OpenCode appear as a diff you accept or reject; buffers reload after acceptance.
+
+---
+
+## Option 2: ACP
+
+`opencode acp` exposes OpenCode over the [Agent Client Protocol](https://agentclientprotocol.com), so any ACP-capable client can drive it with its own UI.
+
+The official example is Zed:
+
+```json
+{
+  "agent_servers": {
+    "OpenCode": {
+      "command": "opencode",
+      "args": ["acp"]
+    }
   }
 }
-
--- Custom command to launch OpenCode
-local Terminal = require('toggleterm.terminal').Terminal
-local opencode = Terminal:new({ cmd = "opencode start", hidden = true })
-
-function _opencode_toggle()
-  opencode:toggle()
-end
-
-vim.api.nvim_set_keymap("n", "<leader>ai", "<cmd>lua _opencode_toggle()<CR>", {noremap = true, silent = true})
 ```
 
-Now, hitting `<leader>ai` pops up the full Agent TUI over your code.
+Neovim plugins that support ACP providers use the same command — point their provider config at `opencode` with the `acp` argument. If the client cannot find the binary, use the absolute path from `which opencode`.
 
-## Workflow Tips
+Authenticate before starting the client:
 
-### The "read-only" Agent
-You can pass the current buffer content to OpenCode without letting it write back.
-`:%w !opencode run "Explain this code"` - Pipes current buffer to the agent.
+```bash
+opencode auth login
+```
 
-### Using MCP from Neovim
-Because OpenCode shares the MCP configuration, your Neovim session effectively has access to your database or browser if configured. You can ask the agent inside Neovim to "Check the docs website context" if you have a browsing MCP server active.
+ACP keeps OpenCode's normal permission flow; the client decides how to show it.
 
-## Comparison
+---
 
-| Feature | Official Copilot.vim | OpenCode.nvim |
-| :--- | :--- | :--- |
-| **Backend** | GitHub Cloud | Local / Any |
-| **Understanding** | File Context | Entire Project (Vector DB) |
-| **Actions** | Autocomplete | Shell, Git, Filesystem |
+## Option 3: terminal split (no plugin)
 
-## Next Steps
-*   Ensure you have [installed OpenCode](/en/installation) first.
-*   Check out [OpenCode + Ollama](/en/opencode-with-ollama) to power Neovim for free.
+If you only want the TUI beside your code, run the `opencode` command in a floating terminal with `toggleterm.nvim`:
+
+```lua
+local Terminal = require("toggleterm.terminal").Terminal
+local opencode = Terminal:new({ cmd = "opencode", hidden = true, direction = "float" })
+
+vim.keymap.set("n", "<leader>ai", function() opencode:toggle() end, { desc = "Toggle OpenCode" })
+```
+
+`opencode` with no arguments opens the TUI for the current directory. Do not use `opencode start` — that subcommand does not exist.
+
+---
+
+## One-shot commands from Neovim
+
+For scripted, non-interactive calls, use `opencode run`:
+
+```vim
+:!opencode run "Explain the function under the cursor"
+```
+
+Useful flags:
+
+- `-c` / `--continue` — continue the last session
+- `-m provider/model` — pick a model for this call
+- `--format json` — machine-readable events, useful if you are wiring it into a Neovim function
+
+`opencode run` takes the prompt as an argument; it does not read the buffer from stdin. To include code, either pass it in the message or use the plugin/ACP path, which shares editor context properly.
+
+---
+
+## Troubleshooting
+
+### Plugin asks but OpenCode never answers
+
+- Confirm `opencode --version` works in the same shell Neovim uses.
+- Check the plugin is on `main` for OpenCode v2; the stable release targets v1.
+- Start `opencode` once in the project so a server exists, then retry.
+
+### `opencode acp` looks stuck
+
+That is expected: ACP waits for protocol messages on stdin. Start it from the client, not a terminal. Add `--print-logs` before `acp` if the client reports invalid output.
+
+### Auth errors
+
+Run `opencode auth login` from a terminal first. ACP and the plugin reuse those credentials.
+
+### Duplicate sessions
+
+Every entry point (TUI, plugin, `opencode run`) can create a session. Use `-c` to continue the same one when scripting.
+
+---
+
+## Related guides
+
+- [OpenCode CLI commands](/en/cli-commands)
+- [OpenCode MCP setup](/en/mcp)
+- [Installation](/en/installation)

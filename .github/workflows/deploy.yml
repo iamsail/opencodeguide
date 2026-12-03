@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # 周报提交只改 reports/，没必要为一个 markdown 重新构建整站
+    paths-ignore:
+      - "reports/**"
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,7 @@
 # docs-sync：OpenCode v2 官方文档同步流水线
 
-把上游 `anomalyco/opencode`（`dev` 分支 `services/www/src/docs/content/`）的英文 MDX 同步为本站中文文档。
+把上游 `anomalyco/opencode`（`dev` 分支 `services/site/src/docs/content/`，2026-11 从 `services/www` 迁过来）的英文 MDX 同步为本站中文文档。
+上游 `zh/`、`zht/`、`ja/` 等语言目录由 `tree.mjs` 单独统计，不参与 slug 映射；官方中文是否存在用 `npm run content:audit:refresh` 查看。
 设计原则：**SEO 不受伤、非破坏**——现有 URL 原地更新并保留 metadata，新主题增量新增，v1 旧页保留加迁移提示。
 
 ## 用法
@@ -29,6 +30,7 @@ fetch → diff → transform → translate → generate → validate → report
 | 模块 | 职责 |
 | --- | --- |
 | `fetch.mjs` | 拉上游 MDX → `.upstream/content/`；blob sha 记入 `.upstream/manifest.json`；树枚举 API 失败时回退 `.upstream/tree.json` |
+| `tree.mjs` | 上游 docs 目录枚举：根目录英文 slug（index.mdx → index）+ 语言目录统计，fetch 与内容审计共用 |
 | `diff.mjs` | 对比 `.upstream/processed.json`，只处理上游 sha 变化的页 |
 | `transform.mjs` | 剥 YAML frontmatter、内链按 `page-map.json.linkRewrites` 重写、PlanTabs 降级为 Callout |
 | `translate.mjs` | `claude -p` 逐文件翻译；术语表注入；缓存 `.translation-cache/`（gitignore），键含上游 sha + 术语表版本 |
@@ -38,9 +40,10 @@ fetch → diff → transform → translate → generate → validate → report
 
 ## 关键数据文件
 
-- **`page-map.json`** — 唯一映射事实来源：`v2 slug → { localUrl, action, sidebar }`。`action`：`update`（原地更新）/ `create`（新增）/ `legacy`（保留旧页注入提示）/ `defer`（暂缓）。上游出现未声明 slug 时 fetch **报错退出**，强制先更新此表。
+- **`page-map.json`** — 唯一映射事实来源：`v2 slug → { localUrl, action, sidebar }`。`action`：`update`（原地更新）/ `create`（新增）/ `legacy`（保留旧页注入提示）/ `defer`（暂缓）。上游出现未声明 slug 时 fetch **报错退出**，强制先更新此表；已确认暂不做的可以加 `defer` 条目（`localUrl: null`），审计报告会把它们列成「上游新增但未启用」。
 - **`glossary.zh.json`** — 翻译术语表；`version` 字段参与缓存键，改术语后旧缓存自动失效。
-- **`.upstream/`** — 上游快照 + manifest + processed 记录，**提交进 git** 作为 diff 基线。
+- **`.upstream/`** — 上游快照 + manifest + processed 记录，**提交进 git** 作为 diff 基线；
+  `tree.json`（4.5 MB 目录枚举缓存）不入库，fetch 会重新生成。
 - **`.translation-cache/`** — 翻译缓存，gitignore。
 
 ## SEO 保护规则（不要绕过）
@@ -56,3 +59,5 @@ fetch → diff → transform → translate → generate → validate → report
 - **raw 下载 ECONNRESET**：已内置 3 次指数退避重试；网络长期不稳时可先手工下载到 `.upstream/content/`。
 - **build 因中文标点崩**：定位到具体页 metadata，把 description/title 结尾标点改为英文或删掉。
 - **翻译质量不佳**：改 `glossary.zh.json`（version +1）或 `translate.mjs` 内 `PROMPT_VERSION`，然后 `--force --only <slug>` 重跑。
+- **上游搬目录 / 新增 slug**：先跑 `npm run content:audit:refresh` 看差了多少；`contentPath` 失效时审计会自动探测 `*/docs/content/`，再把结果写回 `page-map.json`。
+- **官方中文已存在**：`zh/` 目录与 page-map 高度重合，重译前先对照官方译文，避免做出更差的版本。

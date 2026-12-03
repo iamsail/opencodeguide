@@ -1,6 +1,6 @@
 # 06 · TODO 与进度看板
 
-> 更新时间：2026-11-25（付费墙 + 权益 + Google 登录 + 站内交付已完成；结账改 `price_data` 动态报价；Stripe 已切 live；文章版内容 **123/123 节**）· 分支 `dev`
+> 更新时间：2026-11-30（**公开站已发版，课程板块正式上线**；live 收款 + 真卡支付/退款验收通过；文章版内容 **123/123 节**）· 分支 `dev`
 > 状态图例：`[x]` 已完成 · `[ ]` 未开始 · `[~]` 进行中 · `[!]` 需外部输入
 
 ## 0. 总览
@@ -8,7 +8,7 @@
 | 阶段 | 范围 | 状态 | 完成度 |
 | :--- | :--- | :--- | :--- |
 | P0 基建与预售 | 课程页、数据层、Stripe 接入、文档 | 已完成 | 100% |
-| P1 首发成交 | 正式收款、优惠码、站内交付、发票 | 进行中（live 密钥与 webhook 已上线，等真卡支付验收与公开站发版） | 75% |
+| P1 首发成交 | 正式收款、优惠码、站内交付、发票 | 核心链路已上线（live 收款 + 站内交付 + 公开站发版）；剩优惠码、账单后缀等运营项与小修，见第 7.5 节 | 90% |
 | P2 会员中心 | 登录、权益、播放页、Webhook | 进行中（P2.0 分流 + P2.1 权益 + P2.2 登录 + P2.3 成员站接线已完成；Google 登录本地验证通过） | 80% |
 | 文章版内容 | 4 门课 123 节正文 + 课时阅读页 | 已完成 | 100%（123/123） |
 | P3 规模化 | 订阅、企业采购、联盟、训练营 | 未开始 | 0% |
@@ -53,15 +53,13 @@
 
 - [x] 构建验证：`npm run build` 通过（158 页）、`tsc --noEmit` 通过
 
-## 2. 需要人工完成（阻塞 P1 上线）
+## 2. 需要人工完成（外部配置；已不再阻塞上线）
 
-- [!] **Stripe 账户与密钥**：确认主体、KYB 通过；提供 `sk_live_...`
-  - 命令：`npm run courses:stripe:dry` → `STRIPE_SECRET_KEY=sk_live_xxx npm run courses:stripe`
-  - 产物：`content/courses/stripe-links.json`（提交后重新构建生效）
+- [x] **Stripe 账户与密钥**：✅ 2026-11-25 已注入 live 受限密钥 `rk_live_`；结账已改 `price_data` 动态报价，不再需要建 9 个商品或 `stripe-links.json`
 - [!] **等待名单端点**：创建 Formspree / Buttondown 表单，配置 `NEXT_PUBLIC_COURSE_WAITLIST_ENDPOINT`
 - [!] **交付物**：视频托管链接（Mux / Cloudflare Stream / 视频号）、模板仓库（私有 GitHub）、社群邀请链接
 - [!] **邮件域名**：配置 SPF / DKIM / DMARC，保证开通邮件不进垃圾箱
-- [!] **税务与主体确认**：根据主体所在地确认 Stripe Tax / VAT / 收入申报方式（见 04 文档第 6 节）
+- [!] **税务与主体确认**：根据主体所在地确认 Stripe Tax / VAT / 收入申报方式（见 04 文档第 6 节）。代码已备 `STRIPE_AUTOMATIC_TAX=1` 开关，开启时同时下发 `automatic_tax` 与 `price_data.tax_behavior`，不需要重建商品
 - [ ] **法务页审阅**：退款政策、隐私政策、服务条款（当前条款为通用版本，建议按主体信息补充公司名与管辖地）
 
 ## 3. P1 · 首发成交（建议 2-4 周）
@@ -69,8 +67,8 @@
 ### 3.1 支付与订单
 
 - [x] 结账改为动态报价（`price_data`）：不预建 Product/Price，金额来自 `content/courses/*.json` → `COURSE_CATALOG`（2026-11-24）
-- [ ] 用真实小额订单跑通「支付 → /account 对账 → 退款撤权」全链路（live 密钥注入后）
-- [ ] 核对购买页金额与 Stripe 结账页一致（$79 / $149 / $399 等 9 档）
+- [x] 用真实小额订单跑通「支付 → /account 对账 → 退款撤权」全链路（2026-11-30 实测 $1：订单 `amount_cents=100`、权益写入、全额退款后 0.4 秒撤销）
+- [x] 核对购买页金额与 Stripe 结账页一致（运行时改到 $1 后两处同步变化，验证了显示价 = 收款价这条链路）
 - [ ] 配置 Statement descriptor（银行账单可识别，降低拒付）
 - [ ] 生成早鸟优惠码（限时 + 限量），在详情页展示入口
 - [~] 对账脚本：导出 Stripe Payments（按 `client_reference_id` 分组）与课程维度的订单表
@@ -169,8 +167,8 @@
 > 更新于 2026-11-24：交付已改为「成员站为主、邮件为辅」（[TASK111](../../memory-bank/tasks/TASK111-in-system-delivery.md)），
 > Resend 从「上线阻塞项」降级为「体验项」。现在真正挡在收费前的只有 live 密钥。
 
-1. **公开站发版**：`dev` 仍领先 `main` 29 个提交（课程页线上 404）。发布前确认 `NEXT_PUBLIC_CHECKOUT_MODE` 取默认 `learn`；Stripe 已切 live，发版后点「购买」走的就是真实结账。建议先跑完真卡验收再发版。
-2. ~~切正式收款~~ **已完成 2026-11-25**：Worker 部署 `d6b4a4ad` → 注入 live `STRIPE_SECRET_KEY`（受限密钥 `rk_live_`）与 live `STRIPE_WEBHOOK_SECRET` → `/health` 的 `stripeMode` 已是 `live`；live webhook 目的地 `opencode-course-delivery` 监听 9 个事件。**剩**：一笔真卡 $79 + 全额退款的端到端验收（见 runbook §3.8）。
+1. ~~公开站发版~~ **已完成 2026-11-30**：PR [#63](https://github.com/iamsail/opencodeguide/pull/63)（30 提交）合并后首次部署因 `npm ci` 失败（锁文件缺 miniflare 嵌套 sharp 的 `@img/sharp-win32-ia32`），PR [#64](https://github.com/iamsail/opencodeguide/pull/64) 修复后部署成功；`/zh/courses/`、`/en/courses/`、课程详情页均 200，付费课时仍是锁定页。
+2. ~~切正式收款~~ **已完成 2026-11-25，验收 2026-11-30**：Worker 部署 `d6b4a4ad` + live `STRIPE_SECRET_KEY`（受限密钥 `rk_live_`）+ live `STRIPE_WEBHOOK_SECRET`，`/health` 的 `stripeMode=live`；真卡 $1 买课 → 订单/权益落库 → 全额退款 → 权益 0.4 秒撤销，全链路实测通过（见 runbook §3.8）。
 3. **Resend 接入（体验项，不再阻塞交付）**：`RESEND_API_KEY` + 在 Cloudflare 验证 `opencodeguide.com`（`resend._domainkey` TXT、合并 SPF、建议加 DMARC）。配好后无需改代码，新订单自动从 `skipped_no_resend` 转为正常发信；历史订单用 `POST /admin/resend` 补发。
 4. **本地跑通一笔真实测试支付**：`npm run dev:proxy`（本地 D1 + `stripe listen`）→ 登录 → `/buy` → 测试卡 `4242…` → `/account` **立即**看到课程（对账生效）→ 测试退款验证 `revoked_at` 与门禁即时失效。
 5. **Stripe 收据**：Dashboard 打开 receipt email，让付款凭证由 Stripe 直接发，不依赖我们自己的邮件通道。
@@ -178,3 +176,14 @@
 7. **发布链路（Phase 1 完成，部署基线已补）**：`npm run publish` 收口「元数据同步 + 成员构建 + 自检 + 部署」；全量部署 131.7s、纯 Worker 改动 7.6s，是否改运行时下发仍待一条「改一节」的实测。详见 [TASK109](../../memory-bank/tasks/TASK109-publish-pipeline.md)、[TASK110](../../memory-bank/tasks/TASK110-member-ui-and-release.md) 与 [`10-publish-baseline.md`](./10-publish-baseline.md)。
 8. **课程内容的仓库边界（已完成）**：付费正文已从公开仓历史移除（`dev` 只保留 8 节免费正文），私有仓 `iamsail/opencodeCourse` 收下完整旧历史；`manifest.json` 是课表真相源。详见 [TASK108](../../memory-bank/tasks/TASK108-course-content-split.md) 与 [`09-content-repo-boundary.md`](./09-content-repo-boundary.md)。
 
+## 7.5 上线后待办（2026-11-30 记录，均不阻塞收款）
+
+| # | 事项 | 位置 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 1 | `/account` 邮件文案 | `workers/course-delivery/src/pages.js`（`accountPaidLead`） | 未配 `RESEND_API_KEY` 时仍写「开通邮件稍后也会发到你的邮箱」，实际订单是 `skipped_no_resend`。应按 `Boolean(env.RESEND_API_KEY)` 分支，改成「用购买时的 Google 账号登录即可随时阅读」。改完需 `wrangler deploy` |
+| 2 | `refund.updated` / `refund.failed` handler | `src/handlers.js` | 支付宝/微信是异步退款：`charge.refunded` 触发时退款可能仍是 pending，若最终失败，权益已被撤销且无事件能改回来。当前这些事件只写 `processed_events` 后返回 ignored |
+| 3 | `charge.dispute.closed` handler | `src/handlers.js` | 争议结案后 `orders.status` 会永久停在 `disputed`；应按 `won` / `lost` 更新状态，并按 `REVOKE_ON_DISPUTE` 策略恢复权限 |
+| 4 | runbook OAuth 表述修正 | `docs/courses/08-launch-runbook.md` §2.1 | 原文写「停在 Testing 只有测试用户能登录」，实际仅对**敏感/受限 scope** 成立；非敏感 scope（`openid email profile`）下普通账号可直接登录（2026-11-30 实测：不在测试名单的账号登录成功） |
+| 5 | 中文站首页 404 | `app/(zh)` | `https://opencodeguide.com/zh/` 返回 404，而 `/zh/docs/`、`/zh/courses/` 正常。历史问题，可从中文页点 logo 回英文站绕开；是否补中文首页待定 |
+| 6 | Resend 接入（体验项） | Cloudflare + Worker secret | `RESEND_API_KEY` 未配，开通信不发；交付已走站内。配好后新订单自动从 `skipped_no_resend` 转为正常发信，历史订单用 `POST /admin/resend` 补发 |
+| 7 | 测试单留存 | D1 `orders` | 2026-11-30 那笔 $1（`status=refunded`）建议保留做验收留痕；如需「第一单是真实客户」可手工删除 |
