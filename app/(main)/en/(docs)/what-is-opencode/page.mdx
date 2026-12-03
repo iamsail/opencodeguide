@@ -1,6 +1,7 @@
 export const metadata = {
-  title: 'What is OpenCode? The Unofficial Guide',
-  description: 'Understand the core concepts of OpenCode, an offline-first, plugin-driven AI coding agent framework.',
+  title: 'What is OpenCode? Open-Source Coding Agent',
+  description:
+    'OpenCode is an open-source coding agent for terminal, desktop, and web. Tools run locally; the model provider is your choice; config lives in opencode.jsonc.',
   alternates: {
     canonical: '/en/what-is-opencode',
     languages: {
@@ -11,58 +12,95 @@ export const metadata = {
 
 # What is OpenCode?
 
-OpenCode is an open-source, offline-first coding agent framework designed to live in your terminal. Unlike cloud-hosted assistants that require sending your code to third-party servers, OpenCode is architected to run entirely on your local machine—giving you full privacy, zero latency, and deep integration with your OS.
+OpenCode is an **open-source coding agent**: you give it a task in natural language and it reads your repository, runs
+commands, edits files, and reports back — with your permission for each risky action.
 
-## The Problem: Cloud Dependency & Privacy
+It started as a terminal tool and now ships three front ends over the same engine:
 
-Most modern AI coding tools (Claude Code, GitHub Copilot Workspace) rely heavily on cloud runtimes. This introduces three friction points:
-1.  **Privacy Risks**: Sensitive IP leaves your machine.
-2.  **Latency**: Every command goes round-trip to a server.
-3.  **Vendor Lock-in**: You are tied to their model choices.
+- **Terminal (TUI)** — `opencode` in a project directory
+- **Desktop app** — native builds for macOS, Windows, and Linux
+- **Web app** — `opencode web` serves the same interface over HTTP
 
-OpenCode solves this by acting as a **local OS for agents**. It allows you to swap models (via Ollama or APIs), write custom plugins in TypeScript, and execute complex workflows without a subscription.
+---
 
-## Core Architecture
+## How it is put together
 
-OpenCode is built on three pillars:
+| Piece | What it does |
+| :--- | :--- |
+| **Client + background server** | The CLI/TUI, desktop, and web clients talk to a shared local OpenCode server that owns sessions, permissions, and tools |
+| **Providers** | Model access through the provider you connect (Anthropic, OpenAI, Google, local models through Ollama, or an OpenAI-compatible gateway) |
+| **Agents** | Named profiles with a system prompt, model preference, mode, and permissions; subagents run in child sessions |
+| **Tools** | File read/edit, shell, search, web fetch/search — gated by permission rules |
+| **MCP** | Extra tools from Model Context Protocol servers, local or remote |
+| **Skills** | Reusable instructions in `SKILL.md`, loaded only when a task needs them |
+| **Config** | `opencode.jsonc`, project overrides global, plus Markdown agents and skills |
 
-### 1. The Kernel (CLI)
-At its heart, OpenCode is a CLI tool built with Node.js. It spawns a sandboxed environment where agents can run shell commands, edit files, and read git state.
+---
+
+## "Local" means tools, not necessarily the model
+
+OpenCode runs on your machine: it reads files, executes commands, and stores sessions and credentials locally. Model
+inference still goes wherever the provider lives.
+
+- Default: a cloud provider (Anthropic, OpenAI, Google, …) — your prompts and the context you attach go to that API.
+- Local: point a provider at Ollama or another local runtime and the inference stays on the machine too.
+- Nothing about OpenCode requires a subscription; you pay the provider you choose (a Claude plan via Claude Agent is one
+  option).
+
+So "offline-first" is the wrong frame. The accurate one: **local orchestration, provider-dependent inference.**
+
+---
+
+## Quick start
 
 ```bash
-# Basic usage
-opencode start --task "Analyze my package.json dependencies"
+curl -fsSL https://opencode.ai/v2/install | bash
+cd your-project
+opencode
 ```
 
-### 2. The Plugin System
-OpenCode is extensible. The community has built over 50+ plugins for everything from database access to browser automation.
+Then inside the TUI:
 
-> **Tip**: Check out the [MCP integration](/en/mcp) guide to see how OpenCode implements standard protocols.
+```text
+/connect    # add a provider and sign in, or paste an API key
+/models     # pick a model for this session
+```
 
-### 3. Model Agnostic
-You are not forced to use GPT-4. OpenCode integrates seamlessly with local models.
-*   **Dev Machine**: Run deepseek-coder-v2 locally.
-*   **Laptop**: Connect to Claude 3.5 Sonnet via API.
+Ask for something concrete:
 
-See our guide on [Running Local Models](/en/opencode-with-ollama) to set this up.
+```text
+Find where the checkout total is calculated and add a test for the empty-cart case.
+```
 
-## Key Features
+Full setup options: [Installation](/en/installation). Commands: [CLI reference](/en/cli-commands).
 
-| Feature | Description |
-| :--- | :--- |
-| **Swarm Mode** | Orchestrate multiple sub-agents to handle complex refactors. |
-| **SuperMemory** | A vector database that lives in `.opencode/` to remember your project context. |
-| **Neovim First** | Designed to work inside Neovim buffers, not just VS Code sidebar. |
+---
 
-## Who is OpenCode For?
+## What OpenCode is not
 
-*   **Privacy-conscious teams**: Banks, healthcare, and enterprise devs who cannot paste code into ChatGPT.
-*   **Power users**: Developers who live in `tmux` and `neovim`.
-*   **AI Engineers**: People who want to build *custom* agents, not just use them.
+- **Not a model.** It is a client and orchestrator; quality depends on the provider you connect.
+- **Not a VS Code extension.** The interface is the terminal/desktop/web app. Editor integration exists through the
+  plugin ecosystem and `opencode acp`, not as a sidebar extension.
+- **Not a sandbox.** Tools run with your user's permissions; use permission rules and your own isolation (containers,
+  separate users) for untrusted work.
+- **Not offline by default.** Tools are local; inference usually is not.
 
-## Next Steps
+---
 
-Ready to take back control of your coding assistant?
+## Who it is for
 
-1.  **Install the CLI**: Proceed to the [Installation Guide](/en/installation).
-2.  **Compare**: See how it stacks up in [OpenCode vs Claude Code](/en/opencode-vs-claude-code).
+- Developers who live in the terminal and want an agent that can actually run commands and edit files.
+- Teams that need to choose their model provider, including self-hosted or local models.
+- People who want their agent configuration in the repository (`opencode.jsonc`, agents, skills) instead of a vendor UI.
+
+If you only need autocomplete inside an editor, a plugin-based assistant is a better fit.
+
+---
+
+## Related guides
+
+- [Installation](/en/installation)
+- [Agent configuration](/en/docs/configure/agents)
+- [MCP setup](/en/mcp)
+- [Agent skills](/en/opencode-skills)
+- [Local models with Ollama](/en/opencode-with-ollama)

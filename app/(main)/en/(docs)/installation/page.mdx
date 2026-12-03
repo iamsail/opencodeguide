@@ -1,6 +1,7 @@
 export const metadata = {
-  title: 'Install OpenCode on Mac & Linux',
-  description: 'Step-by-step guide to installing OpenCode CLI, setting up environment variables, and verifying your installation.',
+  title: 'Install OpenCode on macOS, Linux & Windows',
+  description:
+    'Install OpenCode 2 with the official script, Homebrew, npm, bun, pnpm or a standalone binary, then open the TUI and connect a provider. Windows notes included.',
   alternates: {
     canonical: '/en/installation',
     languages: {
@@ -9,87 +10,121 @@ export const metadata = {
   },
 }
 
-# OpenCode Installation Guide
+# Install OpenCode
 
-OpenCode is distributed effectively as a Node.js CLI tool. This guide covers installation for macOS and Linux environments, which are the primary supported platforms. Windows users are recommended to use WSL2.
+OpenCode 2 is a native binary. The install script is the recommended path; package managers work too, but they choose the
+platform binary for you and need the right postinstall permissions.
 
-## Prerequisites
+---
 
-Before installing, ensure you have the following on your machine:
-
-*   **Node.js**: Version 18.0.0 or higher.
-*   **Git**: For cloning capabilities.
-*   **Docker** (Optional): Only required if you plan to run agents in sandboxed containers.
-
-## Installing via NPM
-
-The recommended way to install OpenCode is via `npm` or `pnpm`.
+## Install script (recommended)
 
 ```bash
-# Install globally
-npm install -g @opencode-ai/cli
+curl -fsSL https://opencode.ai/v2/install | bash
+```
 
-# Verify installation
+The script detects your platform, downloads the binary, and puts `opencode` on your `PATH`.
+
+Verify:
+
+```bash
 opencode --version
 ```
 
-If you see a version number (e.g., `v0.12.0`), you are ready to go.
+---
 
-### Troubleshooting Permissions
-If you encounter `EACCES` errors, avoid using `sudo`. Instead, use a node version manager like `nvm` or set up your npm prefix correctly.
+## Package managers
 
-## Initial Configuration
+| Method | Command |
+| :--- | :--- |
+| Homebrew | `brew install anomalyco/tap/opencode-v2` |
+| npm | `npm install -g @opencode/cli` |
+| bun | `bun install -g --trust @opencode/cli` |
+| pnpm | `pnpm add -g --allow-build=@opencode/cli @opencode/cli` |
+| yarn | `yarn global add @opencode/cli` |
+| Vite+ | `vp install -g @opencode/cli` |
+| Arch (AUR) | `paru -S opencode-beta` |
+| mise | `mise use -g opencode` |
 
-Once installed, you need to initialize the configuration. This creates a `.opencode` config file in your home directory.
+Notes:
+
+- The npm package uses a `postinstall` script to select the native binary for your platform. That is why the bun and
+  pnpm commands explicitly allow the script; Vite+ needs no extra flag.
+- mise needs 2026.10.9 or newer. Older versions install OpenCode 1.
+- Windows package managers are **not** supported. Use the install script (native Windows) or WSL2.
+
+---
+
+## Standalone binaries
+
+If you cannot run the script or a package manager, download the archive for your platform and put `opencode` on your
+`PATH`:
+
+- **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-arm64.zip) · [Intel](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64.zip) · [Intel (baseline)](https://opencode.ai/update/api/latest/cli/opencode/opencode-darwin-x64-baseline.zip)
+- **Windows:** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-arm64.zip) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip) · [x64 (baseline)](https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64-baseline.zip)
+- **Linux (glibc):** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64.tar.gz) · [x64 (baseline)](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline.tar.gz)
+- **Linux (musl):** [ARM64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-arm64-musl.tar.gz) · [x64](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-musl.tar.gz) · [x64 (baseline)](https://opencode.ai/update/api/latest/cli/opencode/opencode-linux-x64-baseline-musl.tar.gz)
+
+Desktop builds (`.dmg`, `.exe`, `.deb`, `.rpm`, `.AppImage`) are published under the same `/update/api/latest/desktop/`
+path if you want the app instead of the CLI.
+
+---
+
+## First run
+
+There is no `opencode init` step. Start the TUI in a project:
 
 ```bash
-opencode init
+opencode
 ```
 
-This interactive command will ask you:
-1.  **Default Model Provider**: Choose 'Ollama' (Local) or 'OpenAI/Anthropic' (Cloud).
-2.  **Sandbox Mode**: Recommended 'On' for extensive refactoring tasks.
-3.  **Plugins**: Select default plugins to install.
+Then connect a provider inside the TUI:
 
-## Setting Up API Keys
+```text
+/connect     # pick a provider and sign in, or paste an API key
+/models      # choose a model for the session
+```
 
-If you are not using [Local Models](/en/opencode-with-ollama), you will need to set API keys. OpenCode respects standard environment variables.
+Credentials live outside the repository, so you can commit `opencode.json` safely.
 
-Add these to your `~/.zshrc` or `~/.bashrc`:
+---
+
+## Verify and upgrade
 
 ```bash
-# For Anthropic models
-export ANTHROPIC_API_KEY="sk-ant-..."
-
-# For OpenAI models
-export OPENAI_API_KEY="sk-..."
+opencode --version
+opencode upgrade
 ```
 
-Reload your shell:
-```bash
-source ~/.zshrc
-```
+`opencode upgrade` moves between versions; for the config that controls update checks see
+[How to update OpenCode](/en/how-to-update-opencode).
 
-## Verifying the Setup
+---
 
-Let's run a simple "Hello World" task to ensure the agent can execute commands.
+## Troubleshooting
 
-```bash
-opencode run "Create a file named hello.txt and write 'OpenCode was here' into it"
-```
+### `opencode: command not found`
 
-If successful, you should see:
-1.  Thoughts streaming in the terminal.
-2.  A file creation confirmation.
-3.  The `hello.txt` file in your directory.
+The install directory is not on `PATH`. Re-run the install script and check your shell profile (`~/.zshrc`,
+`~/.bashrc`), or use the absolute path printed by the installer.
 
-## Common Pitfalls
+### npm `EACCES`
 
-*   **Node Version incompatibility**: OpenCode uses modern Node fetch APIs. Ensure you are on Node 18+.
-*   **Ollama Connection**: If using local models, ensure Ollama is serving on port 11434. See [OpenCode + Ollama](/en/opencode-with-ollama) for details.
+Do not use `sudo`. Use a Node version manager (nvm, fnm, volta) or set an npm prefix you own.
 
-## Next Steps
+### bun or pnpm installs but `opencode` fails to start
 
-Now that you have the CLI running:
-*   Learn basic [CLI Commands](/en/cli-commands) to become efficient.
-*   Configure your first [MCP Server](/en/mcp-configuration) to give the agent tools.
+The postinstall script that selects the platform binary was blocked. Reinstall with
+`bun install -g --trust @opencode/cli` or `pnpm add -g --allow-build=@opencode/cli @opencode/cli`.
+
+### Windows
+
+Package managers are unsupported. Either run the install script (native Windows) or use WSL2 and install there.
+
+---
+
+## Related guides
+
+- [OpenCode CLI commands](/en/cli-commands)
+- [How to update OpenCode](/en/how-to-update-opencode)
+- [OpenCode MCP setup](/en/mcp)

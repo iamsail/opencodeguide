@@ -1,52 +1,168 @@
 export const metadata = {
-  title: "Opencode MCP Configuration Guide (With Examples)",
+  title: 'OpenCode MCP Configuration: mcp.servers Reference',
   description:
-    "Configuration reference for Opencode MCP. Includes configuration file structure, key options, and common mistakes.",
+    'Configure MCP servers in OpenCode v2: local commands, remote URLs, headers, OAuth, environment substitution, timeouts and the mistakes that break connections.',
   alternates: {
-    canonical: "/en/mcp-configuration",
+    canonical: '/en/mcp-configuration',
     languages: {
-      en: "/en/mcp-configuration",
-      zh: "/zh/docs/configure/mcp-servers",
+      'zh-CN': '/zh/docs/configure/mcp-servers',
     },
   },
-};
+}
 
-# Opencode MCP Configuration Guide
+# OpenCode MCP Configuration
 
-> This page is part of the OpenCode MCP documentation.
-> → See the complete MCP guide: [/en/mcp](/en/mcp)
+This is the field reference for `mcp` in `opencode.jsonc`. For the conceptual overview start with the
+[MCP guide](/en/mcp); for a worked browser example see [Playwright MCP](/en/opencode-mcp-playwright).
 
-This guide explains how to configure **Opencode MCP**, including configuration structure, key options, and common mistakes.
-
-Correct MCP configuration is essential for reliable agent behavior.
-
----
-
-## MCP Configuration Overview
-
-MCP configuration controls:
-
-- Context persistence
-- Tool permissions
-- Execution scope
-- Memory lifecycle
-
-A misconfigured MCP setup can cause agents to behave unpredictably.
+> V2 changed the shape: servers live under **`mcp.servers`**, and the old `enabled` flag became the inverse `disabled`.
+> V1 configs that put names directly under `mcp` are not read as servers.
 
 ---
 
-## Basic MCP Configuration Example
+## Minimal configs
 
-```json
+### Local server (stdio)
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "everything": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-everything"]
+      }
+    }
+  }
+}
+```
+
+### Remote server (Streamable HTTP)
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  }
+}
+```
+
+Servers connect automatically at startup. To keep one configured without connecting it, set `"disabled": true`.
+
+---
+
+## Local server fields
+
+| Field | Required | Notes |
+| :--- | :--- | :--- |
+| `type` | Yes | `"local"` |
+| `command` | Yes | Executable plus arguments, as an array of strings |
+| `cwd` | No | Working directory; relative paths resolve from the workspace |
+| `environment` | No | Extra environment variables; use `{env:NAME}` for host values |
+| `disabled` | No | `true` prevents connection; defaults to `false` |
+| `codemode` | No | `false` exposes tools directly instead of through Code Mode; defaults to `true` |
+| `timeout` | No | Per-server overrides for `startup`, `catalog`, `execution` |
+| `protocol` | No | `auto` (default), `legacy`, or `2026-07-28` |
+| `pool` | No | Share one connection across directories; defaults to `false` |
+
+Environment values are substituted with `{env:NAME}`. Shell expressions like `$NAME` are **not** expanded inside JSON:
+
+```jsonc
+{
+  "environment": {
+    "MCP_API_KEY": "{env:MCP_API_KEY}"
+  }
+}
+```
+
+---
+
+## Remote server fields
+
+| Field | Required | Notes |
+| :--- | :--- | :--- |
+| `type` | Yes | `"remote"` |
+| `url` | Yes | Absolute Streamable HTTP endpoint |
+| `headers` | No | String headers sent to the endpoint |
+| `oauth` | No | OAuth settings, or `false` to disable OAuth |
+| `disabled` | No | `true` prevents connection |
+| `codemode` | No | Same meaning as for local servers |
+| `timeout` | No | Per-server overrides |
+| `protocol` | No | Same values as local |
+| `pool` | No | Same meaning as local |
+
+For an API-key server, disable OAuth and send the key as a header:
+
+```jsonc
+{
+  "type": "remote",
+  "url": "https://mcp.example.com/mcp",
+  "oauth": false,
+  "headers": { "Authorization": "Bearer {env:MCP_API_KEY}" }
+}
+```
+
+---
+
+## OAuth
+
+Remote servers use OAuth by default. OpenCode discovers the authorization server, signs in with PKCE, and refreshes
+tokens; credentials are stored outside the project config.
+
+If a server needs sign-in, run `/mcps` in the TUI and pick the server, or use the CLI:
+
+```bash
+opencode mcp auth sentry
+```
+
+When OpenCode runs over SSH or in a container, the browser cannot reach it after sign-in. Copy the callback URL from
+the browser address bar (`http://127.0.0.1:<port>/callback?code=...&state=...`) and paste it into the sign-in prompt.
+
+Pre-registered clients use snake_case fields:
+
+```jsonc
+{
+  "oauth": {
+    "client_id": "{env:MCP_CLIENT_ID}",
+    "client_secret": "{env:MCP_CLIENT_SECRET}",
+    "scope": "tools:read tools:execute",
+    "callback_port": 19876,
+    "redirect_uri": "http://127.0.0.1:19876/callback"
+  }
+}
+```
+
+`client_id` wins over automatic client registration; setting `redirect_uri` also disables the CIMD path. Only set
+`auth_server_metadata_url` when the MCP server does not publish which authorization server it uses.
+
+---
+
+## Timeouts
+
+Values are positive integer milliseconds. Defaults live under `mcp.timeout`; a server's `timeout` object overrides
+matching keys.
+
+```jsonc
 {
   "mcp": {
-    "context": {
-      "persistence": true,
-      "scope": "session"
+    "timeout": {
+      "startup": 45000,
+      "catalog": 30000,
+      "execution": 600000
     },
-    "tools": {
-      "filesystem": true,
-      "shell": false
+    "servers": {
+      "slow-tools": {
+        "type": "remote",
+        "url": "https://mcp.example.com/mcp",
+        "timeout": { "catalog": 60000 }
+      }
     }
   }
 }
@@ -54,70 +170,41 @@ A misconfigured MCP setup can cause agents to behave unpredictably.
 
 ---
 
-## Key Configuration Options Explained
+## CLI management
 
-### Context Persistence
+| Command | Use |
+| :--- | :--- |
+| `opencode mcp add <name> -- <command...>` | Add a local server |
+| `opencode mcp add <name> --url <url>` | Add a remote server |
+| `opencode mcp list` (alias `ls`) | List servers and connection status |
+| `opencode mcp auth <name>` | Start OAuth for a remote server |
+| `opencode mcp logout <name>` | Remove stored OAuth credentials |
+| `opencode mcp debug <name>` | Diagnose an OAuth connection |
 
-Controls whether the agent remembers previous steps.
+`add` writes to the project config by default; pass `--global` to write to the global one. Environment variables go
+through repeated `--env` flags, headers through repeated `--header` flags:
 
-* `true`: recommended for workflows
-* `false`: useful for isolated tasks
-
----
-
-### Scope
-
-Defines how long context survives.
-
-Common values:
-
-* `session`
-* `task`
-* `global`
-
-Avoid `global` unless you fully understand the implications.
+```bash
+opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
+opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
+```
 
 ---
 
-### Tool Permissions
+## Common mistakes
 
-Each tool must be explicitly enabled.
-
-This prevents:
-
-* Accidental file modification
-* Unsafe command execution
-* Context leakage
-
----
-
-## Common Configuration Mistakes
-
-* Enabling too many tools by default
-* Using global scope unnecessarily
-* Disabling persistence unintentionally
+- **Server names directly under `mcp`** — v1 shape, ignored in v2. Use `mcp.servers.<name>`.
+- **`enabled: true`** — v2 uses `disabled: true` to turn a server off.
+- **`command` as one string** — it must be an array; `"npx -y pkg"` is treated as an executable name.
+- **Assuming a project override merges** — a higher-precedence config replaces the whole server object with that name.
+- **Secrets in the file** — prefer `{env:NAME}` so `opencode.json` can be committed.
+- **Leaving every server enabled** — MCP tools consume model context; disable what the current task does not need.
 
 ---
 
-## Recommended Defaults
+## Related guides
 
-For most users:
-
-* Persistence: enabled
-* Scope: session
-* Tools: minimal required set
-
----
-
-## Related Guides
-
-* [MCP Hub](/en/mcp)
-* [Opencode MCP Client](/en/mcp-client)
-
----
-
-## Summary
-
-Treat MCP configuration as **production infrastructure**, not a convenience setting.
-
-A well-configured MCP setup is the foundation of stable agents.
+- [MCP overview](/en/mcp)
+- [Playwright MCP with OpenCode](/en/opencode-mcp-playwright)
+- [OpenCode CLI commands](/en/cli-commands)
+- [Troubleshooting](/en/opencode-claude)

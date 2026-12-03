@@ -6,7 +6,7 @@ export const metadata = {
   },
 }
 
-在终端界面中按 `Ctrl+P`，选择 **Open settings**，再打开 **Theme** 即可选择主题。也可以在全局 CLI 配置中直接设置：
+在终端界面中按 `Ctrl+P`，选择 **Open settings**，然后打开 **Theme**，即可选择主题。你也可以直接在全局 CLI 配置中设置：
 
 ```json title="~/.config/opencode/cli.json"
 {
@@ -17,11 +17,11 @@ export const metadata = {
 }
 ```
 
-主题属于终端客户端。请将主题选择写在 `cli.json` 中，而不是 `opencode.json`。配置位置及其他终端设置请参阅 [CLI 设置](/zh/docs/cli/config)。
+主题属于终端客户端，因此请在 `cli.json` 而不是 `opencode.json` 中设置主题。配置文件位置和其他终端设置请参阅 [CLI 设置](/zh/docs/cli/config)。
 
 ## 模式
 
-使用 `system` 可跟随终端的外观，也可以将主题锁定为某一模式：
+使用 `system` 跟随终端的外观，或者将主题固定为某一种模式：
 
 ```json title="~/.config/opencode/cli.json"
 {
@@ -32,13 +32,13 @@ export const metadata = {
 }
 ```
 
-| 值 | 行为 |
+| 值    | 行为                                      |
 | -------- | --------------------------------------------- |
 | `system` | 跟随终端的浅色或深色模式。 |
-| `dark` | 始终使用深色主题。 |
-| `light` | 始终使用浅色主题。 |
+| `dark`   | 始终使用深色主题。                   |
+| `light`  | 始终使用浅色主题。                  |
 
-如果自定义主题只提供一种模式，则当请求另一种模式时，OpenCode 会使用该模式。
+如果自定义主题只提供了一种模式，那么在请求另一种模式时，OpenCode 也会使用这一种模式。
 
 ## 内置主题
 
@@ -52,19 +52,19 @@ export const metadata = {
 }
 ```
 
-可用主题包括：
+可用的主题包括：
 
-- `aura`, `ayu`, `carbonfox`, `cobalt2`, `cursor`, `dracula`, `everforest`, `flexoki`
-- `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`
-- `github`, `gruvbox`, `kanagawa`, `material`, `matrix`, `mercury`, `monokai`, `nightowl`, `nord`
-- `one-dark`, `opencode`, `orng`, `lucent-orng`, `osaka-jade`, `palenight`, `rosepine`
-- `solarized`, `synthwave84`, `tokyonight`, `vercel`, `vesper`, `zenburn`
+- `aura`、`ayu`、`carbonfox`、`cobalt2`、`cursor`、`dracula`、`everforest`、`flexoki`
+- `catppuccin`、`catppuccin-frappe`、`catppuccin-macchiato`
+- `github`、`gruvbox`、`kanagawa`、`material`、`matrix`、`mercury`、`monokai`、`nightowl`、`nord`
+- `one-dark`、`opencode`、`opencode-classic`、`orng`、`lucent-orng`、`osaka-jade`、`palenight`、`rosepine`
+- `solarized`、`synthwave84`、`tokyonight`、`vercel`、`vesper`、`zenburn`
 
-当 OpenCode 能够读取终端调色板时，`system` 主题可用。
+当 OpenCode 能够读取终端调色板时，还可以使用 `system` 主题。
 
-## 文件
+## 主题文件
 
-要创建名为 `ocean` 的全局主题，请使用主题工具在全局主题目录中生成完整文件。其相关结构如下：
+要创建一个名为 `ocean` 的全局主题，请使用主题工具在全局主题目录中生成一个完整的文件。其相关结构如下：
 
 ```json title="~/.config/opencode/themes/ocean.json (excerpt)"
 {
@@ -81,20 +81,20 @@ export const metadata = {
 }
 ```
 
-然后在设置中选择 `ocean`，或在 `cli.json` 中将 `theme.name` 设为 `ocean`。去掉 `.json` 后的文件名即主题名。
+然后在设置中选择 `ocean`，或在 `cli.json` 中将 `theme.name` 设为 `ocean`。去掉 `.json` 后缀的文件名就是主题名称。
 
-| 范围 | 目录 |
+| 范围   | 目录                                  |
 | ------- | ------------------------------------------ |
-| 全局 | `~/.config/opencode/themes/` |
-| 项目 | 项目树中的 `.opencode/themes/` |
+| 全局  | `~/.config/opencode/themes/`               |
+| 项目 | 项目目录树中的 `.opencode/themes/`    |
 
-OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同名的全局或父级主题。
+OpenCode 只读取 `.json` 文件。离当前目录越近的主题，会覆盖同名的全局主题或上级目录中的主题。
 
 ## 格式
 
-每个 V2 主题都会声明一棵完整的 `base` 令牌树，以及至少一个 `light` 或 `dark` 色相调色板。各模式仅继承该文件中的 base，不继承内置的 OpenCode 主题，也不互相继承。在自定义之前，请先使用主题工具生成完整的 base。
+每个 V2 主题都要声明一棵完整的 `base` token 树，以及至少一个 `light` 或 `dark` 色相调色板。各个模式只继承该文件自身的 base，既不继承内置的 OpenCode 主题，也不会相互继承。请先用主题工具生成完整的 base，再进行自定义。
 
-下面的示例仅展示与各概念相关的部分，并非完整主题文件。
+下面的示例只展示与各个概念相关的部分，并不是完整的主题文件。
 
 ```json title="themes/ocean.json"
 {
@@ -115,7 +115,7 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 
 ## 颜色
 
-使用十六进制颜色、`transparent`，或对其他主题颜色的引用：
+颜色可以是十六进制值、`transparent`，或者对其他主题颜色的引用：
 
 ```json title="themes/ocean.json"
 {
@@ -131,11 +131,11 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 }
 ```
 
-十六进制值可使用 3、4、6 或 8 位数字。引用以 `$` 开头；色相引用采用 `$hue.<name>.<step>` 形式。
+十六进制值可以是 3、4、6 或 8 位。引用以 `$` 开头；色相引用的格式为 `$hue.<name>.<step>`。
 
 ## 色相
 
-覆写色相别名，可一次更改一族相关颜色：
+覆盖某个色相别名，即可一次性修改一组相关的颜色：
 
 ```json title="themes/ocean.json"
 {
@@ -151,19 +151,19 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 }
 ```
 
-| 类型 | 值 |
+| 类型    | 取值                                                               |
 | ------- | -------------------------------------------------------------------- |
-| 基色 | `gray`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` |
-| 别名 | `accent`, `interactive`, `neutral` |
-| 色阶 | `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900` |
+| 基础色相    | `gray`, `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple` |
+| 别名   | `accent`, `interactive`, `neutral`                                 |
+| 色阶    | `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`      |
 
-色阶遵循该模式的对比度方向：浅色主题从 `100` 的深色过渡到 `900` 的浅色，而深色主题从 `100` 的浅色过渡到 `900` 的深色。
+色阶遵循当前模式的对比方向：浅色主题从 `100` 的深色过渡到 `900` 的浅色，而深色主题从 `100` 的浅色过渡到 `900` 的深色。
 
-`categorical` 设置用于区分智能体及其他重复项的有序色相。它必须至少包含一个基色或别名。
+`categorical` 设置一组有序的色相，用于区分 agent 和其他重复出现的条目。它必须至少包含一个基础色相或别名。
 
 ## 状态
 
-使用状态键可更改交互颜色。未指定的状态会使用最接近的基值：
+使用状态键修改交互元素的颜色。未指定的状态会使用最接近的基础值：
 
 ```json title="themes/ocean.json"
 {
@@ -181,16 +181,16 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 }
 ```
 
-| 分组 | 值 |
+| 分组     | 取值                                                    |
 | --------- | --------------------------------------------------------- |
-| 操作 | `primary`, `secondary`, `destructive` |
-| 状态 | `$hovered`, `$focused`, `$pressed`, `$selected`, `$disabled` |
+| 操作   | `primary`, `secondary`, `destructive`                     |
+| 状态    | `$hovered`, `$focused`, `$pressed`, `$selected`, `$disabled` |
 
 表单字段直接在 `text.formfield` 或 `background.formfield` 下使用相同的状态键。
 
-## 令牌
+## Token
 
-完整的 `base` 包含所有令牌组。某个模式在提供其完整色相调色板后，可覆写其中的任意部分：
+完整的 `base` 包含所有 token 分组。某个模式在提供完整的色相调色板之后，可以覆盖 base 的任意部分：
 
 ```json title="themes/ocean.json"
 {
@@ -212,21 +212,21 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 }
 ```
 
-| 组 | 用途 |
+| 分组        | 用途                                                       |
 | ------------ | ------------------------------------------------------------- |
-| `text` | 基础、弱化、微弱、操作、表单字段及反馈文本 |
-| `background` | 基础、表面、操作、表单字段及反馈填充 |
-| `border` | 边框 |
-| `scrollbar` | 滚动条 |
-| `diff` | 新增、删除、上下文、高亮及行号颜色 |
-| `syntax` | 源代码高亮 |
-| `markdown` | Markdown 元素 |
+| `text`       | 基础、弱化、淡显、选中、操作、表单字段和反馈文本 |
+| `background` | 基础、选中、表面、操作、表单字段和反馈填充色 |
+| `border`     | 边框                                                       |
+| `scrollbar`  | 滚动条                                                    |
+| `diff`       | 新增、删除、上下文、高亮和行号的颜色     |
+| `syntax`     | 源代码高亮                                      |
+| `markdown`   | Markdown 元素                                              |
 
-语法键为 `comment`、`keyword`、`function`、`variable`、`string`、`number`、`type`、`operator` 和 `punctuation`。Markdown 键为 `text`、`heading`、`link`、`linkText`、`code`、`blockQuote`、`emphasis`、`strong`、`horizontalRule`、`listItem`、`listEnumeration`、`image`、`imageText` 和 `codeBlock`。
+语法高亮的键有 `comment`、`keyword`、`function`、`variable`、`string`、`number`、`type`、`operator` 和 `punctuation`。Markdown 的键有 `text`、`heading`、`link`、`linkText`、`code`、`blockQuote`、`emphasis`、`strong`、`horizontalRule`、`listItem`、`listEnumeration`、`image`、`imageText` 和 `codeBlock`。
 
-## 抬升表面
+## 浮层表面
 
-面板、对话框、菜单和 toast 会从 `background.raised` 中选择其深度。对话框还额外支持上下文相关的 `@dialog` 表面。TUI 在应用 `@dialog` 后会重新解析调色板，因此引用 `$background.base` 的令牌会跟随对话框背景：
+面板、对话框、菜单和通知提示从 `background.raised` 中选择各自的层级深度。对话框还额外支持上下文相关的 `@dialog` 表面。TUI 在应用 `@dialog` 后会重新解析调色板，因此引用 `$background.base` 的 token 会跟随对话框背景变化：
 
 ```json title="themes/ocean.json"
 {
@@ -248,4 +248,4 @@ OpenCode 只读取 `.json` 文件。更靠近当前目录的主题会替换同�
 }
 ```
 
-`@dialog` 接受与 base 模式相同的令牌组。操作的上下文 `base` 也会成为其未指定状态的回退值；显式的状态覆写仍然优先。
+`@dialog` 接受与基础模式相同的 token 分组。操作在上下文中的 `base` 也会成为其未指定状态的回退值；显式指定的状态覆盖仍然优先。

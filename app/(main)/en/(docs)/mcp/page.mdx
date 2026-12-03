@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "OpenCode MCP: What It Is, Servers, Skills, and Real Use Cases",
+  title: "OpenCode MCP: Setup, Servers & Examples",
   description:
-    "OpenCode MCP (Model Context Protocol) lets AI models use real tools like browsers, GitHub, and automation platforms. Learn what MCP is, how MCP servers work, and when to use MCP in OpenCode.",
+    "Add MCP servers to OpenCode v2: local and remote setup under mcp.servers, browser and GitHub examples, and how MCP differs from skills.",
   keywords: [
     "opencode mcp",
     "opencode mcp server",
@@ -20,6 +20,36 @@ export const metadata = {
 Instead of responding with text only, models can browse websites, read repositories, automate workflows, and interact with external environments.
 
 This page explains **what MCP is**, **how MCP works in OpenCode**, and **when you should use it**.
+
+---
+
+## Quick start
+
+Add a remote server and check the connection:
+
+```bash
+opencode mcp add context7 --url https://mcp.context7.com/mcp
+opencode mcp list
+```
+
+Or configure a local server by hand:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "@playwright/mcp@latest"]
+      }
+    }
+  }
+}
+```
+
+V2 requires `mcp.servers`; v1 put server names directly under `mcp`. A browser example with prompts is in the
+[Playwright MCP guide](/en/opencode-mcp-playwright).
 
 ---
 
@@ -119,15 +149,13 @@ If a task needs **state, tools, or external context**, MCP is usually the right 
 
 ## MCP Configuration and Setup
 
-To start using MCP in OpenCode, you need to:
+The short version is above. For the full reference:
 
-- Configure MCP servers
-- Define permissions and access rules
-- Enable tools or skills as needed
+- [MCP Configuration Guide](/en/mcp-configuration) — server fields, environment variables, OAuth, and timeouts
+- [Playwright MCP with OpenCode](/en/opencode-mcp-playwright) — a complete browser setup
+- [MCP tools and integrations](/en/opencode-mcp) — catalog of servers worth trying
 
-For step-by-step setup instructions, see:
-
-- [MCP Configuration Guide](/en/mcp-configuration)
+Use `disabled: true` per server instead of removing it, and keep only the servers a task needs: MCP tools consume model context.
 
 ---
 
@@ -147,6 +175,7 @@ These use cases combine model reasoning with real-world actions.
 
 ## Related Guides
 
-- [OpenCode + Claude](/en/opencode-claude)
+- [MCP tools and integrations](/en/opencode-mcp)
 - [Playwright MCP](/en/opencode-mcp-playwright)
 - [MCP Configuration](/en/mcp-configuration)
+- [OpenCode CLI commands](/en/cli-commands)

@@ -9,7 +9,7 @@ export const metadata = {
   },
 }
 
-创建技能可为智能体提供针对特定任务的可复用指令。在 `.opencode/skills/<skill-id>` 中放置 `SKILL.md` 文件，并在 `description` 中说明何时使用该技能。
+技能可以为 agent 提供针对特定任务的可复用指令。在 `.opencode/skills/<skill-id>` 中放一个 `SKILL.md` 文件，并在 `description` 中说明何时使用它。
 
 ```markdown title=".opencode/skills/git-release/SKILL.md"
 ---
@@ -25,11 +25,11 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode 会在相关时展示该技能。智能体随后可通过 `skill` 工具加载其指令，而不必将所有技能都加入每次提示。
+当这个技能与当前任务相关时，OpenCode 会向 agent 推荐它。agent 随后可以通过 `skill` 工具加载其中的指令，而不必把每个技能都写进每条提示词。
 
 ## 创建
 
-将相关的脚本、引用和模板放在 `SKILL.md` 旁边：
+把相关的脚本、参考资料和模板放在 `SKILL.md` 旁边：
 
 ```text
 .opencode/skills/
@@ -41,22 +41,22 @@ OpenCode 会在相关时展示该技能。智能体随后可通过 `skill` 工�
         └── release-policy.md
 ```
 
-技能中书写的路径相对于包含 `SKILL.md` 的目录。推荐使用目录形式，因为它为支持文件提供了私有的基础目录。
+技能中写的路径都相对于 `SKILL.md` 所在的目录。推荐使用这种目录形式，因为它能为辅助文件提供一个独立的基础目录。
 
 ## 发现
 
 OpenCode 会自动搜索以下位置：
 
-| 范围 | 来源 |
+| 范围                 | 来源                                |
 | --------------------- | -------------------------------------- |
-| 全局 | `~/.config/opencode/skills` |
-| 全局兼容 | `~/.claude/skills`, `~/.agents/skills` |
-| 项目 | `.opencode/skills` |
-| 项目兼容 | `.claude/skills`, `.agents/skills` |
+| 全局                | `~/.config/opencode/skills`            |
+| 全局（兼容）  | `~/.claude/skills`, `~/.agents/skills` |
+| 项目               | `.opencode/skills`                     |
+| 项目（兼容） | `.claude/skills`, `.agents/skills`     |
 
-对于项目来源，OpenCode 会从当前目录向上搜索到项目根目录，并在每一级包含匹配的目录。
+对于项目级来源，OpenCode 会从当前目录逐级向上搜索，直到文件系统根目录，并纳入每一级匹配的目录。
 
-每个来源可以包含任一形式：
+每个来源都可以包含以下任一形式：
 
 ```text
 skills/
@@ -66,14 +66,14 @@ skills/
 ```
 
 - Markdown 文件必须位于来源根目录，例如 `skills/review.md`。
-- 名为 `SKILL.md` 的文件可以嵌套在分组目录中，例如 `skills/git-release/SKILL.md` 或 `skills/teams/release/SKILL.md`。
-- 包含 `SKILL.md` 的目录即为一个技能。OpenCode 不会在其内部继续搜索更多技能。
-- 隐藏文件、隐藏目录以及 `node_modules` 会被跳过。
-- 搜索在来源根目录以下六级目录处停止。
+- 文件名恰好为 `SKILL.md` 的文件可以嵌套在分组目录中，例如 `skills/git-release/SKILL.md` 或 `skills/teams/release/SKILL.md`。
+- 包含 `SKILL.md` 的目录就是一个技能，OpenCode 不会在其中继续查找更多技能。
+- 隐藏的文件和目录以及 `node_modules` 会被跳过。
+- 搜索最多深入到来源根目录下的六层目录。
 
 ## 来源
 
-可在任意 `opencode.json` 或 `opencode.jsonc` 中通过 `skills` 数组添加更多本地目录或 HTTP 目录：
+在任意 `opencode.json` 或 `opencode.jsonc` 中，通过 `skills` 数组添加更多本地目录或 HTTP 技能目录：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -89,16 +89,18 @@ skills/
 
 | 值 | 解析方式 |
 | ----- | ---------- |
-| 相对路径 | 从当前活动的 OpenCode 工作目录解析，而非配置文件所在目录 |
-| `~/` 路径 | 从当前用户的主目录解析 |
-| 绝对路径 | 按写入的内容直接使用 |
-| `http://` 或 `https://` URL | 作为 HTTP 目录加载 |
+| 相对路径 | 相对于 OpenCode 当前的工作目录，而不是配置文件所在目录 |
+| `~/` 路径 | 相对于当前用户的主目录 |
+| 绝对路径 | 按原样使用 |
+| `http://` 或 `https://` URL | 作为 HTTP 技能目录加载 |
 
-每个被发现的配置文件都会贡献其条目。`skills` 数组会被合并，而非替换。
+所有被发现的配置文件都会贡献各自的条目。多个 `skills` 数组会合并，而不是相互替换。
 
-## HTTP 目录
+已连接的 [OpenCode 控制台](/zh/docs/console) 工作区也可以共享技能。
 
-HTTP 目录是一个带有 `index.json` 文件的基础 URL：
+## 技能目录
+
+HTTP 技能目录是一个带有 `index.json` 文件的基础 URL：
 
 ```json title="index.json"
 {
@@ -112,19 +114,19 @@ HTTP 目录是一个带有 `index.json` 文件的基础 URL：
 }
 ```
 
-对于该条目，OpenCode 会从 `<base-url>/git-release/<file>` 下载每个文件。
+对于上面的条目，OpenCode 会从 `<base-url>/git-release/<file>` 下载每个文件。
 
 | 规则 | 要求 |
 | ---- | ----------- |
-| 路径 | 必须安全、相对且同源 |
-| 条目文件 | 包含 `SKILL.md` 或 `<name>.md`，例如 `git-release.md` |
+| 路径 | 必须安全、为相对路径，且同源 |
+| 入口文件 | 包含 `SKILL.md` 或 `<name>.md`，例如 `git-release.md` |
 | 更新 | 文件变更时递增 `version`，以便 OpenCode 刷新缓存 |
 
-每个下载的技能目录都会成为以条目命名的来源根目录，因此 `git-release.md` 与 `SKILL.md` 的 ID 都是 `git-release`。
+每个技能下载后所在的文件夹都会成为一个来源根目录，名称取自条目，因此 `git-release.md` 和 `SKILL.md` 的 ID 都是 `git-release`。
 
 ## Frontmatter
 
-使用 frontmatter 为技能命名并控制其出现位置：
+通过文件头元数据为技能命名，并指定它在哪些地方可用：
 
 ```markdown title="SKILL.md"
 ---
@@ -137,60 +139,60 @@ metadata:
 Prepare the changelog, version bump, tag, and release notes.
 ```
 
-| 字段 | 行为 |
+| 字段                          | 行为                                                          |
 | ------------------------------ | ----------------------------------------------------------------- |
-| `name` | 显示名称；默认为路径推导出的 ID |
-| `description` | 用于向模型展示该技能的摘要 |
-| `metadata.opencode/autoinvoke` | 设为 `false` 可将该技能从模型的可用列表中省略 |
-| `disable-model-invocation` | 设为 `true` 效果等同于 `opencode/autoinvoke: false` |
+| `name`                         | 显示名称；默认为由路径推导出的 ID                     |
+| `description`                  | 向模型展示该技能时使用的摘要                       |
+| `metadata.opencode/autoinvoke` | 设为 `false` 可将该技能从模型的可用列表中隐藏  |
+| `disable-model-invocation`     | 设为 `true` 的效果与 `opencode/autoinvoke: false` 相同 |
 
-运行时所有 frontmatter 字段均为可选。若希望模型能发现该技能，请添加清晰的 `description`；没有描述的技能不会被展示。
+运行时不要求填写任何文件头元数据字段。如果希望模型能发现该技能，请添加清晰的 `description`；没有描述的技能不会被推荐给模型。
 
-`opencode/autoinvoke: false` 仅从模型的可用列表中隐藏该技能。技能仍处于已注册状态，仍可通过 ID 显式加载。当 `disable-model-invocation` 与 `opencode/autoinvoke` 同时设置时，以 `opencode/autoinvoke` 为准。V2 接受 `license` 和 `compatibility` 等可移植性字段，但不对其做解释。
+`opencode/autoinvoke: false` 只会把技能从模型的可用列表中隐藏。该技能仍处于注册状态，依然可以通过 ID 显式加载。如果同时设置了 `disable-model-invocation` 和 `opencode/autoinvoke`，以 `opencode/autoinvoke` 为准。V2 接受 `license`、`compatibility` 等用于可移植性的字段，但不会解释它们。
 
 ## ID
 
-文件路径决定技能 ID。frontmatter 中的 `name` 仅是显示标签。
+技能 ID 由文件路径决定。文件头元数据中的 `name` 只是显示名称。
 
-| 文件 | ID |
+| 文件                              | ID            |
 | --------------------------------- | ------------- |
-| `<source>/git-release.md` | `git-release` |
-| `<source>/git-release/SKILL.md` | `git-release` |
-| `<source>/teams/release/SKILL.md` | `release` |
+| `<source>/git-release.md`         | `git-release` |
+| `<source>/git-release/SKILL.md`   | `git-release` |
+| `<source>/teams/release/SKILL.md` | `release`     |
 
-ID 精确匹配且区分大小写。对于可移植的技能，请使用 1–64 个字符的唯一小写 kebab-case ID，并使其与目录名保持一致：
+ID 必须完全匹配，并且区分大小写。为便于移植，请使用 1–64 个字符的唯一 ID，采用小写、以连字符分隔的写法，并确保与目录名一致：
 
 ```text
 ^[a-z0-9]+(-[a-z0-9]+)*$
 ```
 
-V2 目前不强制执行该模式、1–64 个字符的建议长度、`name` 与目录名的匹配，或描述的最大长度。
+V2 目前不会强制要求这一格式，也不会强制 1–64 个字符的建议长度、`name` 与目录名一致，或描述的最大长度。
 
 ## 优先级
 
-技能按 ID 选择。如果两个来源都定义了 `git-release`，则后注册的来源提供 OpenCode 加载的技能：
+技能按 ID 选择。如果两个来源都定义了 `git-release`，OpenCode 会加载后注册的那个来源提供的技能：
 
 ```text
 ~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
 .opencode/skills/git-release/SKILL.md           ← loaded
 ```
 
-来源按优先级从低到高注册：
+来源按优先级从低到高依次注册：
 
 1. 内置技能
-2. `.claude/skills`，先全局，然后从最远祖先目录朝当前目录方向
-3. `.agents/skills`，先全局，然后从最远祖先目录朝当前目录方向
+2. `.claude/skills`，先全局，再从最远的上级目录依次到当前目录
+3. `.agents/skills`，先全局，再从最远的上级目录依次到当前目录
 4. `~/.config/opencode/skills`
-5. 项目 `.opencode/skills`，从项目根目录朝当前目录方向
-6. 显式 `skills` 配置条目，按配置优先级与数组顺序
+5. 项目中的 `.opencode/skills`，从最远的上级目录依次到当前目录
+6. 显式的 `skills` 配置条目，按配置优先级和数组顺序
 
-除非有意覆盖较早的技能，否则请避免重复 ID。
+除非有意覆盖先前的技能，否则请避免使用重复的 ID。
 
 ## 加载
 
-在模型的每一步中，OpenCode 会列出被允许的、具有描述且未将 `opencode/autoinvoke` 设为 `false` 的技能。该列表仅包含 ID、名称和描述，不含完整的 Markdown 正文。
+在每个模型步骤中，OpenCode 会列出有权限使用、带有描述且未将 `opencode/autoinvoke` 设为 `false` 的技能。列表只包含 ID、名称和描述，不包含完整的 Markdown 正文。
 
-模型通过以确切 ID 调用 `skill` 工具来加载技能：
+模型用确切 ID 调用 `skill` 工具来加载技能：
 
 ```json title="skill tool input"
 {
@@ -200,18 +202,18 @@ V2 目前不强制执行该模式、1–64 个字符的建议长度、`name` 与
 
 随后 OpenCode 会：
 
-1. 选择该 ID 的当前定义。
-2. 检查所选智能体的 `skill` 权限。
-3. 将不含 frontmatter 的 Markdown 正文加入对话。
-4. 提供技能的基础目录，以及最多十条支持文件路径的样本。
+1. 选择该 ID 当前对应的定义。
+2. 检查所选 agent 的 `skill` 权限。
+3. 只将 Markdown 正文添加到对话中，不包含文件头元数据。
+4. 提供技能的基础目录，以及最多十个辅助文件路径的示例。
 
-若要自行加载技能，可在提示中以 `@skill-id` 形式提及它。
+如果想自己加载技能，可以在提示词中以 `@skill-id` 的形式提及它。
 
-支持文件的内容不会自动加载。智能体会在技能指示时读取它们。文件样本适用于基于目录的 `SKILL.md` 技能；扁平的 Markdown 技能不会收到相邻文件列表。
+辅助文件的内容不会自动加载，agent 会在技能指示时再去读取。只有基于目录的 `SKILL.md` 技能才会提供文件示例；扁平的 Markdown 技能不会获得相邻文件列表。
 
 ## 权限
 
-使用 `skill` 动作，并以技能 ID 作为资源。规则按顺序执行，最后一条匹配的规则生效：
+使用 `skill` 操作，并以技能 ID 作为资源。规则按顺序执行，最后一条匹配的规则生效：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -225,26 +227,26 @@ V2 目前不强制执行该模式、1–64 个字符的建议长度、`name` 与
 
 | 效果 | 行为 |
 | ------ | -------- |
-| `allow` | 展示并加载匹配的技能，无需批准 |
-| `ask` | 展示匹配的技能，并在加载前询问 |
-| `deny` | 对模型隐藏匹配的技能并拒绝加载 |
+| `allow` | 推荐并加载匹配的技能，无需批准 |
+| `ask` | 推荐匹配的技能，并在加载前询问 |
+| `deny` | 对模型隐藏匹配的技能，并拒绝加载 |
 
-将相同规则放在 `agents.<id>.permissions` 下，即可仅对某个智能体生效。
+把同样的规则放在 `agents.<id>.permissions` 下，即可只对某一个 agent 生效。
 
 ## 故障排除
 
-例如，该技能的 ID 是 `release`，而非其 frontmatter 中的名称 `Git Release`：
+例如，下面这个技能的 ID 是 `release`，而不是它 frontmatter 中的名称 `Git Release`：
 
 ```text
 .opencode/skills/release/SKILL.md
                       └─ ID: release
 ```
 
-如果技能缺失或加载了错误的内容：
+如果某个技能找不到或加载了错误的内容：
 
-1. 确认该文件要么是根目录下的 `*.md`，要么是嵌套的、名称恰为 `SKILL.md` 的文件。
-2. 检查由路径推导的、区分大小写的 ID，而非 frontmatter 中的 `name`。
-3. 若要让模型发现该技能，请添加 `description`。
-4. 检查 `opencode/autoinvoke` 以及所选智能体的 `skill` 权限。
-5. 查找是否有更晚注册的来源定义了相同的 ID。
-6. 对于 HTTP 目录，请验证 `index.json`、同源的文件路径，以及已变更的 `version`。
+1. 确认该文件是位于根目录的 `*.md`，或者是文件名恰好为 `SKILL.md` 的嵌套文件。
+2. 检查根据路径生成、区分大小写的 ID，而不是文件头元数据中的 `name`。
+3. 如果希望模型发现该技能，请添加 `description`。
+4. 检查 `opencode/autoinvoke` 以及所选 agent 的 `skill` 权限。
+5. 查看是否有后注册的来源定义了相同的 ID。
+6. 对于 HTTP 技能目录，检查 `index.json`、文件路径是否同源，以及 `version` 是否已更新。

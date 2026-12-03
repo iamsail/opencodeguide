@@ -1,6 +1,7 @@
 export const metadata = {
-  title: 'Running Local Models with OpenCode & Ollama',
-  description: 'Cut API costs and protect privacy by connecting OpenCode to local LLMs via Ollama. Setup guide for Llama 3 and DeepSeek Coder.',
+  title: 'Local Models with OpenCode and Ollama',
+  description:
+    'Point OpenCode at Ollama: automatic model discovery, selecting ollama/<model>, custom hosts, disabling discovery, and what local models can realistically do.',
   alternates: {
     canonical: '/en/opencode-with-ollama',
     languages: {
@@ -9,78 +10,129 @@ export const metadata = {
   },
 }
 
-# OpenCode + Ollama: Running Local Models
+# Local Models with OpenCode and Ollama
 
-One of OpenCode's strongest selling points is its ability to decouple the **Agent Logic** from the **Intelligence Provider**. By using Ollama, you can run powerful coding models on your own hardware (Apple Silicon M1/M2/M3 or NVIDIA GPUs) for free.
+OpenCode does not bundle a model. It talks to a provider, and Ollama is one of the local options. With Ollama running,
+OpenCode discovers the models you have pulled and exposes them as `ollama/<model>`.
 
-## Why Local?
+The trade-off is real: you get local inference and no per-token bill, but you are responsible for model quality, context
+window, and hardware speed.
 
-1.  **Cost**: $0 output tokens. Loop your agent extensively without fear of the bill.
-2.  **Privacy**: No code ever leaves `localhost`.
-3.  **Speed**: On fast GPUs, token generation can exceed API speeds.
+---
 
 ## Prerequisites
 
-1.  **Install Ollama**: Download from [ollama.com](https://ollama.com).
-2.  **Pull a Coding Model**:
-    ```bash
-    ollama pull deepseek-coder-v2
-    # OR
-    ollama pull llama3
-    ```
-
-## Configuring OpenCode
-
-OpenCode communicates with standard OpenAI-compatible endpoints, which Ollama provides.
-
-### 1. Update Configuration
-Edit your `~/.opencode/config.json` or use the CLI environment variables.
+1. Install Ollama and start it (default: `http://127.0.0.1:11434`).
+2. Pull a model that supports tool use — agent workflows need tool calling, not just chat:
 
 ```bash
-export OPENCODE_MODEL_PROVIDER="ollama"
-export OPENCODE_BASE_URL="http://localhost:11434/v1"
-export OPENCODE_MODEL_NAME="deepseek-coder-v2"
+ollama pull gemma3:4b
+ollama list
 ```
 
-### 2. Verify Connection
-Run a simple check to ensure OpenCode can "see" your local model.
+## Select a discovered model
+
+Start OpenCode in a project:
 
 ```bash
-opencode health --check-model
-```
-*Output should confirm: "Connected to deepseek-coder-v2 at localhost:11434"*
-
-## Recommended Models
-
-Not all local models are smart enough to drive an agent. Agents require **tool use** and **structured output** capabilities.
-
-| Model | Size | Rec. RAM | Performance |
-| :--- | :--- | :--- | :--- |
-| **DeepSeek Coder V2** | 16B/236B | 16GB+ | ⭐⭐⭐⭐⭐ Best for coding logic. |
-| **Llama 3 Instruct** | 8B | 8GB | ⭐⭐⭐ Fast, decent for simple tasks. |
-| **Codestral** | 22B | 24GB | ⭐⭐⭐⭐ Excellent Python knowledge. |
-
-> **Warning**: Avoid using tiny models (&lt;7B) for complex agentic loops. They often get stuck in loops or fail to format JSON correctly for tool calls.
-
-## Advanced: Context Window
-
-Local models often have shorter context windows than cloud models.
-If you see errors like `ContextLengthExceeded`, you may need to increase Ollama's context window.
-
-```bash
-# Set context window to 32k tokens
-OLLAMA_NUM_CTX=32768 ollama run deepseek-coder-v2
+opencode
 ```
 
-Then update your OpenCode config to reflect this capacity.
+Then:
 
-## Integration with Neovim
+```text
+/models
+```
 
-Once your local backend is running, it becomes incredibly powerful to combine this with your editor. See our [Neovim Integration](/en/neovim-integration) guide to bring this local intelligence directly into your buffer.
+Pick the `ollama/<model>` entry, for example `ollama/gemma3:4b`. OpenCode refreshes the Ollama inventory in the
+background and reads context window, vision, and tool-use capabilities from Ollama. Embedding-only models are excluded.
 
-## Next Steps
-Now that your engine is free, try assigning larger tasks:
-*   "Refactor this entire folder to use TypeScript types"
-*   "Write unit tests for every file in `src/utils`"
+To make it the default, set it in config:
 
-Check out **[General Use Cases](/en/use-cases)** or **[MCP Use Cases](/en/opencode-mcp-use-cases)** for more inspiration.
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/gemma3:4b"
+}
+```
+
+---
+
+## Another host or port
+
+Discovery points at the default address. For a different host or port, set Ollama's OpenAI-compatible URL — discovery
+still uses the native Ollama API at the same path prefix:
+
+```jsonc
+{
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:5678/v1",
+        "apiKey": "{env:OLLAMA_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Omit `apiKey` when the endpoint does not require bearer authentication.
+
+## Disable discovery
+
+If you do not want OpenCode probing for local models:
+
+```jsonc
+{
+  "plugins": ["-opencode.provider.ollama"]
+}
+```
+
+You can still configure the provider manually afterwards.
+
+---
+
+## What actually limits local agents
+
+| Limit | Why it matters |
+| :--- | :--- |
+| **Tool calling** | The agent edits files and runs commands through tools; a model that cannot call tools reliably cannot drive OpenCode |
+| **Context window** | Repository context fills up fast; small windows cause early compaction and forgotten instructions |
+| **Speed** | Prompt processing dominates on CPU or small GPUs; long tool loops get slow |
+| **Quality** | Local 4B–8B models are fine for small edits and explanations, weaker on multi-step refactors |
+
+Start with a task you can verify ("add a test for this function"), not an open-ended migration.
+
+---
+
+## Troubleshooting
+
+### Model does not appear in `/models`
+
+- Is Ollama running? `curl http://127.0.0.1:11434/api/tags`
+- Is the model pulled? `ollama list`
+- Did you start OpenCode after pulling? The inventory refreshes in the background, but a restart forces it.
+- Is the model embedding-only? Those are excluded.
+
+### Custom port is ignored
+
+Set `providers.ollama.settings.baseURL`; discovery and requests both derive from that prefix. Restart OpenCode after
+changing it.
+
+### Tool calls fail or loop
+
+That is usually the model, not OpenCode. Try a larger tool-capable model, or switch to a cloud provider for that task.
+
+### Very slow first response
+
+Prompt processing for a long repository context is CPU/GPU bound. Reduce context (smaller task, fewer attached files) or
+use a smaller model.
+
+---
+
+## Related guides
+
+- [What is OpenCode?](/en/what-is-opencode)
+- [Local model providers](/zh/docs/providers)
+- [Agent configuration](/en/docs/configure/agents)
+- [CLI commands](/en/cli-commands)

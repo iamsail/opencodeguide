@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { promises as fs } from 'fs'
 import path from 'path'
 import { getCourseSlugs } from '@/lib/courses'
+import { getAllSkills } from '@/lib/skills'
 import { getReadableLessons } from '@/lib/course-lessons'
 import { isMembersBuild } from '@/lib/course-access'
 
@@ -166,11 +167,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })
       })
 
+  // 技能详情页（动态路由）单独补充：这些页有搜索曝光，但 getPageFiles 会跳过 [slug]
+  const [enSkills, zhSkills] = await Promise.all([getAllSkills('en'), getAllSkills('zh')])
+  const skillIds = new Set([...enSkills.map((skill) => skill.id), ...zhSkills.map((skill) => skill.id)])
+  const skillEntries: MetadataRoute.Sitemap = [...skillIds].flatMap((id) => {
+    const route = `/skills/${id}`
+    return (['en', 'zh'] as const)
+      .filter((locale) => (locale === 'en' ? enSkills : zhSkills).some((skill) => skill.id === id))
+      .map((locale) => ({
+        url: `${BASE_URL}/${locale}${route}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        alternates: {
+          languages: {
+            en: `${BASE_URL}/en${route}`,
+            'zh-CN': `${BASE_URL}/zh${route}`,
+          },
+        },
+      }))
+  })
+
   // 感谢页是 noindex 的，从 sitemap 中剔除
   const filtered = sitemapEntries.filter((entry) => !entry.url.includes('/courses/thank-you'))
 
   // Sort by URL to ensure stable output
-  return [...filtered, ...courseEntries, ...lessonEntries]
+  return [...filtered, ...courseEntries, ...lessonEntries, ...skillEntries]
     .map(normalizeEntry)
     .sort((a, b) => a.url.localeCompare(b.url))
 }

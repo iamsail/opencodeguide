@@ -1,38 +1,89 @@
 export const metadata = {
-  title: "Anthropic Authentication for Opencode",
-  description: "How to configure Anthropic API authentication correctly when using opencode.",
-  keywords: ["opencode anthropic auth", "anthropic api key opencode"],
+  title: 'Anthropic Authentication for OpenCode',
+  description:
+    'Two ways to authenticate Claude in OpenCode: an Anthropic API key on the anthropic provider, or Claude Agent using a Claude plan or Claude Code login.',
+  keywords: ['opencode anthropic auth', 'anthropic api key opencode', 'claude agent opencode'],
   alternates: {
     canonical: '/en/opencode-anthropic-auth',
   },
 }
 
-# Anthropic Authentication for Opencode
+# Anthropic Authentication for OpenCode
 
-Opencode requires a valid **Anthropic API key** to work with Claude.
+There are two different credentials, and mixing them is the most common failure:
+
+| Credential | Provider | Use when |
+| :--- | :--- | :--- |
+| Anthropic API key | `anthropic` | You pay per token through the Anthropic API |
+| Claude plan / Claude Code login | `claude-agent` | You already have a Claude subscription or Claude Code login |
+
+A Claude Code credential is not an Anthropic API key. Sending it as `ANTHROPIC_API_KEY` produces
+[this credential is only authorized for use with Claude Code](/en/opencode/errors/claude-credential-only-authorized).
 
 ---
 
-## Required environment variable
+## Option 1: Anthropic API key
 
 ```bash
-export ANTHROPIC_API_KEY=your_api_key_here
+export ANTHROPIC_API_KEY=your_key_here
+opencode
 ```
+
+In the TUI, `/connect` → Anthropic → `/models` to pick a Claude model. If you prefer config, keep the key out of the
+file and substitute it:
+
+```jsonc
+{
+  "providers": {
+    "anthropic": {
+      "settings": {
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Option 2: Claude Agent (Claude plan / Claude Code login)
+
+Install Claude Code 2.1.248 or newer, sign in there, then connect the provider in OpenCode:
+
+```bash
+claude auth login
+opencode auth login claude-agent
+```
+
+Or open `/connect` in the TUI and pick Claude Agent, then choose a `claude-agent/*` model with `/models`
+(effort variants look like `claude-agent/opus#high`).
+
+Full behavior and caveats: [OpenCode + Claude](/en/opencode-claude).
+
+---
+
+## Check what is configured
+
+```bash
+opencode auth list
+```
+
+The list shows which providers have credentials. Models load separately; `/models` shows what the current credentials
+can actually use.
+
+---
 
 ## Common mistakes
 
-- Using Claude Code credentials
-- Forgetting to export the variable
-- Using expired keys
+- **Claude Code credential used as `ANTHROPIC_API_KEY`** — use Claude Agent instead, or create a real Anthropic API key.
+- **Exported in a different shell** — check with `echo $ANTHROPIC_API_KEY` in the terminal that runs `opencode`.
+- **Key belongs to another workspace** — keys are scoped per Anthropic workspace/organization.
+- **Expired or revoked key** — rotate it in the Anthropic console, then reopen `/models`.
 
-## Test your setup
+---
 
-```bash
-opencode --version
-```
+## Related guides
 
-If authentication fails, check your environment variables.
-
-## Related errors
-
-- [Claude credential authorization error](/en/opencode/errors/claude-credential-only-authorized)
+- [OpenCode + Claude](/en/opencode-claude)
+- [Claude credential error](/en/opencode/errors/claude-credential-only-authorized)
+- [OpenCode CLI commands](/en/cli-commands)

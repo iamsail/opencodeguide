@@ -3,19 +3,51 @@ title: "Harnesses"
 description: "Use Console and Go models from other coding agents and AI apps."
 ---
 
-Console works with coding agents other than OpenCode. Point a harness at the Console gateway with an API key, and usage
-is billed to your workspace like any other request.
+Console works with coding agents other than OpenCode. Point a harness at the Console gateway with an API key to use any
+paid or Go model, and usage is billed to your workspace like any other request.
 
-| Harness                                       | Pay-as-you-go | Go        | Models                    | MCP |
-| --------------------------------------------- | ------------- | --------- | ------------------------- | --- |
-| [Claude Code](/console/harnesses/claude-code) | Yes           | Yes       | Anthropic Messages models | Yes |
-| [Codex](/console/harnesses/codex)             | Yes           | Yes       | OpenAI Responses models   | Yes |
-| [Hermes](/console/harnesses/hermes)           | Built in      | Built in  | Paid and Go models        | Yes |
-| [Pi](/console/harnesses/pi)                   | Built in      | Built in  | Paid and Go models        | Yes |
-| [Raycast](/console/harnesses/raycast)         | Extension     | Extension | Paid and Go models        | Yes |
+| Harness                                       | Pay-as-you-go | Go        | MCP |
+| --------------------------------------------- | ------------- | --------- | --- |
+| [Claude Code](/console/harnesses/claude-code) | Yes           | Yes       | Yes |
+| [Codex](/console/harnesses/codex)             | Yes           | Yes       | Yes |
+| [Hermes](/console/harnesses/hermes)           | Built in      | Built in  | Yes |
+| [OpenClaw](/console/harnesses/openclaw)       | Plugin        | Built in  | Yes |
+| [Pi](/console/harnesses/pi)                   | Built in      | Built in  | Yes |
+| [Raycast](/console/harnesses/raycast)         | Extension     | Extension | Yes |
 
 Free-tier chat models are only available from within OpenCode. Other harnesses receive HTTP `403` for those models,
 even with a Console API key. Use paid models or a Go subscription.
+
+## Console CLI
+
+The [Console CLI](https://github.com/anomalyco/opencode-console-cli) connects a harness to your workspace with one
+command. It needs Node.js 22 or later.
+
+| Harness          | Command                                        |
+| ---------------- | ---------------------------------------------- |
+| Claude Code      | `npx @opencode/console setup claude-code`      |
+| Codex            | `npx @opencode/console setup codex`            |
+| Hermes           | `npx @opencode/console setup hermes`           |
+| OpenClaw         | `npx @opencode/console setup openclaw`         |
+| Pi               | `npx @opencode/console setup pi`               |
+| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+
+Your browser opens Console, where you approve the sign-in and pick the workspace. The harness then gets
+
+- the workspace's models, through Console
+- the workspace's policies, checked before every tool call
+- the workspace's MCP servers, skills and instructions
+
+The CLI keeps the harness in sync with the workspace and updates itself.
+
+To keep a harness's own sign-in and models, such as a Claude or ChatGPT subscription, add `--keep-provider`. The harness
+still gets the workspace's policies, MCP servers, skills and instructions. It works with Claude Code, Codex, Hermes and OpenClaw.
+
+```bash
+npx @opencode/console setup codex --keep-provider
+```
+
+To set up a harness by hand, or one the CLI doesn't cover, use an API key and the base URLs below.
 
 ## Get an API key
 
@@ -46,7 +78,8 @@ Pay-as-you-go and Go are served from different base URLs. Use the one that match
 | Pay-as-you-go | `https://opencode.ai/inference`    |
 | Go            | `https://opencode.ai/inference/go` |
 
-Append the path for the API your harness speaks.
+Append the path for the API your harness speaks. Every API serves every paid and Go text model: Console sends a request
+to the model's own endpoint when it speaks that API, and translates it otherwise.
 
 | API                     | Path                                            |
 | ----------------------- | ----------------------------------------------- |
@@ -59,22 +92,6 @@ Append the path for the API your harness speaks.
 https://opencode.ai/inference/go/openai/v1/chat/completions
 ```
 
-## Choose an API
-
-A harness can only use the models that accept the API it speaks. Most models accept one API, and some accept several.
-The endpoint column in the [Console](/console/models#endpoints) and [Go](/console/go#endpoints) tables lists one API per
-model, so check the harness page for the full list.
-
-Hermes, Pi, and the Raycast extension pick the right API for each paid or Go model. Claude Code and
-Codex speak a single API and only reach part of the catalog.
-
-| Harness     | API                | Models                                                           |
-| ----------- | ------------------ | ---------------------------------------------------------------- |
-| Claude Code | Anthropic Messages | Claude and Qwen, plus Kimi K3, DeepSeek V4, and MiniMax M3 on Go |
-| Codex       | OpenAI Responses   | GPT, Grok, and Muse Spark, plus DeepSeek V4 on Go                |
-
-<Callout>Support for every model in every harness is coming soon.</Callout>
-
 ## Sessions
 
 Send a stable session ID with every request so Console can route a conversation consistently and reuse its prompt
@@ -84,8 +101,8 @@ cache. Go [requires it](/console/go#where-can-i-use-it).
 x-opencode-session: ses_...
 ```
 
-Console also recognizes the native session headers sent by Claude Code, Codex, Hermes, and Pi, so they need no extra
-configuration.
+Console also recognizes the native session headers sent by Claude Code, Codex, Hermes, and Pi, and OpenClaw sends
+`x-opencode-session` itself, so none of them need extra configuration.
 
 ## Console MCP
 

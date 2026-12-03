@@ -1,5 +1,6 @@
 ---
-title: "Effect"
+title: "Effect plugins"
+description: "Write server plugins with the Effect-native plugin API."
 ---
 
 `@opencode/plugin/effect` is the Effect-native version of the OpenCode plugin API. Its context operations return
@@ -122,11 +123,13 @@ interface Context {
   readonly event: EventDomain
   readonly experimental: {
     readonly terminal: Pick<ExperimentalApi<unknown>["persistentPty"], "read">
+    readonly generate: GenerateApi<unknown>
   }
   readonly integration: IntegrationDomain
   readonly mcp: MCPDomain
   readonly model: ModelDomain
-  readonly generate: GenerateApi<unknown>
+  /** @deprecated Use `experimental.generate.text`. */
+  readonly generate: Pick<ExperimentalGenerateApi<unknown>, "text">
   readonly permission: PermissionDomain
   readonly plugin: Pick<PluginApi<unknown>, "list">
   readonly provider: ProviderDomain
@@ -1030,9 +1033,11 @@ effect: (ctx) =>
 Call `yield* ctx.tool.reload()` after changing source data captured by the callback. Reload replays active transforms
 without changing their order; it does not rerun the plugin effect.
 
+Effect tools accept the same [freeform input declaration](/build/plugins/server#freeform-tool-input) as Promise tools. If the model does not advertise that format, the tool keeps its normal object input.
+
 Tools have an `id` containing their effective name, and `get()` returns `undefined` when that ID is not present. Use
 `update` and `remove` with the effective tool name, including its namespace (`acme_greeting` above). Dots in
-namespaces and unsupported characters in tool names become `_`. Missing names are ignored; creating a tool requires
+namespaces become `_`, and characters in tool names other than letters, digits, `_` and `-` become `_`. Missing names are ignored; creating a tool requires
 `add` with a complete definition. Updates preserve the name and namespace. Assign new schemas or options to replace
 them rather than mutating nested values. Invalid updates are logged and leave the previous definition intact.
 
@@ -1222,14 +1227,13 @@ effect: (ctx) =>
   }),
 ```
 
-Use Stream operators to select and process event types.
+Pass `types` to receive only the event types you need. The stream is typed to match, so no type guard is needed.
 
 ```ts
 effect: (ctx) =>
   Effect.gen(function* () {
     const event = ctx.event
-    yield* event.subscribe().pipe(
-      Stream.filter((item) => item.type === "config.updated"),
+    yield* event.subscribe({ types: ["config.updated"] }).pipe(
       Stream.runForEach(() => Effect.logInfo("configuration changed")),
       Effect.forkScoped,
     )
@@ -1239,14 +1243,13 @@ effect: (ctx) =>
 Schema: [`V2EventEncoded`](/api#schema-V2EventEncoded).
 
 ```ts
-type EventSubscribeOutput = OpenCodeEvent
-type EventSubscribeOperation<E = never> = () => Stream.Stream<EventSubscribeOutput, E>
+type EventType = Exclude<OpenCodeEvent["type"], "server.connected">
 
-interface EventApi<E = never> {
-  readonly subscribe: EventSubscribeOperation<E>
+interface EventDomain {
+  readonly subscribe: <Type extends EventType = EventType>(input?: {
+    readonly types?: ReadonlyArray<Type>
+  }) => Stream.Stream<Extract<OpenCodeEvent, { type: Type }>, unknown>
 }
-
-interface EventDomain extends Pick<EventApi<unknown>, "subscribe"> {}
 ```
 
 ## Hooks
@@ -1285,6 +1288,13 @@ effect: (ctx) =>
     )
   }),
 ```
+
+Messages in the `context`, `compaction`, and `generate` hooks carry their stored message's `metadata`, read-only
+(for example, what a `prompt` hook set). It is not sent to the model.
+
+The `system` part that holds OpenCode's instructions also lists each source in `metadata.experimental.instructions` as
+`{ key, text }`, such as `core/date` or `core/environment`, so a hook can tell the sources apart. The list is a copy:
+editing the part's `text` does not update it. This is experimental and may change.
 
 Modify model request settings and optionally scope the hook to one provider. The event carries the same `kind` as
 the HTTP hooks below.

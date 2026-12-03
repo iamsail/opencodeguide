@@ -1,59 +1,118 @@
 export const metadata = {
-  title: "Opencode + Claude: Complete Setup & Usage Guide",
-  description: "Learn how to use opencode with Claude, including setup, API keys, Claude Code differences, and common errors.",
-  keywords: ["opencode claude", "opencode claude code", "claude code opencode"],
+  title: 'OpenCode + Claude: API Key or Claude Agent',
+  description:
+    'Use Claude with OpenCode two ways: an Anthropic API key billed per token, or Claude Agent with a Claude plan or Claude Code login. Setup, models and fixes.',
   alternates: {
     canonical: '/en/opencode-claude',
   },
 }
 
-# Opencode + Claude
+# OpenCode + Claude
 
-Claude is the most popular model used with **opencode**.
+OpenCode talks to Claude through one of two providers. They charge differently, so pick deliberately.
 
-This guide explains how Claude works with opencode, how to set it up correctly, and how to avoid common configuration mistakes.
-
----
-
-## How opencode uses Claude
-
-Opencode connects to Claude through the **Anthropic API**.
-
-It does **not** use Claude Code credentials.
+| | Anthropic API key | Claude Agent |
+| :--- | :--- | :--- |
+| Credential | `ANTHROPIC_API_KEY` | Claude plan or Claude Code login |
+| Billing | Anthropic token prices | Depends on the Claude Code login (a subscription plan shows no extra cost) |
+| Runs Claude Code locally | No | Yes, required |
+| Model IDs | `anthropic/claude-sonnet-5-5` | `claude-agent/opus#high` |
 
 ---
 
-## Claude Code vs Claude API
-
-Many users confuse these two.
-
-- **Claude Code** → a hosted coding experience
-- **Claude API** → programmatic access (required by opencode)
-
-If you use Claude Code credentials, opencode will fail.
-
----
-
-## Basic setup
+## Option 1: Anthropic API key
 
 ```bash
-export ANTHROPIC_API_KEY=your_api_key_here
-```
-
-Then run:
-
-```bash
+export ANTHROPIC_API_KEY=your_key_here
 opencode
 ```
 
-## Common issues
+Then open `/connect`, choose Anthropic, and pick a model with `/models`. The key is read from the environment, so it does
+not need to be written into `opencode.json`.
 
-- [This credential is only authorized for use with Claude Code](/en/opencode/errors/claude-credential-only-authorized)
-- [Anthropic authentication issues](/en/opencode-anthropic-auth)
+If you set it in config instead, keep it under the provider's `settings` and substitute from the environment:
 
-## Advanced usage
+```jsonc
+{
+  "providers": {
+    "anthropic": {
+      "settings": {
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}
+```
 
-- Use Claude with MCP tools
-- Combine Claude with Playwright or Figma
+---
 
-→ See [Opencode MCP Guide](/en/opencode-mcp)
+## Option 2: Claude Agent (Claude plan / Claude Code login)
+
+Claude Agent runs Claude Code on your machine and uses the login that Claude Code already has. Install Claude Code
+2.1.248 or newer and sign in first:
+
+```bash
+claude auth login
+```
+
+Then connect the provider and choose a model in OpenCode:
+
+```text
+/connect
+# Select Claude Agent.
+/models
+```
+
+From the CLI, the same thing:
+
+```bash
+opencode auth login claude-agent
+```
+
+Model IDs come from Claude Code, and effort levels are variants: `claude-agent/opus#high`,
+`claude-agent/sonnet#medium`.
+
+### What Claude Agent does and does not load
+
+- Claude gets Claude Code's system prompt plus your agent prompt, `AGENTS.md` files, skills, and MCP instructions.
+- Claude uses OpenCode's tools and permissions, not Claude Code's built-in tools.
+- Your Claude Code settings, `CLAUDE.md`, hooks, MCP servers, skills, and memory are **not** loaded.
+- Compaction and subagents run inside OpenCode; you can switch between Claude Agent and other models in one session.
+
+If `claude` is not on `PATH`, point OpenCode at the binary:
+
+```bash
+opencode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
+```
+
+---
+
+## Common errors
+
+### `Claude Code is not logged in`
+
+Run `claude auth login`, then reconnect Claude Agent. If a `configDir` is configured, run the command the error shows
+for that folder — a second account has its own login.
+
+### `invalid x-api-key` / 401 from Anthropic
+
+The API key is missing, wrong, or exported in a different shell than the one running OpenCode. Check with
+`echo $ANTHROPIC_API_KEY` in the same terminal.
+
+### Model list is empty after connecting
+
+Claude Agent lists models from Claude Code. Run `claude` once in a terminal to finish its onboarding, then reopen
+`/models`.
+
+### Wrong account
+
+Claude Agent uses Claude Code's login; signing in to another account there changes what OpenCode uses. Use
+`configDir` for a separate account instead of swapping logins.
+
+---
+
+## Related guides
+
+- [OpenCode CLI commands](/en/cli-commands)
+- [Agent configuration](/en/docs/configure/agents)
+- [MCP setup](/en/mcp)

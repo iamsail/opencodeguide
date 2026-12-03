@@ -86,36 +86,59 @@ Skills are surfaced to agents via the native **skill tool**.
 
 ## Where skills live
 
-Each skill lives in its own folder and must include a `SKILL.md`.
+OpenCode searches these locations automatically:
 
-OpenCode searches these locations:
+| Scope | Sources |
+| :--- | :--- |
+| Global | `~/.config/opencode/skills` |
+| Global compatibility | `~/.claude/skills`, `~/.agents/skills` |
+| Project | `.opencode/skills` |
+| Project compatibility | `.claude/skills`, `.agents/skills` |
 
-### Project-level
+Each source accepts two forms:
 
-- `.opencode/skills/<name>/SKILL.md`
-- `.claude/skills/<name>/SKILL.md` (Claude-compatible)
+```text
+skills/
+├── review.md            # a single-file skill at the source root
+└── git-release/
+    └── SKILL.md         # a directory skill
+```
 
-### Global-level
-
-- `~/.config/opencode/skills/<name>/SKILL.md`
-- `~/.claude/skills/<name>/SKILL.md`
+- Markdown files must sit at the source root, e.g. `skills/review.md`.
+- Files named exactly `SKILL.md` may be nested in grouping directories, e.g. `skills/git-release/SKILL.md`.
+- A directory containing `SKILL.md` is one skill; OpenCode does not look for more skills inside it.
+- Hidden files/directories and `node_modules` are skipped, and the search stops six directories below each source.
 
 ---
 
 ## How skill discovery works
 
-For project-local skills, OpenCode:
+For project sources, OpenCode:
 
 1. Starts from your current working directory
-2. Walks upward until it reaches the git worktree root
-3. Loads all matching `skills/*/SKILL.md` files along the way
+2. Walks upward to the filesystem root, including matching directories at every level
+3. Loads `SKILL.md` (or root-level `.md`) files it finds along the way
 
-Global skills are always loaded.
+Global sources are always loaded. Competitors at the same level do not need to be registered by hand.
 
 This means:
-- Repo-specific skills override global conventions
+- Repo-specific skills sit next to the code that needs them
 - Monorepos can share skills naturally
 - You don’t need to register skills manually
+
+To add directories outside these locations, or an HTTP catalog, use the `skills` array:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "./team-skills",
+    "~/shared/opencode-skills",
+    "/opt/company-skills",
+    "https://example.com/opencode/skills/"
+  ]
+}
+```
 
 ---
 
@@ -123,7 +146,7 @@ This means:
 
 Every `SKILL.md` **must start with YAML frontmatter**.
 
-Only the following fields are recognized:
+`name` and `description` drive display and selection; the rest are portability fields:
 
 <div className="my-6 w-full overflow-y-auto">
   <table>
@@ -138,7 +161,7 @@ Only the following fields are recognized:
       <tr>
         <td>`name`</td>
         <td>✅</td>
-        <td>Must match folder name</td>
+        <td>Display name, e.g. `Git Release`</td>
       </tr>
       <tr>
         <td>`description`</td>
@@ -153,12 +176,12 @@ Only the following fields are recognized:
       <tr>
         <td>`compatibility`</td>
         <td>❌</td>
-        <td>e.g. `opencode`</td>
+        <td>Accepted for portability, not interpreted</td>
       </tr>
       <tr>
         <td>`metadata`</td>
         <td>❌</td>
-        <td>Key–value map</td>
+        <td>Key–value map; `metadata.opencode/autoinvoke: false` hides the skill from the model's list</td>
       </tr>
     </tbody>
   </table>
@@ -170,12 +193,14 @@ Unknown fields are ignored.
 
 ## Naming rules (strict)
 
-Skill names must:
+The skill **ID** is the directory name (or the file name for root-level `.md` skills). IDs must:
 
 - Be **1–64 characters**
 - Use **lowercase letters and numbers**
 - Use **single hyphens** as separators
-- Match the containing folder name exactly
+- Match the containing directory name exactly
+
+The frontmatter `name` is a display label and does not have to match the ID (`name: Git Release` in `git-release/` is correct).
 
 Regex equivalent:
 

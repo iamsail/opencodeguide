@@ -6,11 +6,11 @@ export const metadata = {
   },
 }
 
-每个命令都接受 `--help` 以查看完整的选项列表，例如 `opencode run --help`。部分由服务端支撑的命令接受 `--standalone` 以运行私有服务器，或 `--server <url>` 以指向指定服务器；请查看该命令的帮助以了解其支持的选项。
+每个命令都支持 `--help` 查看完整的参数列表，例如 `opencode run --help`。部分依赖服务器的命令支持 `--standalone`（运行私有服务器）或 `--server <url>`（连接到指定服务器）；具体支持哪些参数，请查看该命令的帮助信息。
 
 ## run
 
-发送消息并打印回复，而不打开交互界面。
+发送一条消息并打印回复，不打开交互界面。
 
 ```bash
 $ opencode run "Explain this repository"
@@ -18,7 +18,7 @@ $ opencode run "Explain this repository"
 
 ### CI
 
-在 CI 中，将提供商的 API 密钥作为 secret 传入，并使用独立模式，以便私有服务器接收它。例如，以下 GitHub Actions 任务会审查已检出的仓库：
+在 CI 中，把提供商 API 密钥作为 secret 传入，并使用 standalone 模式，让私有服务器收到这个密钥。例如，下面这个 GitHub Actions 任务会审查检出的仓库：
 
 ```yaml
 name: OpenCode review
@@ -53,31 +53,37 @@ $ opencode run --continue "Now handle the expired case"
 $ opencode run --format json "List the TODO comments"
 ```
 
-将文件附加到消息中。
+为消息附加文件。
 
 ```bash
 $ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
-使用指定智能体运行。
+使用指定 agent 运行。
 
 ```bash
 $ opencode run --agent build "Fix the failing test"
 ```
 
-继续指定会话。
+继续指定的会话。
 
 ```bash
 $ opencode run --session ses_4f2a1c "Check edge cases"
 ```
 
-自动批准未被显式拒绝的权限。
+自动批准未被明确拒绝的权限。
 
 ```bash
 $ opencode run --auto "Fix the failing test"
 ```
 
-查看所有子命令与选项。
+以归档状态创建会话，让脚本或 CI 运行不出现在会话列表和收件箱中。会话仍然存在：`opencode session list` 会列出它，你也可以按 ID 打开。
+
+```bash
+$ opencode run --archived "Review this diff"
+```
+
+查看所有子命令和参数。
 
 ```bash
 $ opencode run --help
@@ -85,7 +91,7 @@ $ opencode run --help
 
 ## mini
 
-启动精简交互界面，而非全屏 TUI。
+启动精简交互界面，代替全屏 TUI。
 
 ```bash
 $ opencode mini
@@ -97,19 +103,19 @@ $ opencode mini
 $ opencode mini --continue
 ```
 
-以指定模型和初始提示启动。
+指定模型和初始提示词启动。
 
 ```bash
 $ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
-继续指定会话。
+继续指定的会话。
 
 ```bash
 $ opencode mini --session ses_4f2a1c
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode mini --help
@@ -123,13 +129,13 @@ $ opencode mini --help
 $ opencode session list
 ```
 
-限制列表条数并输出 JSON。
+限制列表数量并输出 JSON。
 
 ```bash
 $ opencode session list --max-count 20 --format json
 ```
 
-删除某个会话及其子会话。
+删除一个会话及其子会话。
 
 ```bash
 $ opencode session delete ses_9c1b08
@@ -141,7 +147,7 @@ $ opencode session delete ses_9c1b08
 $ opencode session export ses_4f2a1c
 ```
 
-导出时对敏感的对话记录与文件数据进行脱敏。
+导出时隐去对话记录和文件数据中的敏感内容。
 
 ```bash
 $ opencode session export ses_4f2a1c --sanitize
@@ -159,7 +165,7 @@ $ opencode session import session.json
 $ opencode session import session.json --directory ~/code/project
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode session --help
@@ -167,19 +173,19 @@ $ opencode session --help
 
 ## auth
 
-管理 AI 提供商与凭据。
+管理 AI 提供商和凭据。
 
 ```bash
 $ opencode auth list
 ```
 
-以 JSON 形式列出。
+以 JSON 格式列出。
 
 ```bash
 $ opencode auth list --format json
 ```
 
-登录到提供商。
+登录提供商。
 
 ```bash
 $ opencode auth login anthropic
@@ -191,26 +197,26 @@ $ opencode auth login anthropic
 $ opencode auth login anthropic --method key
 ```
 
-登出已保存的账户。
+登出已保存的账号。
 
 ```bash
 $ opencode auth logout anthropic work
 ```
 
-切换某集成的当前活动账户。
+切换某个集成的当前账号。
 
 ```bash
 $ opencode auth switch anthropic work
 ```
 
-导出已保存的凭据，并在另一台机器上导入。该文件包含机密信息。
+导出已保存的凭据，并在另一台机器上导入。该文件包含密钥。
 
 ```bash
 $ opencode auth export anthropic > credentials.json
 $ opencode auth import credentials.json
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode auth --help
@@ -224,7 +230,7 @@ $ opencode auth --help
 $ opencode models
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode models --help
@@ -262,19 +268,19 @@ $ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextproto
 $ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
-对支持 OAuth 的远程服务器进行认证。
+对支持 OAuth 的远程服务器完成认证。
 
 ```bash
 $ opencode mcp auth sentry
 ```
 
-移除某服务器已保存的 OAuth 凭据。
+删除为某个服务器保存的 OAuth 凭据。
 
 ```bash
 $ opencode mcp logout sentry
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode mcp --help
@@ -288,7 +294,7 @@ $ opencode mcp --help
 $ opencode plugin list
 ```
 
-包含内置的服务端插件。
+包含内置的服务器插件。
 
 ```bash
 $ opencode plugin list --builtin
@@ -300,7 +306,7 @@ $ opencode plugin list --builtin
 $ opencode plugin add @example/opencode-tui
 ```
 
-检查包插件是否有可用更新。
+检查包插件是否有更新。
 
 ```bash
 $ opencode plugin check
@@ -318,7 +324,7 @@ $ opencode plugin update
 $ opencode plugin remove @example/opencode-tui
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode plugin --help
@@ -326,43 +332,43 @@ $ opencode plugin --help
 
 ## stats
 
-显示可分享的使用统计。
+显示可分享的用量统计。
 
 ```bash
 $ opencode stats
 ```
 
-显示最近 7 天。
+显示最近 7 天的数据。
 
 ```bash
 $ opencode stats --days 7
 ```
 
-显示模型使用情况。
+显示模型用量。
 
 ```bash
 $ opencode stats --models
 ```
 
-显示成本与 token 明细。
+显示费用和 token 详情。
 
 ```bash
 $ opencode stats --cost
 ```
 
-输出 JSON 而非报告。
+输出 JSON，而不是报告。
 
 ```bash
 $ opencode stats --json
 ```
 
-仅显示当前项目。
+只显示当前项目。
 
 ```bash
 $ opencode stats --project .
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode stats --help
@@ -370,25 +376,25 @@ $ opencode stats --help
 
 ## serve
 
-启动 API 与 Web 服务器。参见 [Web](/zh/docs/cli/web)。
+启动 API 和 Web 服务器。请参阅 [Web](/zh/docs/cli/web)。
 
 ```bash
 $ opencode serve
 ```
 
-绑定到所有网络接口并使用固定端口。
+绑定到所有网络接口，并使用固定端口。
 
 ```bash
 $ opencode serve --hostname 0.0.0.0 --port 4096
 ```
 
-允许来自其他 origin 的浏览器客户端。
+允许来自其他来源的浏览器客户端。
 
 ```bash
 $ opencode serve --cors https://app.example.com
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode serve --help
@@ -396,7 +402,7 @@ $ opencode serve --help
 
 ## pair
 
-打印一次性链接，并将第一个链接生成二维码，用于将浏览器或应用登录到该服务器。链接在 5 分钟后过期，且仅可使用一次。
+打印一次性登录链接，以及第一个链接的二维码，浏览器或应用可通过它们登录服务器。链接 5 分钟后过期，且只能使用一次。
 
 ```bash
 $ opencode pair
@@ -408,19 +414,19 @@ $ opencode pair
 $ opencode pair --url https://dev.example.com
 ```
 
-通过 OpenTunnel 远程地址从任意位置配对。这会将服务器暴露到互联网，因此首次启用远程访问时会说明这一点并请求你接受。参见 [远程访问](/zh/docs/cli/web#remote-access)。
+通过 OpenTunnel 远程地址，可从任意位置配对。这会将服务器开放到互联网，因此首次开启远程访问时，命令会说明这一点并请你确认。请参阅[远程访问](/zh/docs/cli/web#remote-access)。
 
 ```bash
 $ opencode pair --remote
 ```
 
-无需提示即接受，例如在没有终端的脚本中使用。
+不弹出确认提示，直接同意，例如在没有终端的脚本中。
 
 ```bash
 $ opencode pair --remote --yes
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode pair --help
@@ -428,61 +434,61 @@ $ opencode pair --help
 
 ## service
 
-管理后台服务器。参见 [Web](/zh/docs/cli/web)。
+管理后台服务器。请参阅 [Web](/zh/docs/cli/web)。
 
 ```bash
 $ opencode service start
 ```
 
-将其重启。
+重启服务。
 
 ```bash
 $ opencode service restart
 ```
 
-显示其状态。
+查看服务状态。
 
 ```bash
 $ opencode service status
 ```
 
-将其停止。
+停止服务。
 
 ```bash
 $ opencode service stop
 ```
 
-读取设置项。
+读取某项设置。
 
 ```bash
 $ opencode service get hostname
 ```
 
-设置配置项。
+修改某项设置。
 
 ```bash
 $ opencode service set hostname 0.0.0.0
 ```
 
-允许额外的 CORS origin。
+允许额外的 CORS 来源。
 
 ```bash
 $ opencode service set cors https://app.example.com
 ```
 
-向服务端进程传递环境变量。
+向服务器进程传递环境变量。
 
 ```bash
 $ opencode service set env OPENCODE_LOG_LEVEL DEBUG
 ```
 
-将设置重置为默认值。
+将某项设置重置为默认值。
 
 ```bash
 $ opencode service unset hostname
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode service --help
@@ -490,7 +496,7 @@ $ opencode service --help
 
 ## reload
 
-在不重启服务端的情况下重新加载配置。运行中的会话将在下一个步骤边界以全新服务继续。
+在不重启服务器的情况下重新加载配置。正在运行的会话会在下一个步骤边界切换到新的服务继续运行。
 
 ```bash
 $ opencode reload
@@ -498,13 +504,13 @@ $ opencode reload
 
 ## api
 
-向运行中的服务端发起请求。
+向正在运行的服务器发送请求。
 
 ```bash
 $ opencode api GET /api/session
 ```
 
-调用操作 ID 并附带查询参数。
+调用某个操作 ID，并带上查询参数。
 
 ```bash
 $ opencode api session.list --param limit=10
@@ -522,7 +528,7 @@ $ opencode api session.create --data '{"title": "New session"}'
 $ opencode api GET /api/session -H "accept: application/json"
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode api --help
@@ -530,13 +536,13 @@ $ opencode api --help
 
 ## acp
 
-通过 stdin 与 stdout 启动 Agent Client Protocol 服务器，供编辑器集成使用。它会持续运行，直到客户端关闭连接。
+在 stdin 和 stdout 上启动 Agent Client Protocol 服务器，用于编辑器集成。它会一直运行，直到客户端关闭连接。
 
 ```bash
 $ opencode acp
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode acp --help
@@ -544,7 +550,7 @@ $ opencode acp --help
 
 ## debug
 
-提供调试与故障排查工具。
+提供调试和故障排除工具。
 
 ```bash
 $ opencode debug agents
@@ -556,13 +562,13 @@ $ opencode debug agents
 $ opencode debug config
 ```
 
-将运行中后台服务器的堆快照写入磁盘并打印其路径。
+为正在运行的后台服务器写入堆快照，并输出其路径。
 
 ```bash
 $ opencode debug heap-dump
 ```
 
-将快照写入你指定的目录。
+将快照写入你选择的目录。
 
 ```bash
 $ opencode debug heap-dump --directory ./snapshots
@@ -580,7 +586,7 @@ $ opencode debug paths
 $ opencode debug paths db
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode debug --help
@@ -600,7 +606,7 @@ $ opencode upgrade
 $ opencode upgrade 2.0.21 --method bun
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode upgrade --help
@@ -608,19 +614,20 @@ $ opencode upgrade --help
 
 ## uninstall
 
-停止后台服务，移除全局缓存，并卸载 OpenCode。会话数据、配置与状态不会被删除。
+停止后台服务，移除全局缓存，并卸载 OpenCode。会话数据、配置和状态不会被移除。
 
 ```bash
 $ opencode uninstall
 ```
 
-预览将要移除的内容。
+预览将被移除的内容。
 
 ```bash
 $ opencode uninstall --dry-run
 ```
 
-查看所有子命令与选项。
+查看所有子命令和参数。
 
 ```bash
 $ opencode uninstall --help
+```

@@ -9,24 +9,24 @@ export const metadata = {
   },
 }
 
-OpenCode 可连接 [模型上下文协议（Model Context Protocol）](https://modelcontextprotocol.io/) 服务器，并暴露工具、提示、资源和指令等能力。MCP 工具会消耗模型上下文，因此只添加你需要的服务器。
+OpenCode 可以连接 [Model Context Protocol](https://modelcontextprotocol.io/)（MCP）服务器，并提供其工具、提示词、资源和指令等能力。MCP 工具会占用模型上下文，因此只添加你需要的服务器。
 
 ## 设置
 
-在需要使用该服务器的项目中添加远程服务器，然后检查其连接状态：
+在需要使用该服务器的项目中添加一个远程服务器，然后检查连接状态：
 
 ```sh
 opencode mcp add context7 --url https://mcp.context7.com/mcp
 opencode mcp list
 ```
 
-该命令会将服务器写入项目[配置](/zh/docs/config)。添加 `--global` 可使其在每个项目中都可用：
+该命令会将服务器写入项目[配置](/zh/docs/config)。添加 `--global` 可以让它在所有项目中可用：
 
 ```sh
 opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 ```
 
-远程服务器默认使用 OAuth。如果列表显示 `needs authentication`，请打开 OpenCode，运行 `/mcps`，选择该服务器并登录。连接成功的服务器即可供智能体使用：
+远程服务器默认使用 OAuth。如果列表中显示 `needs authentication`，请打开 OpenCode，运行 `/mcps`，选择该服务器并登录。已连接的服务器即可供 agent 使用：
 
 ```text
 ✓ context7  connected
@@ -34,7 +34,7 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 
 ## 配置
 
-要手动配置服务器，请在 `mcp.servers` 下为其指定唯一名称。V2 不会将服务器名称直接放在 `mcp` 下。
+如需手动配置服务器，请在 `mcp.servers` 下为它指定一个唯一的名称。V2 不会把服务器名称直接放在 `mcp` 下。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -50,7 +50,7 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 }
 ```
 
-服务器会自动连接。若要保留配置但不建立连接，请使用 `disabled` 字段，而不是 `enabled` 字段：
+服务器会自动连接。如果想保留配置但暂不连接，请使用 `disabled`，而不是 `enabled` 字段：
 
 ```jsonc
 {
@@ -66,7 +66,7 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 }
 ```
 
-更高优先级的项目配置会整体替换同名的服务器对象。若要区分不同连接或账户，请使用不同名称；否则需要在覆盖配置中重复所有必填字段：
+优先级更高的项目配置会整体替换同名的服务器对象。如果是不同的连接或账号，请使用不同的名称；否则需要在覆盖配置中重复所有必填字段：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -81,21 +81,21 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 }
 ```
 
-## 本地
+## 本地服务器
 
-本地服务器是 OpenCode 通过 MCP stdio 传输启动的命令。在 `--` 之后跟上命令即可添加：
+本地服务器是一条命令，OpenCode 会启动它并通过 MCP stdio 传输与之通信。添加时，将命令写在 `--` 之后：
 
 ```sh
 opencode mcp add everything -- npx -y @modelcontextprotocol/server-everything
 ```
 
-通过重复使用 `--env` 标志传递环境变量：
+使用重复的 `--env` 参数传入环境变量：
 
 ```sh
 opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
 ```
 
-使用配置来设置工作目录等其他进程选项：
+工作目录等其他进程选项需要在配置中设置：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -120,14 +120,15 @@ opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol
 | --- | --- | --- |
 | `type` | 是 | 必须为 `"local"`。 |
 | `command` | 是 | 可执行文件及其参数。 |
-| `cwd` | 否 | 进程工作目录。相对路径从工作区解析，这也是默认值。 |
-| `environment` | 否 | 添加到 OpenCode 继承的进程环境中的字符串变量。 |
-| `disabled` | 否 | 为 `true` 时阻止连接。默认为 `false`。 |
-| `codemode` | 否 | 设为 `false` 可直接暴露工具，而不通过 Code Mode。默认为 `true`。 |
-| `timeout` | 否 | 按服务器覆盖超时设置。 |
-| `protocol` | 否 | `legacy`（默认）、`auto` 或 `2026-07-28`。参见[协议版本](#protocol-version)。 |
+| `cwd` | 否 | 进程的工作目录。相对路径从工作区开始解析，默认值也是工作区。 |
+| `environment` | 否 | 添加到 OpenCode 所继承的进程环境中的字符串变量。 |
+| `disabled` | 否 | 为 `true` 时不建立连接。默认为 `false`。 |
+| `codemode` | 否 | 设为 `false` 时直接提供工具，而不通过 Code Mode。默认为 `true`。 |
+| `timeout` | 否 | 针对单个服务器的超时覆盖设置。 |
+| `protocol` | 否 | `auto`（默认）、`legacy` 或 `2026-07-28`。请参阅[协议版本](#protocol-version)。 |
+| `pool` | 否 | 在多个目录之间共享一个连接。默认为 `false`。请参阅[共享连接](#shared-connections)。 |
 
-使用 `{env:NAME}` 进行环境变量替换。JSON 字符串中不会展开 `$NAME` 这类 shell 表达式：
+使用 `{env:NAME}` 替换环境变量。JSON 字符串中的 `$NAME` 这类 shell 表达式不会被展开：
 
 ```jsonc
 {
@@ -137,21 +138,21 @@ opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol
 }
 ```
 
-## 远程
+## 远程服务器
 
-远程服务器使用 MCP Streamable HTTP 传输，且要求提供绝对 URL：
+远程服务器使用 MCP Streamable HTTP 传输，并且需要绝对 URL：
 
 ```sh
 opencode mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
-通过重复使用 `--header` 标志传递请求头。请为 `{env:NAME}` 引用加上引号，以便 shell 按字面写入：
+使用重复的 `--header` 参数传入请求头。请给 `{env:NAME}` 引用加上引号，让 shell 按字面写入：
 
 ```sh
 opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
 ```
 
-使用配置来设置其他选项。请将密钥存放在环境变量中，而不是写入文件：
+如果服务器需要请求头或其他选项，请在配置中设置。密钥应存放在环境变量中，而不是写在文件里：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -174,15 +175,16 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `type` | 是 | 必须为 `"remote"`。 |
-| `url` | 是 | 绝对的 Streamable HTTP 端点。 |
-| `headers` | 否 | 发送到端点的字符串 HTTP 请求头。 |
-| `oauth` | 否 | OAuth 设置，或设为 `false` 以禁用 OAuth。 |
-| `disabled` | 否 | 为 `true` 时阻止连接。默认为 `false`。 |
-| `codemode` | 否 | 设为 `false` 可直接暴露工具，而不通过 Code Mode。默认为 `true`。 |
-| `timeout` | 否 | 按服务器覆盖超时设置。 |
-| `protocol` | 否 | `legacy`（默认）、`auto` 或 `2026-07-28`。参见[协议版本](#protocol-version)。 |
+| `url` | 是 | Streamable HTTP 端点的绝对 URL。 |
+| `headers` | 否 | 发送到该端点的 HTTP 请求头（字符串）。 |
+| `oauth` | 否 | OAuth 设置，设为 `false` 可禁用 OAuth。 |
+| `disabled` | 否 | 为 `true` 时不建立连接。默认为 `false`。 |
+| `codemode` | 否 | 设为 `false` 时直接提供工具，而不通过 Code Mode。默认为 `true`。 |
+| `timeout` | 否 | 针对单个服务器的超时覆盖设置。 |
+| `protocol` | 否 | `legacy`（默认）、`auto` 或 `2026-07-28`。请参阅[协议版本](#protocol-version)。 |
+| `pool` | 否 | 在多个目录之间共享一个连接。默认为 `false`。请参阅[共享连接](#shared-connections)。 |
 
-仅当服务器只使用 API 密钥或其他请求头凭据时，才使用 `oauth: false`：
+只有当服务器仅使用 API 密钥或其他请求头凭据时，才应设置 `oauth: false`：
 
 ```jsonc
 {
@@ -195,9 +197,9 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 
 ## OAuth
 
-除非 `oauth` 为 `false`，否则远程服务器默认启用 OAuth。OpenCode 会发现授权服务器，使用 PKCE 登录并刷新令牌。凭据存储在项目配置之外。
+除非 `oauth` 为 `false`，否则远程服务器都会启用 OAuth。OpenCode 会发现授权服务器、使用 PKCE 登录并刷新令牌。凭据保存在项目配置之外。
 
-大多数服务器只需提供 URL：
+大多数服务器只需要配置 URL：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -213,23 +215,33 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 }
 ```
 
-如果服务器需要认证，请运行 `/mcps`，选择该服务器，并在浏览器中完成授权。CLI 也可以启动同样的流程：
+如果服务器需要认证，请运行 `/mcps`，选择该服务器，然后在浏览器中完成授权。也可以通过 CLI 启动同样的流程：
 
 ```sh
 opencode mcp auth sentry
 ```
 
+### 浏览器在另一台机器上
+
+当 OpenCode 通过 SSH、容器或远程服务器运行时，登录后浏览器无法访问 OpenCode，会显示一个无法加载的页面。请从地址栏复制该页面的 URL，并粘贴到登录提示中：
+
+```text
+http://127.0.0.1:52817/callback?code=...&state=...
+```
+
+在 OpenCode 等待浏览器期间，`/mcps`、`opencode mcp auth` 以及桌面应用和 Web 应用的登录对话框中都会显示该提示。
+
 ### 客户端注册
 
-OpenCode 按以下顺序中第一个适用的方法向授权服务器表明身份：
+OpenCode 会按以下顺序使用第一个适用的方式向授权服务器标识自己：
 
-| 方法 | 适用场景 |
+| 方式 | 适用条件 |
 | --- | --- |
-| 预注册客户端 | 已配置 `oauth.client_id`。 |
+| 预先注册的客户端 | 配置了 `oauth.client_id`。 |
 | [客户端 ID 元数据文档](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents)（CIMD） | 授权服务器支持 CIMD 和公共客户端，且未设置 `oauth.redirect_uri`。 |
-| [动态客户端注册](https://datatracker.ietf.org/doc/html/rfc7591)（DCR） | 以上两者均不适用。OpenCode 会注册一个客户端，并在后续登录时复用。 |
+| [动态客户端注册](https://datatracker.ietf.org/doc/html/rfc7591)（DCR） | 以上都不适用。OpenCode 会注册一个客户端，后续登录会复用该客户端，并监听注册时使用的端口。如果该端口已被占用，OpenCode 会重新注册。 |
 
-授权服务器通过其元数据声明启用 CIMD：
+授权服务器通过其元数据声明支持 CIMD：
 
 ```json
 {
@@ -239,25 +251,25 @@ OpenCode 按以下顺序中第一个适用的方法向授权服务器表明身�
 }
 ```
 
-使用 CIMD 时，OpenCode 会将其元数据文档 URL 作为 `client_id` 发送，并跳过注册：
+使用 CIMD 时，OpenCode 会把元数据文档 URL 作为 `client_id` 发送，并跳过注册：
 
 ```text
 https://opencode.ai/oauth/opencode/client.json
 ```
 
-该文档允许以下不带端口的环回重定向：
+该文档允许以下不带端口的回环重定向：
 
 - `http://127.0.0.1/callback`
 - `http://localhost/callback`
-- `http://127.0.0.1/mcp/oauth/callback`，适用于旧版客户端
+- 较旧客户端使用的 `http://127.0.0.1/mcp/oauth/callback`
 
-按照 [RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-7.3) 的要求，授权服务器会接受这些重定向的任意环回端口，因此 `callback_port` 可与 CIMD 配合使用。自定义 `redirect_uri` 则不行，此时 OpenCode 会回退到 DCR。
+授权服务器会按 [RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-7.3) 的要求接受这些重定向的任意回环端口，因此 `callback_port` 可与 CIMD 一起使用。自定义 `redirect_uri` 则不行，此时 OpenCode 会回退到 DCR。
 
-如果授权服务器既不支持 CIMD 也不支持 DCR，请配置预注册客户端。
+如果授权服务器既不支持 CIMD 也不支持 DCR，请配置一个预先注册的客户端。
 
-### 预注册客户端
+### 预先注册的客户端
 
-当提供商向你提供客户端凭据时，请使用 V2 的 snake_case OAuth 字段：
+如果服务提供方给了你客户端凭据，请使用 V2 中 snake_case 风格的 OAuth 字段：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -282,14 +294,14 @@ https://opencode.ai/oauth/opencode/client.json
 
 | 字段 | 说明 |
 | --- | --- |
-| `client_id` | 预注册的客户端 ID。优先于 CIMD 和 DCR。 |
-| `client_secret` | 机密客户端的密钥，随令牌请求体发送。公共客户端请省略。 |
-| `scope` | 以空格分隔的请求 scope。默认使用服务器在拒绝未认证请求时所指定的 scope。 |
-| `callback_port` | 本地回调端口，范围为 `1` 至 `65535`。默认使用 `redirect_uri` 的端口，否则使用可用的临时端口。 |
-| `redirect_uri` | 预注册的环回 URI，其路径和端口可到达本地回调监听器。设置后会禁用 CIMD。 |
-| `auth_server_metadata_url` | 授权服务器的 OAuth 或 OpenID Connect 元数据文档 URL。当 MCP 服务器未发布指明其授权服务器的受保护资源元数据时，进行设置。 |
+| `client_id` | 预先注册的客户端 ID。优先于 CIMD 和 DCR。 |
+| `client_secret` | 机密客户端的密钥，在令牌请求体中发送。公共客户端请省略。 |
+| `scope` | 要请求的作用域，以空格分隔。默认采用服务器拒绝未经认证的请求时指定的作用域。OpenCode 刷新令牌时会再次发送已获授权的作用域。 |
+| `callback_port` | 本地回调端口，范围为 `1` 到 `65535`。默认依次选用 `redirect_uri` 指定的端口、此前登录时注册的客户端端口、可用的临时端口。 |
+| `redirect_uri` | 预先注册的回环 URI，其路径和端口需要能到达本地回调监听器。设置后会禁用 CIMD。 |
+| `auth_server_metadata_url` | 授权服务器的 OAuth 或 OpenID Connect 元数据文档 URL。如果 MCP 服务器没有发布指明其授权服务器的受保护资源元数据，请设置此项。 |
 
-当需要重新登录或切换账户时，删除已存储的 OAuth 凭据：
+需要重新登录或切换账号时，可以删除已保存的 OAuth 凭据：
 
 ```sh
 opencode mcp logout sentry
@@ -297,7 +309,7 @@ opencode mcp logout sentry
 
 ## 超时
 
-超时时间为正整数毫秒。在 `mcp.timeout` 下设置默认值；服务器的 `timeout` 对象会覆盖对应的默认值。
+超时以毫秒为单位，必须为正整数。在 `mcp.timeout` 下设置默认值；服务器自身的 `timeout` 对象会覆盖对应的默认值。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -324,22 +336,22 @@ opencode mcp logout sentry
 | 超时 | 默认值 | 适用范围 |
 | --- | --- | --- |
 | `startup` | 30 秒 | 传输连接和服务器初始化。 |
-| `catalog` | 30 秒 | 列出工具、提示、资源和资源模板。 |
-| `execution` | 12 小时 | 工具调用、提示获取和资源读取。 |
+| `catalog` | 30 秒 | 列出工具、提示词、资源和资源模板。 |
+| `execution` | 12 小时 | 工具调用、获取提示词和读取资源。 |
 
 ## 协议版本
 
-默认情况下，OpenCode 使用经典 MCP `initialize` 握手打开每个服务器。将服务器的 `protocol` 设置为对应值，即可与基于 2026-07-28 修订版构建的服务器通信：
+默认情况下，OpenCode 会探测每个服务器是否支持 2026-07-28 修订版；服务器不支持时，则回退到经典的 MCP `initialize` 握手。将服务器的 `protocol` 设为 `legacy` 可以跳过探测：
 
 ```jsonc title="opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      "modern": {
+      "older": {
         "type": "remote",
         "url": "https://mcp.example.com/mcp",
-        "protocol": "auto",
+        "protocol": "legacy",
       },
     },
   },
@@ -348,13 +360,38 @@ opencode mcp logout sentry
 
 | 值 | 行为 |
 | --- | --- |
-| `legacy` | 默认值。发送 `initialize`，并使用最高到 2025-11-25 的协议修订版。 |
-| `auto` | 通过 `server/discover` 探测 2026-07-28 修订版；若服务器不支持，则回退到 `legacy`。 |
-| `2026-07-28` | 要求 2026-07-28 修订版。连接较旧的服务器会失败。 |
+| `auto` | 默认值。通过 `server/discover` 探测服务器是否支持 2026-07-28 修订版，不支持时（包括远程服务器以 HTTP 5xx 响应探测时）回退到 `legacy`。 |
+| `legacy` | 发送 `initialize`，支持 2025-11-25 及更早的协议修订版。 |
+| `2026-07-28` | 要求使用 2026-07-28 修订版。连接旧版服务器时会失败。 |
 
-探测本地 `legacy` 服务器会额外启动一个短生命周期进程；当服务器忽略未知请求时，最多可能等待到启动超时，因此请仅对需要的服务器使用 `auto`。
+探测较旧的本地服务器会额外启动一个短暂存在的进程；如果服务器忽略未知请求，探测可能一直等到启动超时。因此，请对确知早于 2026-07-28 修订版的服务器设置 `legacy`。
 
-## 命名
+## 共享连接
+
+一个 OpenCode 服务器可以打开多个目录，每个目录都会各自连接每个 MCP 服务器。将 `pool` 设为 `true`，可以让服务器设置相同的目录共用一个连接和一份工具列表：
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "pool": true,
+      },
+    },
+  },
+}
+```
+
+- 只有使用 2026-07-28 修订版的连接才会共享。如果服务器以较旧的修订版响应，或被设为 `legacy`，则每个目录都会各自保留一个连接。
+- 只有当所有会影响连接的因素都一致时，目录才会共享连接：远程服务器的 URL、请求头、OAuth 设置和登录账号，本地服务器的命令、工作目录和环境变量。超时和 `protocol` 也必须一致。服务器名称不必相同，但登录凭据按名称存储，因此 OAuth 服务器只有在名称相同时才会共享。
+- 本地服务器只在本机上的目录之间共享，不包括工作区中的目录。跨项目共享需要固定的 `cwd`，例如 `"~"`。否则，服务器会分别在每个项目的目录中运行，每个项目都有自己的连接，OpenCode 会记录一条警告。
+- 共享连接没有根目录。当工具请求输入时，请求会出现在发起调用的目录中。
+- 最后一个使用该连接的目录关闭连接或断开服务器后，连接会立即关闭。
+
+## 命名规则
 
 OpenCode 将工具命名为 `<server>_<tool>`，并把字母、数字、`_` 和 `-` 以外的字符替换为 `_`：
 
@@ -364,19 +401,19 @@ tool:   resolve.library/id
 name:   context_7_resolve_library_id
 ```
 
-MCP 提示会成为名为 `<server>:<prompt>` 的命令，归一化规则相同。例如：
+MCP 提示词会变成名为 `<server>:<prompt>` 的命令，并采用相同的规范化规则。例如：
 
 ```text
 /context_7:find_docs
 ```
 
-命令文本按顺序填充提示的参数。参数之间用空格分隔，包含空格的值需要加引号：
+命令文本会按顺序填充提示词的参数。用空格分隔参数，并对包含空格的值加引号：
 
 ```text
 /context_7:find_docs react "server components"
 ```
 
-请选用简短的服务器名称，确保归一化后仍然唯一。在默认的 Code Mode 下，工具按归一化后的服务器名称分组：
+请选择简短、且规范化后仍然唯一的服务器名称。在默认的 Code Mode 下，工具按规范化后的服务器名称分组：
 
 ```text
 tools.context_7.resolve_library_id(...)
@@ -384,7 +421,7 @@ tools.context_7.resolve_library_id(...)
 
 ## 权限
 
-默认使用 Code Mode。当服务器的工具必须保留在提供商的原生工具列表中时，将 `codemode` 设为 `false`：
+Code Mode 默认启用。如果某个服务器的工具必须保留在提供商的原生工具列表中，请将 `codemode` 设为 `false`：
 
 ```jsonc
 {
@@ -400,7 +437,7 @@ tools.context_7.resolve_library_id(...)
 }
 ```
 
-使用权限动作可以在不断开服务器连接的情况下隐藏或拒绝工具。匹配归一化后的 `<server>_<tool>` 名称：
+使用权限操作可以隐藏或拒绝工具，而无需断开其服务器。匹配规范化后的 `<server>_<tool>` 名称：
 
 ```jsonc
 {
@@ -416,14 +453,14 @@ tools.context_7.resolve_library_id(...)
 
 ## 资源
 
-智能体通过两个内置工具读取 MCP 资源：`list_mcp_resources` 和 `read_mcp_resource`。使用以下权限动作控制它们：
+agent 通过两个内置工具读取 MCP 资源：`list_mcp_resources` 和 `read_mcp_resource`。使用以下权限操作控制它们：
 
-| 动作 | 资源 |
+| 操作 | 资源 |
 | --- | --- |
 | `opencode_list_mcp_resources` | 服务器名称。 |
 | `opencode_read_mcp_resource` | `<server>:<uri>` |
 
-例如，允许从 `docs` 服务器读取全部内容：
+例如，允许从 `docs` 服务器读取任何资源：
 
 ```jsonc
 {
@@ -439,7 +476,7 @@ tools.context_7.resolve_library_id(...)
 
 ## 服务器指令
 
-当服务器在初始化期间返回指令时，OpenCode 会将其加入系统提示：
+当服务器在初始化期间返回指令时，OpenCode 会把它们加入系统提示词：
 
 ```text
 <mcp_instructions>
@@ -449,13 +486,13 @@ tools.context_7.resolve_library_id(...)
 </mcp_instructions>
 ```
 
-对于使用 Code Mode 的服务器，OpenCode 会添加一行，说明智能体可以在何处找到该服务器的工具。
+对于使用 Code Mode 的服务器，OpenCode 会添加一行说明，指出 agent 可以在哪里找到该服务器的工具。
 
-当智能体的权限拒绝了该服务器的全部工具，或对使用 Code Mode 的服务器拒绝了 `execute` 时，该服务器的指令会被省略。
+当 agent 的权限拒绝了某个服务器的所有工具时，该服务器的指令会被省略。当权限拒绝 `execute` 时，服务器的工具会被直接列出，其指令会保留，但不包含 Code Mode 的说明行。
 
 ## 输入请求
 
-服务器可通过 MCP elicitation 在调用过程中请求输入。OpenCode 会以表单形式展示该请求；对于 URL 请求，则显示为可打开的链接：
+服务器可以在调用过程中通过 MCP elicitation 请求输入。OpenCode 会把请求显示为表单，或针对 URL 请求显示为可打开的链接：
 
 ```text
 sentry is requesting input
@@ -465,7 +502,7 @@ sentry is requesting input
 
 ## 上下文
 
-对于代表会话发起的调用，OpenCode 会在 `CallToolRequest.params._meta["ai.opencode/sessionID"]` 中发送会话 ID。这适用于通过 stdio 和 Streamable HTTP 的直接工具调用与 Code Mode：
+对于代表会话发起的调用，OpenCode 会在 `CallToolRequest.params._meta["ai.opencode/sessionID"]` 中发送会话 ID。这同时适用于直接提供的工具和 Code Mode，无论使用 stdio 还是 Streamable HTTP 传输：
 
 ```json
 {
@@ -478,24 +515,24 @@ sentry is requesting input
 }
 ```
 
-该 ID 是请求元数据，而不是工具参数，因此不会出现在模型可见的 schema 中。请将其视为不透明的关联值：
+该 ID 是请求元数据，而不是工具参数，因此不会出现在模型可见的 Schema 中。请将它视为不透明的关联值：
 
 | 规则 | 行为 |
 | --- | --- |
-| 标识 | 标识发起调用的 OpenCode 会话，而非 MCP 传输会话。 |
-| 存在性 | 对于没有会话上下文的调用，该字段可能不存在。 |
-| 安全 | 不要仅凭它进行认证或授权。 |
+| 身份 | 它标识发起调用的 OpenCode 会话，而不是 MCP 传输会话。 |
+| 存在性 | 没有会话上下文的调用可能不包含它。 |
+| 安全 | 不要单独用它做认证或授权。 |
 | 隐私 | 远程服务器会收到原始 ID，并可能记录或保留它。 |
 
 ## 管理
 
-在任意项目中列出服务器及其当前连接状态：
+在任意项目中都可以列出服务器及其当前连接状态：
 
 ```sh
 opencode mcp list
 ```
 
-在 OpenCode 中使用 `/mcps` 查看、连接、断开或认证服务器。使用 CLI 添加服务器并管理 OAuth 凭据：
+在 OpenCode 中使用 `/mcps` 查看、连接、断开服务器或完成认证。使用 CLI 添加服务器和管理 OAuth 凭据：
 
 ```sh
 opencode mcp add sentry --url https://mcp.sentry.dev/mcp
@@ -503,13 +540,13 @@ opencode mcp auth sentry
 opencode mcp logout sentry
 ```
 
-不带名称运行 `opencode mcp auth`，可从支持 OAuth 的服务器中进行选择：
+不带名称运行 `opencode mcp auth`，可以从支持 OAuth 的服务器中选择一个：
 
 ```sh
 opencode mcp auth
 ```
 
-要移除服务器，请从添加它的项目或全局配置中删除对应条目：
+如需移除服务器，请从添加它的项目配置或全局配置中删除对应条目：
 
 ```jsonc
 {
@@ -519,7 +556,7 @@ opencode mcp auth
 }
 ```
 
-在 `/mcps` 中断开服务器不会更改配置。要修改 OAuth 客户端设置、超时、工作目录，或保持服务器断开连接，请直接编辑配置：
+在 `/mcps` 中断开服务器不会改动配置。OAuth 客户端设置、超时、工作目录，或让服务器保持断开状态，都需要直接编辑配置：
 
 ```jsonc
 {
@@ -533,3 +570,4 @@ opencode mcp auth
     },
   },
 }
+```

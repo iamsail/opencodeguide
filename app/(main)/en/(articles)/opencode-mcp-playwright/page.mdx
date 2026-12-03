@@ -1,41 +1,175 @@
 export const metadata = {
-  title: "Using Playwright MCP with Opencode",
-  description: "Learn how to use Playwright MCP with opencode for browser automation and testing.",
-  keywords: ["opencode playwright mcp", "playwright mcp opencode"],
+  title: 'Playwright MCP with OpenCode: Setup, Config & Examples',
+  description:
+    'Give OpenCode a real browser: add the Playwright MCP server, write the v2 mcp.servers config, verify the connection, and run E2E, scraping and UI-debugging prompts.',
+  keywords: ['opencode playwright mcp', 'playwright mcp opencode', 'opencode mcp servers'],
   alternates: {
     canonical: '/en/opencode-mcp-playwright',
   },
 }
 
-# Playwright MCP with Opencode
+# Playwright MCP with OpenCode
 
-> This page is part of the OpenCode MCP documentation.
-> → See the complete MCP guide: [/en/mcp](/en/mcp)
+Playwright MCP gives OpenCode a real browser: the model can open pages, click, fill forms, take screenshots, read the accessibility tree, and run end-to-end checks instead of guessing from source code.
 
-Playwright MCP allows opencode to control a real browser.
+This guide uses the **v2** config shape. In v1 server names sat directly under `mcp`; v2 requires `mcp.servers`.
 
 ---
 
 ## What you can do
 
-- Navigate websites
-- Run E2E tests
-- Extract data
-- Debug UI issues
+- Reproduce a UI bug by actually clicking through it
+- Run E2E flows and assert on visible text
+- Scrape a table or list from a rendered page
+- Check console errors and network failures
+- Take screenshots as evidence for a PR
 
 ---
 
-## When to use Playwright MCP
+## Prerequisites
 
-Use it if your workflow involves:
+- OpenCode 2 installed (`opencode --version`)
+- Node.js with `npx`, or Bun with `bunx`
+- A browser for Playwright to drive:
 
-- Web automation
-- Frontend debugging
-- Testing user flows
+```bash
+npx playwright install chromium
+```
+
+---
+
+## Add the server
+
+### Option A: CLI (recommended)
+
+Run this from the project that should use the server:
+
+```bash
+opencode mcp add playwright -- npx @playwright/mcp@latest
+```
+
+Add `--global` to make it available in every project:
+
+```bash
+opencode mcp add playwright --global -- npx @playwright/mcp@latest
+```
+
+Then check the connection:
+
+```bash
+opencode mcp list
+```
+
+You should see `playwright` listed as connected. In the TUI, `/mcps` opens the same list and lets you sign in or reconnect.
+
+### Option B: Config file
+
+Add the server under `mcp.servers`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "@playwright/mcp@latest"]
+      }
+    }
+  }
+}
+```
+
+Use `"command": ["bunx", "@playwright/mcp"]` if you install with Bun.
+
+> Coming from v1? `mcp.playwright` no longer works. Move it to `mcp.servers.playwright`, and note that `enabled: true` became the inverse `disabled: false`.
+
+---
+
+## Verify it works
+
+Ask OpenCode to do something observable:
+
+```text
+Open http://localhost:3000, click "Sign in", and tell me what the page shows.
+```
+
+If the server is connected, you get a tool call plus a result instead of a guess. If nothing happens, run the command manually first:
+
+```bash
+npx @playwright/mcp@latest
+```
+
+A server that starts and waits for stdio input is healthy; a command that exits immediately has an install or network problem.
+
+---
+
+## Config details
+
+- `type` is `"local"` for stdio servers and `"remote"` for URL-based servers.
+- `command` is an argv array — put the package and its flags in separate strings.
+- `disabled: true` turns a configured server off without deleting it.
+- Timeouts can be set globally with `mcp.timeout`, or per server with `timeout: { catalog, execution }`.
+
+A slower machine or a real browser needs a longer timeout:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "@playwright/mcp@latest"],
+        "timeout": { "catalog": 30000, "execution": 60000 }
+      }
+    }
+  }
+}
+```
+
+MCP tools consume model context, so keep this server enabled only while you are doing browser work.
+
+---
+
+## Good prompts to start with
+
+- "Open `/pricing`, click the annual toggle, and screenshot the result."
+- "Log in with the test account from `.env.test`, then check the console for errors."
+- "Go to the orders table, filter by status `paid`, and return the first three rows as JSON."
+- "Reproduce the bug in issue #123: add two items to the cart and read the total aloud."
+
+Prefer prompts with a visible assertion ("read the total", "screenshot") — they turn the browser session into something you can verify.
+
+---
+
+## Troubleshooting
+
+### `browserType.launch: Executable doesn't exist`
+
+Playwright has no browser installed. Run:
+
+```bash
+npx playwright install chromium
+```
+
+### The server starts but OpenCode never calls it
+
+- Run `opencode mcp list` and confirm the server is connected.
+- Check that `command` is an array of strings, not a shell string.
+- Try the command manually and look at stderr.
+
+### Tools show up but the model ignores them
+
+The server may be disabled, or the task does not need a browser. Ask explicitly: "use the playwright tools".
+
+### Everything is slow
+
+First launch downloads nothing but starts a browser; later calls reuse it. Raise `execution` timeout and keep the server scoped to browser tasks.
 
 ---
 
 ## Related guides
 
-- [Opencode MCP Overview](/en/opencode-mcp)
-- [Opencode + Claude](/en/opencode-claude)
+- [MCP overview](/en/mcp)
+- [OpenCode CLI commands](/en/cli-commands)
+- [OpenCode MCP setup](/en/opencode-mcp)

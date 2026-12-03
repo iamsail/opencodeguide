@@ -1,48 +1,117 @@
 export const metadata = {
-  title: "Opencode + Claude 使用指南（中文）",
-  description: "面向中文用户的 Opencode + Claude 配置与使用指南，包含常见错误解决方案。",
-  keywords: ["opencode 中文", "opencode claude 中文", "opencode 教程"],
+  title: 'OpenCode + Claude 使用指南（API Key / Claude Agent）',
+  description: 'OpenCode 用 Claude 的两种方式：Anthropic API Key 按 token 计费，或 Claude Agent 复用 Claude 订阅 / Claude Code 登录。含配置、模型与排错。',
+  keywords: ['opencode claude', 'opencode claude code', 'claude agent opencode'],
   alternates: {
     canonical: '/zh/opencode-claude',
+    languages: {
+      'en-US': '/en/opencode-claude',
+    },
   },
 }
 
-# Opencode + Claude 使用指南（中文）
+# OpenCode + Claude 使用指南
 
-本指南面向 **第一次使用 opencode 的中文用户**。
+OpenCode 通过两种 provider 使用 Claude，计费方式不同，按需要选：
+
+| | Anthropic API Key | Claude Agent |
+| :--- | :--- | :--- |
+| 凭据 | `ANTHROPIC_API_KEY` | Claude 订阅或 Claude Code 登录 |
+| 计费 | Anthropic 按 token 计价 | 取决于 Claude Code 的登录方式（订阅计划不再额外计费） |
+| 本机需要 Claude Code | 否 | 是 |
+| 模型 ID | `anthropic/claude-sonnet-5-5` | `claude-agent/opus#high` |
 
 ---
 
-## Opencode 如何使用 Claude
-
-Opencode 通过 **Anthropic API** 调用 Claude。
-
-⚠️ 注意：不能使用 Claude Code 专用凭证。
-
----
-
-## 配置步骤
+## 方式一：Anthropic API Key
 
 ```bash
-export ANTHROPIC_API_KEY=你的_API_Key
-```
-
-然后运行：
-
-```bash
+export ANTHROPIC_API_KEY=你的_Key
 opencode
 ```
 
-## 常见问题
+然后在 TUI 里打开 `/connect`，选 Anthropic，用 `/models` 选模型。Key 从环境变量读取，不需要写进
+`opencode.json`。
 
-- [Claude 凭证权限错误](/en/opencode/errors/claude-credential-only-authorized)
-- Key 配置无效
+如果一定要写进配置，放在 provider 的 `settings` 下并从环境变量取：
 
-👉 参考：[Claude 凭证报错解决方案](/en/opencode/errors/claude-credential-only-authorized)
+```jsonc
+{
+  "providers": {
+    "anthropic": {
+      "settings": {
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}
+```
 
-## 进阶
+---
 
-- MCP 工具使用
-- 浏览器自动化
+## 方式二：Claude Agent（复用 Claude 订阅 / Claude Code 登录）
 
-→ 查看：[Opencode MCP 指南](/en/opencode-mcp)
+Claude Agent 会在你的机器上运行 Claude Code，使用 Claude Code 已有的登录。先安装 Claude Code 2.1.248 或更高版本，
+并完成登录：
+
+```bash
+claude auth login
+```
+
+然后在 OpenCode 里连接并选模型：
+
+```text
+/connect
+# 选择 Claude Agent
+/models
+```
+
+命令行等价：
+
+```bash
+opencode auth login claude-agent
+```
+
+模型 ID 来自 Claude Code，effort 作为变体出现，例如 `claude-agent/opus#high`、`claude-agent/sonnet#medium`。
+
+### Claude Agent 会加载什么、不会加载什么
+
+- Claude 会拿到 Claude Code 的系统提示词，加上你的 agent 提示词、`AGENTS.md`、skills 与 MCP 指令；
+- 工具与权限用 OpenCode 的，不用 Claude Code 内置工具；
+- Claude Code 自己的 settings、`CLAUDE.md`、hooks、MCP servers、skills、memory **不会**被加载；
+- 上下文压缩与子智能体由 OpenCode 负责，同一个会话里可以随时切回其他模型。
+
+如果 `claude` 不在 `PATH` 里，可以指定路径：
+
+```bash
+opencode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
+```
+
+---
+
+## 常见错误
+
+### `Claude Code is not logged in`
+
+先跑 `claude auth login`，再重连 Claude Agent。如果配置了 `configDir`，按报错提示在那个目录里执行——第二个账号有
+自己的登录。
+
+### Anthropic 返回 401 / `invalid x-api-key`
+
+Key 缺失、写错，或者导出的 shell 和运行 OpenCode 的不是同一个。用 `echo $ANTHROPIC_API_KEY` 在同一个终端确认。
+
+### 连上后模型列表是空的
+
+Claude Agent 的模型列表来自 Claude Code。先在终端跑一次 `claude` 完成它的引导，再打开 `/models`。
+
+### 账号不对
+
+Claude Agent 用的是 Claude Code 的登录；在那边换账号会直接影响 OpenCode。需要多账号时用 `configDir`，不要来回换登录。
+
+---
+
+## 参考
+
+- [CLI 命令](/zh/docs/cli)
+- [智能体配置](/zh/docs/configure/agents)
+- [模型提供商](/zh/docs/providers)

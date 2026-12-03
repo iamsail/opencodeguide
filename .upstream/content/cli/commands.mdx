@@ -1,5 +1,5 @@
 ---
-title: "Commands"
+title: "CLI commands"
 description: "Reference for the opencode command line."
 ---
 
@@ -72,6 +72,12 @@ Auto-approve permissions that are not explicitly denied.
 
 ```bash
 $ opencode run --auto "Fix the failing test"
+```
+
+Create the session archived so scripted or CI runs stay out of session lists and the inbox. The session still exists: `opencode session list` includes it, and you can open it by ID.
+
+```bash
+$ opencode run --archived "Review this diff"
 ```
 
 View all subcommands and flags.

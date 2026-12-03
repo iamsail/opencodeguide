@@ -1,6 +1,6 @@
 export const metadata = {
   title: '如何更新 OpenCode',
-  description: '官方指南：了解 OpenCode 的自动更新机制、手动更新命令以及版本控制选项。',
+  description: 'OpenCode v2 更新指南：update 配置（auto / notify / disable）、opencode upgrade 手动升级、--method 参数与安全降级。',
   alternates: {
     canonical: '/zh/how-to-update-opencode',
     languages: {
@@ -11,31 +11,29 @@ export const metadata = {
 
 # 如何更新 OpenCode
 
-保持 OpenCode 的更新可确保您获得最新的功能、修复已知问题并维持系统安全性。本指南介绍了自动更新、手动更新命令和配置选项。
+OpenCode 2 通过全局配置里的 `update` 字段和 CLI 命令 `opencode upgrade` 管理更新。本文说明三种更新模式、手动升级、`--method` 参数，以及如何安全降级。
 
 ---
 
-## 自动更新 (默认行为)
+## 更新是怎么工作的
 
-默认情况下，OpenCode 在启动时会自动检查并下载新版本：
+`update` 字段写在全局配置文件里，有三个取值：
 
-- **后台检查**：启动时自动连接更新服务器
-- **自动下载**：如果有新版本，系统会自动下载
-- **下次启动生效**：下载完成后，更新将在下次启动时应用
+| 值 | 行为 |
+| :--- | :--- |
+| `"notify"` | 检查更新并提示可用版本；在你运行 `opencode upgrade` 之前不会安装。**默认值。** |
+| `"auto"` | 自动下载并安装。正在运行的服务仍使用旧二进制，重启后生效。 |
+| `"disable"` | 完全跳过更新检查。 |
 
-> 注意：大多数用户不需要手动更新。OpenCode 会自动保持最新状态。
+只有全局配置生效：项目目录里 `opencode.json` 的 `update` 字段会被忽略。
 
-### 何时需要查看此章节
-
-- 您想手动更新到特定版本
-- 您想禁用或调整自动更新
-- 自动更新因网络或其他问题失败
+> 从 v1 升级过来的用户：`autoupdate` 仍会被接受并自动归一化（`false` → `"disable"`、`"notify"` → `"notify"`、`true` → `"auto"`）。新配置请直接写 `update`。
 
 ---
 
-## 手动更新 (可选)
+## 手动更新
 
-### 更新到最新版本
+升级到最新版本：
 
 ```bash
 opencode upgrade
@@ -46,65 +44,129 @@ opencode upgrade
 ```
 ┌  Upgrade
 │
-●  Using method: curl
-●  From 1.1.5 → 1.1.6
+●  Using method: bun
+●  From 2.0.20 → 2.0.21
 ◇  Upgrading...
 │
 └  Upgrade complete
 ```
 
----
-
-## 自动更新配置
-
-您可以通过配置文件修改自动更新的行为。
-
-### 禁止自动更新
-
-打开您的配置文件 (通常位于 `~/.opencode/config.json`)：
-
-```json
-{
-  "autoUpdate": false
-}
-```
-
-### 指定更新频道
-
-如果您想使用 Beta 版本或 Stable 版本，可以配置：
-
-```json
-{
-  "updateChannel": "stable" // 或者 "beta"
-}
-```
-
----
-
-## 常见问题排查
-
-### 1. 更新失败 (网络问题)
-
-如果自动更新或 `opencode upgrade` 失败，通常是由于网络连接问题。
-
-- **检查代理**：确保您的网络环境可以访问 GitHub 或 OpenCode 更新服务器
-- **配置代理**：在配置文件中设置代理：
-
-```json
-{
-  "proxy": "http://127.0.0.1:7890"
-}
-```
-
-### 2. 权限问题
-
-在某些 Linux 或 macOS 环境下，您可能需要使用 `sudo`：
+`opencode update` 是同一个命令的别名。指定版本：
 
 ```bash
-sudo opencode upgrade
+opencode upgrade 2.0.21
 ```
 
-### 3. 如何查看当前版本
+如果你的 OpenCode 是用某个包管理器安装的，显式指定安装方式：
+
+```bash
+opencode upgrade --method npm
+```
+
+支持的方式与你安装时用的一致：`curl`、`npm`、`pnpm`、`bun`、`brew`。
+
+---
+
+## 配置更新模式
+
+修改全局配置文件。
+
+### macOS / Linux
+
+```bash
+vim ~/.config/opencode/opencode.json
+# 或者
+code ~/.config/opencode/opencode.json
+```
+
+### Windows
+
+```powershell
+notepad $env:USERPROFILE\.config\opencode\opencode.json
+```
+
+### 配置示例
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "notify"
+}
+```
+
+- 想完全自动安装：用 `"auto"`，装完记得重启服务。
+- 离线、计量网络或需要锁版本：用 `"disable"`。
+- 想先看版本再决定：保持默认的 `"notify"`。
+
+### 自动安装不会重启服务
+
+`"auto"` 只负责下载和替换二进制；正在运行的 OpenCode 服务不会自动重启。要让它生效，重启服务或开一个新会话。`opencode upgrade` 会打印「从哪个版本到哪个版本」，以那段输出为准，不要凭感觉认为已经更新。
+
+---
+
+## 常见问题
+
+### 1. 更新失败（网络问题）
+
+**错误示例**：
+
+```
+Error: connect ETIMEDOUT
+```
+
+**原因**：连不上更新服务器，常见于代理或防火墙环境。
+
+**解决**：在运行 CLI 前设置标准代理变量：
+
+```bash
+export HTTPS_PROXY=http://127.0.0.1:7890
+export HTTP_PROXY=http://127.0.0.1:7890
+```
+
+OpenCode 会自动把回环地址排除在代理之外。代理可用后重试 `opencode upgrade`。更多细节见 [网络配置](/zh/docs/network)。
+
+---
+
+### 2. 降级到旧版本
+
+**场景**：新版本有回归问题，需要回退。
+
+```bash
+opencode upgrade 2.0.20
+```
+
+> 升级和降级是同一个命令，只是目标版本不同。
+
+---
+
+### 3. GitHub API 触发限流
+
+**错误示例**：
+
+```
+error: rate limit exceeded
+```
+
+**原因**：未认证的 GitHub API 请求每小时 60 次；认证后每小时 5000 次。
+
+**解决**：
+
+1. 等大约一小时再试。
+2. 直接指定版本号，跳过 release 查询。
+3. 直接用包管理器重装：
+
+```bash
+npm install -g @opencode/cli@latest
+```
+
+**避免踩坑**：
+
+- 用默认的 `"notify"` 模式做检查，不要自己高频轮询。
+- 不要短时间内反复运行 `opencode upgrade`。
+
+---
+
+### 4. 查看当前版本
 
 ```bash
 opencode --version
@@ -112,6 +174,16 @@ opencode --version
 
 ---
 
-## 总结
+## 注意事项
 
-OpenCode 旨在实现无缝更新。只需通过 `opencode upgrade` 即可完成手动同步。
+- v2 安装器会替换 v1 的二进制，不要并行保留两份安装；迁移步骤见 [从 v1 迁移到 v2](/zh/docs/migrating-to-v2)。
+- 升级前备份 `opencode.json`。
+- 组件随 CLI 一起发布，v2 没有单独的 `mcp update` 或 `tui update` 命令。
+
+---
+
+## 参考
+
+- [CLI 参考](/zh/docs/cli)
+- [配置指南](/zh/docs/config)
+- [网络配置](/zh/docs/network)
