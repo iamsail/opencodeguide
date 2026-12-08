@@ -1,8 +1,8 @@
 {
   "repo": "anomalyco/opencode",
   "ref": "dev",
-  "commitSha": "a1464e14ee0ff67b664a958dc66b315276919aad",
-  "fetchedAt": "2026-12-08T14:15:14.293Z",
+  "commitSha": "6e232f2aa001cc73fd7b45688e4652476d662aaa",
+  "fetchedAt": "2026-12-08T14:22:46.411Z",
   "files": {
     "agents": {
       "sha": "538cbdb3b7b738fd7fb6cd3116a33ef780f374e5",
@@ -153,6 +153,11 @@
       "sha": "f266ac6bb1d1b12f787f5d3958747326280762d5",
       "path": "services/site/src/docs/content/config.mdx",
       "bytes": 16945
+    },
+    "console/api/batches": {
+      "sha": "4b5e16f442eba512651f28684637010b76b978ba",
+      "path": "services/site/src/docs/content/console/api/batches.mdx",
+      "bytes": 18179
     },
     "console/api": {
       "sha": "c8569e9bb8f603f005543ffb7fb46bd1eedb8e82",
@@ -368,11 +373,6 @@
       "sha": "12edf8790c705d8420f1d1ce96cb3b5509e0e1d6",
       "path": "services/site/src/docs/content/websearch.mdx",
       "bytes": 3763
-    },
-    "console/api/batches": {
-      "sha": "4b5e16f442eba512651f28684637010b76b978ba",
-      "path": "services/site/src/docs/content/console/api/batches.mdx",
-      "bytes": 18179
     }
   }
 }
