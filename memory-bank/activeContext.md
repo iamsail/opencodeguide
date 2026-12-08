@@ -20,6 +20,7 @@
 - Maintaining site stability while expanding the Chinese documentation suite.
 
 ## Recent Changes
+- **纯内容同步模式 ([TASK113], 2026-12-08)**: 用户决定不配 GSC secret；周更只做官网内容同步 + build + 审计（无曝光分层），无 secret 时提示改为 notice 并在 Job Summary 注明；点击数据改本地按需跑，命令写入 docs/seo/gsc-weekly-report.md。
 - **周更失败修复 ([TASK113], 2026-12-08)**: 首次定时运行因上游新增 `console/api/batches` 未声明而失败；`fetch.mjs` 增加 `--lenient`（未知/缺失 slug 只警告），工作流改用，新 slug 标 `defer`。重导到 `4802b22` 后上游 `/build/api` 链接造成 38 条断链，补 `linkRewrites` 并修正文件，断链归零。仓库仍缺 `GSC_SERVICE_ACCOUNT_JSON` secret。
 - **导入校验 + 仓库瘦身 ([TASK113], 2026-12-03)**: 66 篇导入页逐页对比官方 zh 源的行数（0.8–1.25 阈值），66/66 通过、0 缺失，确认无截断；`.upstream/tree.json`（4.5 MB 目录枚举缓存）移出 git 并入 `.gitignore`，工作流提交改为显式路径，避免每周巨大 diff。
 - **import-zh 测试 ([TASK113], 2026-12-03)**: 抽出 `scripts/docs-sync/zh-import.mjs`（候选路径 / `/assets` 链接剥离 / 标题清洗），新增 3 个离线用例并接入周更工作流测试步骤；现为 seo 15 + content 27 + docs 3。
