@@ -58,6 +58,7 @@
     "claude-agent": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "Claude 智能体（上游新增，待评估）" },
     "console/api/models": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "API 模型（上游新增，待评估）" },
     "console/api/usage-export": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "用量导出（上游新增，待评估）" },
+    "console/api/batches": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "批量 API（上游新增，官方 zh 尚未提供，待评估）" },
     "console/harnesses/openclaw": { "localUrl": null, "action": "defer", "section": "console", "titleZh": "OpenClaw（上游新增，待评估）" },
     "enterprise": { "localUrl": null, "action": "defer", "section": "docs", "titleZh": "企业版（上游新增，待评估）" },
     "console": { "localUrl": "/zh/docs/console", "action": "create", "section": "console", "titleZh": "控制台", "sidebar": { "group": "console", "title": "介绍 (Intro)" } },
@@ -173,6 +174,7 @@
     "/console/harnesses/openclaw": "/zh/docs/console/harnesses",
     "/build/plugins/server": "/zh/docs/develop/plugins",
     "/build/plugins/gui": "/zh/docs/develop/plugins",
+    "/build/api": "https://opencode.ai/v2/docs/api",
     "/api": "https://opencode.ai/v2/docs/api"
   }
 }

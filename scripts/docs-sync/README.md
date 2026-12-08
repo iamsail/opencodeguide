@@ -8,6 +8,7 @@
 
 ```bash
 npm run docs:sync                 # 全量：上游有变更的页才处理
+node scripts/docs-sync/fetch.mjs --lenient   # 周更用：上游新增/缺失 slug 只警告不退出
 npm run docs:sync -- --dry-run    # 只拉取+检测，不翻译不写文件
 npm run docs:sync -- --only index,config
 npm run docs:sync -- --force      # 忽略上游 diff，全部重译

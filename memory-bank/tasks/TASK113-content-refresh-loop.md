@@ -223,6 +223,15 @@
 - `.upstream/tree.json`（4.5 MB）移出 git 并加入 `.gitignore`；工作流提交改为显式路径
   （`manifest.json` / `processed.json` / `content/`），避免每周 4.5 MB diff。
 
+## 2026-12-08 追加：周更第一次跑挂了，修复容错
+
+- 2026-12-07 首次定时运行在「同步上游文档」失败：上游新增 `console/api/batches` 未在 page-map 声明，fetch 按设计退出 1。
+- 修复：`fetch.mjs` 新增 `--lenient`（未知/缺失 slug 只警告），工作流改用；`console/api/batches` 标 `defer`
+  （官方 zh 尚未提供该页）。
+- 重新 fetch 到 `4802b22` 并全量导入后，上游把 API 链接改成 `/build/api`，造成 38 条断链；
+  `linkRewrites` 增加 `/build/api → https://opencode.ai/v2/docs/api` 并修正现有文件，断链归零。
+- 另：仓库仍缺 `GSC_SERVICE_ACCOUNT_JSON` secret，周报与逐页查询会被跳过，需要用户在 GitHub 配置。
+
 ## 验证
 
 - `npm run content:test` → 27/27；`npm run seo:test` → 15/15（过滤器透传 + 90 天基线用例）。

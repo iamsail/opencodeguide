@@ -2,7 +2,8 @@
  * ① 拉取上游 v2 MDX → .upstream/content/
  * 以 GitHub git tree + blob sha 为基线，写入 .upstream/manifest.json。
  *
- * 用法: node scripts/docs-sync/fetch.mjs [--ref <branch|sha>]
+ * 用法: node scripts/docs-sync/fetch.mjs [--ref <branch|sha>] [--lenient]
+ *   --lenient：上游有未声明/缺失的 slug 时只警告、不退出（供周更工作流使用）
  */
 import { promises as fs } from "node:fs"
 import path from "node:path"
@@ -180,19 +181,29 @@ export async function fetchUpstream({ ref, token } = {}) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const refIndex = process.argv.indexOf("--ref")
   const ref = refIndex >= 0 ? process.argv[refIndex + 1] : undefined
+  const lenient = process.argv.includes("--lenient")
   const token = process.env.GITHUB_TOKEN
   fetchUpstream({ ref, token })
     .then(({ manifest, unknown, missing, selected }) => {
       console.log(`✔ 拉取完成 commit=${manifest.commitSha.slice(0, 7)} 文件=${selected.length}`)
       if (unknown.length) {
-        console.error(`✖ 上游存在 page-map 未声明的 slug（请更新 page-map.json）：`)
-        for (const u of unknown) console.error(`  - ${u.slug}  (${u.path})`)
-        process.exit(1)
+        const message = [
+          "上游存在 page-map 未声明的 slug（可加入 page-map 或标 defer）：",
+          ...unknown.map((u) => `  - ${u.slug}  (${u.path})`),
+        ].join("\n")
+        if (lenient) console.warn(`⚠ ${message}`)
+        else {
+          console.error(`✖ ${message}`)
+          process.exit(1)
+        }
       }
       if (missing.length) {
-        console.error(`✖ page-map 声明的 slug 在上游缺失：`)
-        for (const m of missing) console.error(`  - ${m}`)
-        process.exit(1)
+        const message = ["page-map 声明的 slug 在上游缺失：", ...missing.map((m) => `  - ${m}`)].join("\n")
+        if (lenient) console.warn(`⚠ ${message}`)
+        else {
+          console.error(`✖ ${message}`)
+          process.exit(1)
+        }
       }
     })
     .catch((err) => {
