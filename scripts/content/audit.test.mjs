@@ -21,6 +21,7 @@ import {
   auditLinks,
   extractInternalLinks,
   extractMetadataField,
+  indexGscPages,
   isNonContentRoute,
   collectLocalInfo,
   daysBetween,
@@ -394,6 +395,19 @@ test("metadata 字段解析：反引号开头 / 转义引号 / 缺失", () => {
   assert.equal(extractMetadataField(block, "description"), 'He said "hi" and left');
   assert.equal(extractMetadataField(block, "canonical"), "/en/x");
   assert.equal(extractMetadataField(block, "keywords"), null);
+});
+
+test("indexGscPages：合并 #anchor 变体而不是覆盖主页面", () => {
+  const index = indexGscPages([
+    { keys: ["https://opencodeguide.com/en/x/"], clicks: 540, impressions: 19147, ctr: 0.0282, position: 5 },
+    { keys: ["https://opencodeguide.com/en/x/#manual-updates"], clicks: 0, impressions: 186, ctr: 0, position: 7.8 },
+    { keys: ["https://opencodeguide.com/en/x/#faq"], clicks: 0, impressions: 25, ctr: 0, position: 8.8 },
+  ]);
+
+  const merged = index.get("https://opencodeguide.com/en/x");
+  assert.equal(merged.clicks, 540);
+  assert.equal(merged.impressions, 19358);
+  assert.ok(merged.position > 5 && merged.position < 5.1);
 });
 
 test("daysBetween：按 UTC 日历日计算", () => {

@@ -238,6 +238,13 @@
 - 工作流把无 secret 的提示改为 notice，并在 Job Summary 注明「纯内容同步模式」；
 - 点击数据改为本地按需跑（`seo:gsc` + `content:audit --with-queries`），命令写进 `docs/seo/gsc-weekly-report.md`。
 
+## 2026-12-08 追加：修复 GSC 锚点变体覆盖 bug
+
+- `indexGscPages` / `lookupGscPage` 之前对同一 canonical URL 是「后写覆盖」，而 GSC 会把 `#section` 当独立 URL 返回。
+  结果 `/en/how-to-update-opencode/` 被最后一条锚点行（25 曝光）覆盖，误报成「0 点击」。
+- 改为合并（点击/曝光相加、CTR 重算、均位按曝光加权），补回归用例；`content:test` 28/28。
+- 修复后该页真实数据为 540 点击 / 19,719 曝光（仍比上一窗口 1,265 / 41,782 低，属峰值回落）。
+
 ## 验证
 
 - `npm run content:test` → 27/27；`npm run seo:test` → 15/15（过滤器透传 + 90 天基线用例）。
