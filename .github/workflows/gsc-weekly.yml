@@ -36,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: weekly-seo
@@ -135,16 +136,27 @@ jobs:
           [ "$wrote" = "1" ] || echo "没有生成报表，检查上一步日志。" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 提交内容与报表
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add 'app/(zh)' .upstream/content .upstream/manifest.json .upstream/processed.json public/search.json reports
           if git diff --cached --quiet; then
             echo "没有变化，跳过提交"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "chore(content): 同步上游文档与 SEO 周报 $(date -u +%F)"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN 推送的提交不会触发新的工作流（GitHub 防递归），
+      # 所以内容提交后要显式 dispatch 部署，否则线上不会更新。
+      - name: 触发 Pages 部署
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
 
       - uses: actions/upload-artifact@v4
         if: always()
