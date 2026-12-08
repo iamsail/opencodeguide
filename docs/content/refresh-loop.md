@@ -15,8 +15,8 @@ GSC 周报只回答「哪页有流量」，不回答「哪页已经过时」。�
 
 1. 离线测试（`seo:test` + `content:test`，不需要凭据）；
 2. `npm run seo:gsc`：拉 Search Console，产 `reports/gsc/<结束日>.md|json`（没有 GSC secret 时跳过）；
-3. `node scripts/docs-sync/fetch.mjs` + `import-zh.mjs --all`：拉上游快照，用官方 zh 译文更新中文页
-   （`auto_sync=false` 可只出报告不改内容）；
+3. `node scripts/docs-sync/fetch.mjs --lenient` + `import-zh.mjs --all`：拉上游快照，用官方 zh 译文更新中文页
+   （`--lenient` 让「上游新增/缺失 slug」只警告不中断周更，新页会出现在审计的「上游新增」里；`auto_sync=false` 可只出报告不改内容）；
 4. `npm run build`：内链 / MDX / 付费墙校验——**构建失败就不提交**；
 5. `npm run content:audit:refresh -- --with-queries`：上游漂移 × 流量 × canonical/断链/争抢；
 6. 报告与内容一起提交回默认分支，写进 Job Summary。
