@@ -97,6 +97,22 @@ NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 npm run seo:gsc
 npm run seo:gsc:demo      # 用 scripts/seo/fixtures/gsc-sample.json 渲染到 .tmp/gsc-demo/
 ```
 
+## 不配 secret 的模式：纯内容同步
+
+`GSC_SERVICE_ACCOUNT_JSON` 是可选的。不配时工作流仍会每周同步官网内容并跑构建/审计，只是：
+
+- 不拉 Search Console 数据，没有 `reports/gsc/*`；
+- 内容审计没有曝光/点击，P0–P5 分层与「多页争抢」不生效，只剩 canonical / 断链 / 上游过时检测；
+- Job Summary 会注明「本次为纯内容同步模式」。
+
+需要点击数据时在本地手动跑一次：
+
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gsc/opencodeguide-learn.json"
+NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 npm run seo:gsc
+NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 npm run content:audit:refresh -- --with-queries
+```
+
 ## 报表怎么读
 
 产物两份，同名不同后缀：

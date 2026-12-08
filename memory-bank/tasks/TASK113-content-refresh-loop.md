@@ -232,6 +232,12 @@
   `linkRewrites` 增加 `/build/api → https://opencode.ai/v2/docs/api` 并修正现有文件，断链归零。
 - 另：仓库仍缺 `GSC_SERVICE_ACCOUNT_JSON` secret，周报与逐页查询会被跳过，需要用户在 GitHub 配置。
 
+## 2026-12-08 追加：确定「纯内容同步」为默认模式
+
+- 用户决定不配 `GSC_SERVICE_ACCOUNT_JSON`：周更只同步官网内容 + 构建 + 审计（无曝光分层）；
+- 工作流把无 secret 的提示改为 notice，并在 Job Summary 注明「纯内容同步模式」；
+- 点击数据改为本地按需跑（`seo:gsc` + `content:audit --with-queries`），命令写进 `docs/seo/gsc-weekly-report.md`。
+
 ## 验证
 
 - `npm run content:test` → 27/27；`npm run seo:test` → 15/15（过滤器透传 + 90 天基线用例）。

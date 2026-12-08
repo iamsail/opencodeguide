@@ -60,13 +60,13 @@ jobs:
           npm run content:test
           npm run docs:test
 
-      - name: 检查 GSC 凭据
+      - name: 检查 GSC 凭据（可选）
         id: creds
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: |
           if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::warning::没有配置 GSC_SERVICE_ACCOUNT_JSON，本次跳过周报与逐页查询。步骤见 docs/seo/gsc-weekly-report.md"
+            echo "::notice::未配置 GSC_SERVICE_ACCOUNT_JSON：本次为纯内容同步模式，不拉 Search Console 数据。"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -128,6 +128,10 @@ jobs:
               wrote=1
             fi
           done
+          if [ ! -f "$(ls -1 reports/gsc/*.md 2>/dev/null | tail -1 || echo /nonexistent)" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "> 本次为纯内容同步模式：未配置 \`GSC_SERVICE_ACCOUNT_JSON\`，没有 GSC 周报与逐页查询。" >> "$GITHUB_STEP_SUMMARY"
+          fi
           [ "$wrote" = "1" ] || echo "没有生成报表，检查上一步日志。" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 提交内容与报表
