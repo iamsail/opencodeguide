@@ -43,6 +43,7 @@ export function SiteFooter({ lang = "en" }: SiteFooterProps) {
             ) : (
               <>
                 <Link href="/zh/courses" className="hover:underline">课程</Link>
+                <Link href="/zh/opencode-shi-yong" className="hover:underline">教程</Link>
                 <Link href="/privacy" className="hover:underline">隐私政策</Link>
                 <Link href="/zh/refund-policy" className="hover:underline">退款政策</Link>
                 <Link href="/about" className="hover:underline">关于我们</Link>

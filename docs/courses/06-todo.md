@@ -94,7 +94,9 @@
 - [ ] 详情页展示「最近更新 / 更新日志」区块
 - [ ] 补充真实 FAQ（来自社群与邮件的高频问题）
 - [ ] 英文详情页文案校对（当前为直译初稿）
-- [ ] 课程页与相关文档互链（AI 编程课 ↔ `/zh/docs/configure/agents` 等）
+- [~] 课程页与相关文档互链（AI 编程课 ↔ `/zh/docs/configure/agents` 等）
+  - [x] 文档 → 课程方向（2026-12-10）：26 个高流量文档位点加 `<CourseCTA>` + GA4 `course_cta_click`，见 [`12-course-cta-instrumentation.md`](./12-course-cta-instrumentation.md)
+  - [ ] 课程页 → 文档方向：详情页补「相关文档」区块
 
 ### 3.4 运营
 
@@ -151,6 +153,7 @@
 - [x] 课程 JSON 的 schema 校验脚本（`npm run courses:validate`，已接入 build；校验结构、枚举、价格、双语完整度、`stripe-links.json` 有效性、课时正文）
 - [x] 课时页代码高亮（rehype-pretty-code）与 `TechArticle` JSON-LD
 - [x] 字体自托管（`next/font/local`）：修掉构建期从 gstatic 拉字体超时导致 build/dev 失败
+- [x] MDX 表格解析（2026-12-10）：`mdxRs` 显式切到 `mdxType: 'gfm'`，修复 Markdown 表格被渲染成 `| ... |` 纯文本的全站问题（教程 4 张表、`/zh/docs/config` 等已恢复 `<table>`）
 - [x] 本地联调代理（`npm run dev:proxy`）：`wrangler dev` 的 workerd 出站不读系统代理，改用 Miniflare + Node 侧代理重发（2026-11-22）
 - [x] `npm run courses:meta`：从大纲与已写正文推导 `lessonCount` / `durationHours`，避免 5 个 JSON 各写一份数字
 - [ ] 英文正文（27+33+36+27 节，当前 0 节）：先决定是「全量翻译」还是「英文站只放目录 + 中文正文」
@@ -184,6 +187,6 @@
 | 2 | `refund.updated` / `refund.failed` handler | `src/handlers.js` | 支付宝/微信是异步退款：`charge.refunded` 触发时退款可能仍是 pending，若最终失败，权益已被撤销且无事件能改回来。当前这些事件只写 `processed_events` 后返回 ignored |
 | 3 | `charge.dispute.closed` handler | `src/handlers.js` | 争议结案后 `orders.status` 会永久停在 `disputed`；应按 `won` / `lost` 更新状态，并按 `REVOKE_ON_DISPUTE` 策略恢复权限 |
 | 4 | runbook OAuth 表述修正 | `docs/courses/08-launch-runbook.md` §2.1 | 原文写「停在 Testing 只有测试用户能登录」，实际仅对**敏感/受限 scope** 成立；非敏感 scope（`openid email profile`）下普通账号可直接登录（2026-11-30 实测：不在测试名单的账号登录成功） |
-| 5 | 中文站首页 404 | `app/(zh)` | `https://opencodeguide.com/zh/` 返回 404，而 `/zh/docs/`、`/zh/courses/` 正常。历史问题，可从中文页点 logo 回英文站绕开；是否补中文首页待定 |
+| 5 | ~~中文站首页 404~~ **已补 2026-12-10** | `app/(zh)/zh/page.tsx` | 新增中文首页：教程 / 文档 / 课程三个入口 + 四门课程卡，`/zh/` 不再 404；同时给教程增加一条站内入口 |
 | 6 | Resend 接入（体验项） | Cloudflare + Worker secret | `RESEND_API_KEY` 未配，开通信不发；交付已走站内。配好后新订单自动从 `skipped_no_resend` 转为正常发信，历史订单用 `POST /admin/resend` 补发 |
 | 7 | 测试单留存 | D1 `orders` | 2026-11-30 那笔 $1（`status=refunded`）建议保留做验收留痕；如需「第一单是真实客户」可手工删除 |

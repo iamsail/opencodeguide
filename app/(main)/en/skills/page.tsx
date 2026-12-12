@@ -1,6 +1,7 @@
 import { type Metadata } from "next";
 import { getAllSkills } from "@/lib/skills";
 import { SkillsList, InstallBlock } from "@/components/skills/skills-list";
+import { CourseCTA } from "@/components/courses/course-cta";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -64,6 +65,8 @@ export default async function SkillsPage() {
           
           <SkillsList skills={skills} locale="en" />
         </div>
+
+        <CourseCTA course="ai-coding-workflow" locale="en" placement="skills-index" />
       </div>
     </div>
   );

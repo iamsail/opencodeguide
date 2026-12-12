@@ -292,17 +292,36 @@ export function daysBetween(fromIso, toIso) {
 }
 
 /** 从 GSC 报表里按归一化 URL 找页面指标（兼容尾斜杠、index.html、主机大小写） */
-/** 把 GSC 的页面行按归一化 URL 建成索引，当前窗口与上一窗口各一份 */
+/** 合并同一个页面（含 #anchor 变体）的两行：点击/曝光相加，CTR 重算，均位按曝光加权 */
+function mergeMetrics(a, b) {
+  const clicks = a.clicks + b.clicks;
+  const impressions = a.impressions + b.impressions;
+  const weighted = a.position * a.impressions + b.position * b.impressions;
+  return {
+    clicks,
+    impressions,
+    ctr: impressions > 0 ? clicks / impressions : 0,
+    position: impressions > 0 ? weighted / impressions : 0,
+  };
+}
+
+/**
+ * 把 GSC 的页面行按归一化 URL 建成索引。
+ * GSC 会把 `#section` 当成独立 URL 返回，必须合并而不是覆盖，否则主页面会被最后一条
+ * 锚点记录顶掉（实测：19,147 曝光的页被 25 曝光的锚点行覆盖，误判成零点击）。
+ */
 export function indexGscPages(rows = []) {
   const index = new Map();
   for (const row of rows) {
     const key = canonicalUrl(row.keys?.[0] ?? "");
-    index.set(key, {
+    const metrics = {
       clicks: row.clicks ?? 0,
       impressions: row.impressions ?? 0,
       ctr: row.ctr ?? 0,
       position: row.position ?? 0,
-    });
+    };
+    const existing = index.get(key);
+    index.set(key, existing ? mergeMetrics(existing, metrics) : metrics);
   }
   return index;
 }
@@ -337,16 +356,18 @@ export function lookupGscPage(gsc, localUrl, baseUrl = BASE_URL) {
   if (!gsc?.raw?.pages?.length) return null;
   const target = canonicalUrl(localUrl.startsWith("http") ? localUrl : `${baseUrl}${localUrl}`);
 
+  let result = null;
   for (const row of gsc.raw.pages) {
     if (canonicalUrl(row.keys?.[0] ?? "") !== target) continue;
-    return {
+    const metrics = {
       clicks: row.clicks ?? 0,
       impressions: row.impressions ?? 0,
       ctr: row.ctr ?? 0,
       position: row.position ?? 0,
     };
+    result = result ? mergeMetrics(result, metrics) : metrics;
   }
-  return null;
+  return result;
 }
 
 /** 法务/联系页不是内容资产：即使有曝光，也不该进 P2/P4 的待办 */

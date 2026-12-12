@@ -22,7 +22,11 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   reactStrictMode: true,
   experimental: {
-    mdxRs: true,
+    // mdxRs 默认按 CommonMark 解析，会把 Markdown 表格原样输出成一段文本。
+    // 站点大量文档用 GFM 表格，这里显式切到 gfm，避免表格在正文里变成 `| ... |`。
+    mdxRs: {
+      mdxType: 'gfm',
+    },
   },
 }
 

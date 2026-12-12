@@ -188,8 +188,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
   })
 
-  // 感谢页是 noindex 的，从 sitemap 中剔除
-  const filtered = sitemapEntries.filter((entry) => !entry.url.includes('/courses/thank-you'))
+  // 感谢页是 noindex 的，从 sitemap 中剔除。
+  // /zh/docs/usage 是 v1 遗留的 thin 页，canonical 已合并到 /zh/opencode-shi-yong，
+  // 不再作为 canonical URL 提交；页面本身保留，旧外链仍可落地。
+  const CANONICAL_MERGED = new Set(['/zh/docs/usage'])
+  const filtered = sitemapEntries.filter((entry) => {
+    if (entry.url.includes('/courses/thank-you')) return false
+    const pathname = new URL(entry.url).pathname.replace(/\/$/, '')
+    return !CANONICAL_MERGED.has(pathname)
+  })
 
   // Sort by URL to ensure stable output
   return [...filtered, ...courseEntries, ...lessonEntries, ...skillEntries]

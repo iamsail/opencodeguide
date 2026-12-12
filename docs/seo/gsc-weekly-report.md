@@ -113,6 +113,20 @@ NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 npm run seo:gsc
 NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 npm run content:audit:refresh -- --with-queries
 ```
 
+## 教程关键词复查（不需要 API）
+
+`opencode 教程` 的 4 周复查不用重新拉 API，直接读最新的 `reports/gsc/<date>.json`：
+
+```bash
+npm run seo:tutorial
+# 或指定报告
+npm run seo:tutorial -- --report reports/gsc/2026-12-05.json
+# 机器可读
+npm run seo:tutorial -- --json
+```
+
+输出 `opencode 教程` / `opencode教程` / `opencode 安装教程` / `opencode使用教程` / `opencode tutorial` 五个查询，以及教程页、旧 canonical 页、Troubleshooting 的曝光/点击/均位，并直接算「距前 5 还差几位」。关键词清单在 `scripts/seo/tutorial-watch.mjs` 的 `TRACKED_QUERIES`。
+
 ## 报表怎么读
 
 产物两份，同名不同后缀：

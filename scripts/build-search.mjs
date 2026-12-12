@@ -103,6 +103,8 @@ function buildLessonEntries() {
   return entries
 }
 
+const SEARCH_EXCLUDED_URLS = new Set(['/zh/docs/usage'])
+
 async function buildSearchIndex() {
   const pages = await globby(['app/**/*.mdx'])
   
@@ -138,12 +140,15 @@ async function buildSearchIndex() {
     }
   })
 
+  // v1 遗留页不参与站内搜索；canonical 已合并到教程
+  const filteredIndex = searchIndex.filter((entry) => !SEARCH_EXCLUDED_URLS.has(entry.url))
+
   // 课程页与课时正文，去重同 URL
-  const seen = new Set(searchIndex.map((entry) => entry.url))
+  const seen = new Set(filteredIndex.map((entry) => entry.url))
   for (const entry of [...buildCourseEntries(), ...buildLessonEntries()]) {
     if (seen.has(entry.url)) continue
     seen.add(entry.url)
-    searchIndex.push(entry)
+    filteredIndex.push(entry)
   }
 
   // Ensure public folder exists
@@ -153,10 +158,10 @@ async function buildSearchIndex() {
 
   // 按 URL 排序：目录遍历顺序不稳定，排序后同一份内容总能产出同一份索引，
   // 避免每次构建都让 public/search.json 变脏（它被 git 跟踪）。
-  searchIndex.sort((a, b) => a.url.localeCompare(b.url))
+  filteredIndex.sort((a, b) => a.url.localeCompare(b.url))
 
-  fs.writeFileSync('public/search.json', JSON.stringify(searchIndex))
-  console.log(`Updated search index with ${searchIndex.length} pages`)
+  fs.writeFileSync('public/search.json', JSON.stringify(filteredIndex))
+  console.log(`Updated search index with ${filteredIndex.length} pages`)
 }
 
 buildSearchIndex()
