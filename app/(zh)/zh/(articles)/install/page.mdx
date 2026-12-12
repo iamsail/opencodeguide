@@ -1,176 +1,98 @@
 export const metadata = {
-  title: 'OpenCode 安装教程（Mac / Linux / Windows）',
-  description: 'OpenCode 官方安装方式全解析。支持 Desktop App、curl、brew、npm 等多种方式，包含国内网络与 API Key 配置说明。',
+  title: {
+    absolute: 'OpenCode 安装教程（2026 v2）：macOS / Linux / Windows',
+  },
+  description:
+    'OpenCode v2 安装教程：官方脚本、Homebrew、npm / pnpm / bun 与 Windows WSL 的最短路径，包含版本验证、首次运行和常见安装错误。',
   alternates: {
-    canonical: '/zh/docs/intro',
+    canonical: '/zh/opencode-shi-yong',
   },
 }
 
-# OpenCode 安装教程（官方方式全解析）
+# OpenCode 安装教程（2026 v2）
 
-OpenCode 是一个 **开源的 AI Coding Agent**，支持 **命令行（CLI）和桌面端（Desktop App）** 两种使用方式。
+> 完整的安装 → 连接模型 → 第一个会话流程已经合并到 [OpenCode 教程（2026）](/zh/opencode-shi-yong)。本页保留最短安装路径和常见错误，方便你直接复制命令。
 
-官方提供了多种安装方式，覆盖不同系统与用户习惯。你可以根据自己的情况选择最合适的一种。
+## 先确认版本
 
----
+OpenCode 2 使用新的 npm 包与安装脚本；v1 的 `opencode-ai` / `autoupdate` / `opencode init` 等写法不适用于本文。
 
-## 安装方式总览（官方支持）
+| 版本 | npm 包 | 安装方式 | 建议 |
+| :--- | :--- | :--- | :--- |
+| v2（当前） | `@opencode/cli` | 官方 v2 脚本 / Homebrew / npm / pnpm / bun | 本文使用 |
+| v1（旧版） | `opencode-ai` | `npm install -g opencode-ai` | 只维护旧项目时保留 |
 
-<div className="my-6 w-full overflow-y-auto"><table className="w-full border-collapse"><thead><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">安装方式</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">适合人群</th><th className="border px-4 py-2 text-left font-bold border-gray-200 dark:border-gray-800">是否需要 Node.js</th></tr></thead><tbody><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">Desktop App</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">普通用户 / 非开发者</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">❌</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">curl 一行命令</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">macOS / Linux 用户</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">❌</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">Homebrew / paru</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">熟悉系统包管理器的用户</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">❌</td></tr><tr className="m-0 border-t p-0 even:bg-muted border-gray-200 dark:border-gray-800"><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">npm / bun</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">前端 / Node.js 开发者</td><td className="border px-4 py-2 text-left border-gray-200 dark:border-gray-800">✅</td></tr></tbody></table></div>
+运行 `opencode --version`：显示 2.x 就继续；如果还是 1.x，先按 [从 v1 迁移到 v2](/zh/docs/migrating-to-v2) 卸载旧包，再安装 v2。
 
----
+## 安装命令
 
-## 方式一：安装 Desktop App（最推荐）
+| 方式 | 命令 | 适合谁 |
+| :--- | :--- | :--- |
+| 官方脚本 | 见下方代码块 | macOS / Linux，想最快跑起来 |
+| Homebrew | `brew install anomalyco/tap/opencode-v2` | 已经用 Homebrew 管理工具链 |
+| npm | `npm install -g @opencode/cli` | 已经有 Node.js 和 npm |
+| pnpm | `pnpm add -g --allow-build=@opencode/cli @opencode/cli` | 用 pnpm 管理全局包 |
+| Bun | `bun install -g --trust @opencode/cli` | 用 Bun 管理全局包 |
 
-如果你不关心环境配置，**直接使用桌面端是最省事的方式**。
-
-OpenCode 官方提供 Desktop App，支持：
-
-- macOS
-- Windows
-- Linux
-
-下载安装后即可使用，无需 Node.js、无需命令行。
-
-> **Windows 开发者提示：** 虽然桌面应用很方便，但为了获得最佳的命令行工具兼容性和文件系统性能，我们强烈建议 Windows 用户通过 **WSL (Windows Subsystem for Linux)** 运行 OpenCode。
->
-> 👉 查看 [Windows (WSL) 运行指南](/zh/docs/windows-wsl) 获取详细教程。
-
-👉 官方下载地址：https://opencode.ai
-
----
-
-## 方式二：使用 curl 安装（macOS / Linux）
-
-这是官方推荐的 CLI 安装方式之一，不依赖 Node.js。
+官方安装脚本：
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
-安装完成后，重新打开终端，验证是否成功：
+Windows 包管理器暂不支持：用官方脚本安装原生 Windows 版，或在 WSL2 里按 Linux 方式安装。细节见 [Windows (WSL)](/zh/docs/windows-wsl)。
+
+安装完成后验证：
 
 ```bash
 opencode --version
+which opencode
 ```
 
----
+`--version` 输出版本号、`which` 指向刚安装的路径，才算装好。
 
-## 方式三：使用系统包管理器安装
-
-### macOS（Homebrew）
+## 第一次运行
 
 ```bash
-brew install opencode
+cd ~/code/your-project
+opencode
 ```
 
-### Arch Linux（paru）
+在 TUI 里依次输入：
 
-```bash
-paru -S opencode
+```text
+/connect
+/models
 ```
 
----
+选一个提供商和模型，然后让它做一次只读分析，确认能正确理解仓库。完整步骤见 [OpenCode 教程（2026）](/zh/opencode-shi-yong) 的第 2–3 步。
 
-## 方式四：通过 npm / bun 安装（开发者）
+如果希望项目固定使用某个模型，在项目根目录创建 `opencode.jsonc`：
 
-如果你已经有 Node.js 环境，也可以通过 npm 或 bun 安装 CLI。
-
-### 环境要求
-
-* Node.js v18.0.0 或更高
-* Git
-
-检查 Node.js 版本：
-
-```bash
-node -v
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-5-5"
+}
 ```
 
-### 安装命令
+## 常见安装错误
 
-```bash
-npm install -g @opencode-ai/cli
-# 或
-bun add -g @opencode-ai/cli
-```
+| 现象 | 常见原因 | 处理 |
+| :--- | :--- | :--- |
+| `opencode: command not found` | 安装目录不在 `PATH` | 重跑安装脚本，检查 `~/.zshrc` / `~/.bashrc` |
+| npm `EACCES` | 全局目录权限不对 | 不要用 `sudo`；用 nvm / fnm / volta，或设置自己的 npm prefix |
+| Bun / pnpm 装完启动失败 | postinstall 被拦截 | 用 `bun install -g --trust @opencode/cli` 或 `pnpm add -g --allow-build=@opencode/cli @opencode/cli` 重装 |
+| 更新后仍是旧版本 | 运行中的服务还在用旧二进制 | 重启服务或新开会话，用 `opencode --version` 确认 |
+| 模型列表为空 | 没连接提供商 | 在 TUI 里 `/connect`，或 `opencode auth login` |
 
-如果遇到权限问题（EACCES）：
-
-```bash
-sudo npm install -g @opencode-ai/cli
-```
-
----
-
-## 初始化配置（国内用户必看）
-
-安装完成后，运行初始化命令：
-
-```bash
-opencode init
-```
-
-常见选项说明：
-
-* Provider
-
-  * Ollama：本地模型
-  * OpenAI / DeepSeek：在线 API
-* Language
-
-  * 选择 Chinese，可让 Agent 优先使用中文
-
----
-
-## 设置 API Key（如使用在线模型）
-
-将以下内容写入 `~/.zshrc` 或 `~/.bashrc`：
-
-```bash
-export OPENAI_BASE_URL="https://api.deepseek.com/v1"
-export OPENAI_API_KEY="sk-xxxxxxxx"
-```
-
-保存后执行：
-
-```bash
-source ~/.zshrc
-```
-
----
-
-## 验证安装是否成功
-
-```bash
-opencode run "创建一个 demo.txt 文件，并写入：你好 OpenCode"
-```
-
----
-
-## 常见问题（FAQ）
-
-### command not found: opencode
-
-通常是全局安装路径未加入 PATH。
-
-```bash
-npm config get prefix
-```
-
-确保该路径下的 `bin` 目录在 PATH 中。
-
----
-
-### 国内网络慢 / 依赖下载失败
-
-```bash
-npm config set registry https://registry.npmmirror.com
-```
-
----
+更细的安装方式、代理和独立二进制见 [安装指南](/zh/docs/intro)。
 
 ## 下一步
 
-* 本地模型部署：[OpenCode + Ollama](/zh/ollama-local-deploy)
-* 协议原理介绍：[什么是 MCP？](/zh/what-is-mcp)
+- 完整流程：[OpenCode 教程（2026）](/zh/opencode-shi-yong)
+- 本地模型：[OpenCode + Ollama](/zh/ollama-local-deploy)
+- MCP：[MCP 服务器配置](/zh/docs/configure/mcp-servers)
+- 更新：[如何更新 OpenCode](/zh/how-to-update-opencode)
+
+<CourseCTA course="ai-coding-workflow" locale="zh" placement="install-zh" />

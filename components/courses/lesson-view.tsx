@@ -15,6 +15,8 @@ import {
 import type { CourseLesson, CurriculumModule } from "@/lib/course-lessons";
 import { LessonJsonLd } from "@/components/courses/lesson-jsonld";
 import { LockedLesson } from "@/components/courses/locked-lesson";
+import { CourseCTA } from "@/components/courses/course-cta";
+import { isPublicBuild } from "@/lib/course-access";
 
 function lessonHref(locale: Locale, courseSlug: string, lessonSlug: string) {
   return `${coursePath(locale, courseSlug)}/${lessonSlug}`;
@@ -241,6 +243,26 @@ export function LessonView({
                 }}
               />
             </article>
+          )}
+
+          {!locked && isPublicBuild() && (
+            <CourseCTA
+              course={course.slug}
+              locale={locale}
+              placement="free-lesson"
+              showTrial={false}
+              utm={false}
+              heading={
+                locale === "zh"
+                  ? "读完了试听，继续系统学习"
+                  : "Finished the free lesson? Continue with the course"
+              }
+              lead={
+                locale === "zh"
+                  ? `这一节是《${content.title}》的免费试听。完整课程共 ${course.lessonCount} 节，覆盖规则、子智能体、MCP 与真实项目交付。`
+                  : `This is a free preview of ${content.title}. The full course has ${course.lessonCount} lessons covering rules, subagents, MCP and real project delivery.`
+              }
+            />
           )}
 
           {/* 上一篇 / 下一篇 */}

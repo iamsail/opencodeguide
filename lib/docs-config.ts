@@ -153,7 +153,7 @@ export const guideConfigZh: DocsConfig = [
       { title: "OpenCode 是什么", href: "/zh/opencode-shi-shen-me" },
       { title: "安装指南", href: "/zh/install" },
       { title: "更新指南", href: "/zh/how-to-update-opencode" },
-      { title: "基础使用", href: "/zh/opencode-shi-yong" },
+      { title: "OpenCode 教程 (2026)", href: "/zh/opencode-shi-yong" },
       { title: "中文支持", href: "/zh/opencode-zhong-wen" },
       { title: "Claude 集成", href: "/zh/opencode-claude" },
       { title: "对比 Cursor & Claude", href: "/zh/opencode-vs-cursor-claude" },
@@ -167,6 +167,12 @@ export const guideConfigZh: DocsConfig = [
 ]
 
 export const docsConfigZh: DocsConfig = [
+  {
+    title: "教程 (Tutorial)",
+    items: [
+      { title: "OpenCode 教程 (2026)", href: "/zh/opencode-shi-yong" },
+    ],
+  },
   {
     title: "Intro (入门)",
     items: [
@@ -184,7 +190,6 @@ export const docsConfigZh: DocsConfig = [
   {
     title: "Usage (使用指南)",
     items: [
-      { title: "使用概览 (Usage)", href: "/zh/docs/usage" },
       { title: "终端界面 (TUI)", href: "/zh/docs/tui" },
       { title: "命令行 (CLI)", href: "/zh/docs/cli" },
       { title: "CLI 命令 (Commands)", href: "/zh/docs/cli/commands" },

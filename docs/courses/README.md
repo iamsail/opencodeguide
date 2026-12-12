@@ -14,6 +14,7 @@
 | [08-launch-runbook.md](./08-launch-runbook.md) | **上线操作手册**：DNS 归属结论、Google OAuth / Stripe / Resend 逐步配置、部署顺序与十项验收 |
 | [09-content-repo-boundary.md](./09-content-repo-boundary.md) | **仓库边界**：为什么要把付费正文移出公开仓（方案 B 思路）、边界怎么划、四条硬约束 |
 | [11-search-visibility-2026-12.md](./11-search-visibility-2026-12.md) | **搜索可见性基线（2026-12）**：课程页 28 天 GSC 数据、索引检查、查询需求与下一步建议 |
+| [12-course-cta-instrumentation.md](./12-course-cta-instrumentation.md) | **文档 → 课程 CTA**：26 个位点、GA4 `course_cta_click` 事件、中文教程搜索实验与 4 周复盘口径 |
 
 ## 当前实现状态（Phase 1 / P0：已完成）
 

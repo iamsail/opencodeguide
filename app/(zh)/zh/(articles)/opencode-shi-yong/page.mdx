@@ -1,112 +1,365 @@
 export const metadata = {
-  title: 'OpenCode 使用指南：新手 10 分钟上手',
-  description: '本文提供完整的 OpenCode 使用教程，包括安装、配置模型和第一个使用示例，适合第一次接触 OpenCode 的中文用户。',
+  title: 'OpenCode 教程（2026）：安装、连接模型与第一个任务',
+  description:
+    '面向中文用户的 OpenCode 教程：5 分钟安装 v2 CLI、连接模型并跑通第一个会话，再补 AGENTS.md、权限、MCP 与常见报错排查。',
+  keywords: [
+    'opencode 教程',
+    'opencode 安装教程',
+    'opencode 怎么用',
+    'opencode 中文教程',
+    'opencode v2',
+  ],
   alternates: {
-    canonical: '/zh/docs/usage',
+    canonical: '/zh/opencode-shi-yong',
+  },
+  openGraph: {
+    title: 'OpenCode 教程（2026）：安装、连接模型与第一个任务',
+    description:
+      '从安装 v2 CLI、连接模型到第一个只读会话、AGENTS.md 规则和 MCP 接入，一份能跟着做完的中文 OpenCode 教程。',
+    url: '/zh/opencode-shi-yong',
+    type: 'article',
+    locale: 'zh_CN',
   },
 }
 
-# OpenCode 使用指南：新手 10 分钟上手
+<ArticleJsonLd
+  title="OpenCode 教程（2026）：安装、连接模型与第一个任务"
+  description="面向中文用户的 OpenCode 教程：5 分钟安装 v2 CLI、连接模型并跑通第一个会话，再补 AGENTS.md、权限、MCP 与常见报错排查。"
+  url="/zh/opencode-shi-yong"
+  locale="zh"
+  datePublished="2026-12-10"
+  dateModified="2026-12-10"
+  keywords="opencode 教程, opencode 安装教程, opencode 怎么用, opencode 中文教程, opencode v2"
+/>
 
-这是一份 **面向新手的 OpenCode 使用教程**。  
-不讲概念，直接带你从 0 到第一次成功使用。
+# OpenCode 教程：从安装到第一个可交付任务（2026 v2）
 
----
+**直接回答**：2026 年安装 OpenCode，用官方 v2 脚本 `curl -fsSL https://opencode.ai/v2/install | bash`，在 TUI 里用 `/connect` 连接模型，然后在项目目录运行 `opencode`。下面是完整步骤，以及让它真正能干活所需的规则、权限与 MCP 配置。
 
-## 使用 OpenCode 前需要准备什么？
+这是一份**可以跟着做完**的 OpenCode 中文教程。
 
-在开始之前，你需要：
+很多「OpenCode 怎么用」的文章停在「装好、打开、问一句」，但真正决定它好不好用的是接下来三件事：模型有没有接对、规则有没有写清、任务有没有验收标准。下面按这个顺序走一遍。
 
-- 一台本地电脑（macOS / Linux 更友好）
-- 基本的命令行使用经验
-- 已安装常见开发环境（如 Node / Python）
+## 本文目录
 
----
+- [5 分钟快速路径](#quick-start)
+- [安装 OpenCode](#install)
+- [连接模型](#connect)
+- [第一个会话](#first-session)
+- [AGENTS.md 与权限](#agents)
+- [接一个 MCP](#mcp)
+- [常见问题](#faq)
 
-## 第一步：安装 OpenCode
+<span id="quick-start"></span>
 
-通常通过命令行安装（以官方推荐方式为准）：
+## 5 分钟快速路径
 
-```bash
-# 示例（具体命令请以官方文档为准）
-npm install -g opencode
-```
-
-安装完成后，确认是否成功：
-
-```bash
-opencode --version
-```
-
-如果能看到版本号，说明安装成功。
-
----
-
-## 第二步：配置模型
-
-OpenCode 的一大优势是 **模型可配置**。
-
-你可以选择：
-
-* 本地模型（如 Ollama）
-* 远程 API（如 OpenAI、其他兼容接口）
-
-常见配置步骤包括：
-
-* 设置模型名称
-* 配置 API Key
-* 指定运行方式
-
-完成后，OpenCode 就知道该“用哪个大脑”了。
-
----
-
-## 第三步：开始使用 OpenCode
-
-进入你的代码目录：
+只想先跑起来：
 
 ```bash
-cd your-project
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
-你现在可以直接输入指令，例如：
+在 TUI 里依次输入 `/connect` 和 `/models`，选一个提供商和模型。跑通后再回来补下面的 `AGENTS.md`、权限与 MCP。
 
-* “解释这个项目的结构”
-* “帮我重构这个函数”
-* “这个报错是什么意思？”
+完成后你会得到：
 
-OpenCode 会结合当前代码上下文给出回答。
+- 一个能正常运行的 OpenCode v2 CLI
+- 一个连接好的模型提供商
+- 一次不改文件的只读会话
+- 一份让 AI 按团队约定工作的 `AGENTS.md`
+- 一个接进 OpenCode 的 MCP 工具
+- 一张排错对照表
 
----
-
-## 一个真实使用示例
-
-场景：你接手一个陌生项目。
-
-你可以直接问：
-
-> “这个项目的主要模块是什么？”
-
-OpenCode 会扫描代码结构并给出总结，比你自己翻文件要快得多。
+> 适用版本：OpenCode 2.x（2026-12）。v1 的 `autoupdate`、`mcp update` 等写法已不适用。
 
 ---
 
-## 常见问题
+## 先确认版本：v2 还是 v1
 
-### OpenCode 装不上怎么办？
+| 版本 | npm 包 | 安装方式 | 建议 |
+| :--- | :--- | :--- | :--- |
+| v2（当前） | `@opencode/cli` | 官方 v2 脚本 / Homebrew / npm | 本文使用 |
+| v1（旧版） | `opencode-ai` | `npm install -g opencode-ai` | 只维护旧项目时保留 |
 
-* 检查 Node / 环境版本
-* 确认是否有权限问题
-* 查看官方安装说明
-
-### 模型没反应？
-
-* 检查 API Key
-* 检查模型名称是否正确
-* 确认网络或本地模型是否运行
+运行 `opencode --version`：显示 2.x 就继续第 1 步；如果还是 1.x，先按 [从 v1 迁移到 v2](/zh/docs/migrating-to-v2) 卸载旧包，再安装 v2，避免两个二进制并存。
 
 ---
 
-👉 如果你关心中文支持，可以继续看：
-**[OpenCode 中文支持情况说明](/zh/opencode-zhong-wen)**
+<span id="install"></span>
+
+## 第 1 步：OpenCode 安装教程（v2）
+
+先选一种安装方式，不要在同一台机器上叠加两种。官方 v2 支持安装脚本、Homebrew、npm / pnpm / bun 和独立二进制；Windows 包管理器暂不支持，建议用 WSL2。
+
+| 方式 | 命令 | 适合谁 |
+| :--- | :--- | :--- |
+| 安装脚本 | 官方一行脚本，见表格下方 | macOS / Linux，想最快跑起来 |
+| Homebrew | `brew install anomalyco/tap/opencode-v2` | 已经用 Homebrew 管理工具链 |
+| npm | `npm install -g @opencode/cli` | 已经有 Node.js 和 npm |
+| pnpm | `pnpm add -g --allow-build=@opencode/cli @opencode/cli` | 用 pnpm 管理全局包 |
+| Bun | `bun install -g --trust @opencode/cli` | 用 Bun 管理全局包 |
+
+官方安装脚本：
+
+```bash
+curl -fsSL https://opencode.ai/v2/install | bash
+```
+
+安装完成后先验证：
+
+```bash
+opencode --version
+which opencode
+```
+
+`--version` 能输出版本号、`which` 指向你刚装的路径，才算装好。如果命令找不到，先检查安装目录是否在 `PATH` 中，而不是重复安装。
+
+### macOS / Linux
+
+优先用官方安装脚本；已经用 Homebrew 的机器用 `brew install anomalyco/tap/opencode-v2`。安装后如果新开终端仍找不到 `opencode`，检查 `~/.zshrc` / `~/.bashrc` 是否包含安装器提示的 `PATH` 行。
+
+### Windows（WSL）
+
+Windows 包管理器暂不支持。要么用官方安装脚本装原生 Windows 版，要么在 WSL2 里按 Linux 方式安装；需要代理、独立二进制或 WSL 细节时看 [Windows (WSL)](/zh/docs/windows-wsl)。
+
+<Callout type="warning">
+  v2 安装器会替换 v1 的二进制。迁移前先卸载旧的包管理器安装，避免同一台机器上出现两个版本；详细步骤见 [从 v1 迁移到 v2](/zh/docs/migrating-to-v2)。
+</Callout>
+
+更细的 Windows / WSL、独立二进制和网络问题，见 [安装指南](/zh/docs/intro) 与 [Windows (WSL)](/zh/docs/windows-wsl)。
+
+---
+
+<span id="connect"></span>
+
+## 第 2 步：连接一个模型
+
+OpenCode 本身不提供模型。你需要接一个提供商：Anthropic、OpenAI、DeepSeek、OpenCode 控制台，或本机的 Ollama。
+
+最省事的方式是在 TUI 里连接：
+
+```text
+/connect
+/models
+```
+
+`/connect` 会列出当前可用的集成；选一个提供商，按提示输入 API Key 或完成 OAuth，然后在 `/models` 里选默认模型。
+
+不开 TUI 也可以直接用 CLI：
+
+```bash
+opencode auth login
+# 或跳过选择器，显式用 API Key 方式
+opencode auth login anthropic --method key
+```
+
+连接完成后确认账号已经保存：
+
+```bash
+opencode auth list
+```
+
+如果你希望项目固定使用某个模型，在项目根目录创建 `opencode.jsonc`：
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-5-5"
+}
+```
+
+模型 ID 必须写成 `provider/model`。改完配置后重启当前会话，或者新开一个会话，确保新配置生效。
+
+<Callout type="tip">
+  如果你主要用中文，选一个中文能力稳定的模型即可，不必追求「最强」。真正的差异通常来自规则和任务描述，而不是换一个模型。模型选择与本地 Ollama 的配置见 [模型指南](/zh/docs/configure/models) 和 [Ollama 集成](/zh/ollama-local-deploy)。
+</Callout>
+
+---
+
+<span id="first-session"></span>
+
+## 第 3 步：OpenCode 怎么用？跑通第一个只读会话
+
+第一次不要直接让它改代码。先做一次只读侦察，确认它理解你的仓库。
+
+```bash
+cd ~/code/your-project
+opencode
+```
+
+在 TUI 里输入：
+
+```text
+只读分析这个仓库：入口在哪、核心模块怎么分层、测试怎么跑。
+不要修改任何文件，把不确定的地方标出来。
+```
+
+这次会话应该给你三样东西：
+
+1. 项目结构的准确描述
+2. 真实存在的入口和命令
+3. 它自己不确定、需要你确认的点
+
+如果它开始编造不存在的脚本或目录，先停下来补规则，而不是继续加任务。
+
+一次性任务可以用 `opencode run`，不需要进入 TUI：
+
+```bash
+opencode run "解释 src/auth 的登录流程，只读，不要改文件"
+```
+
+继续上一次会话：
+
+```bash
+opencode --continue
+```
+
+### Plan 和 Build 的分工
+
+| 模式 | 适合做什么 | 不该做什么 |
+| :--- | :--- | :--- |
+| Plan | 先出方案、列出改动面、写验收标准 | 直接改文件 |
+| Build | 按已确认的方案执行 | 边想边改、没有验收标准 |
+
+一个稳定的节奏是：**Plan 出方案 → 你审一遍 → Build 执行 → 跑测试 → 让 AI 解释失败原因**。这套循环比「一句话让它做完整个功能」可靠得多。
+
+---
+
+<span id="agents"></span>
+
+## 第 4 步：写一份真正生效的 AGENTS.md
+
+`AGENTS.md` 是 OpenCode 读取的项目规则。它不需要长，但必须可判定。
+
+在项目根目录创建：
+
+```markdown title="AGENTS.md"
+# Project rules
+
+## Commands
+
+- Install: `pnpm install`
+- Test: `pnpm test`
+- Typecheck: `pnpm typecheck`
+- Lint: `pnpm lint`
+
+## Conventions
+
+- 不要修改 `pnpm-lock.yaml`，除非我明确要求升级依赖。
+- 新增逻辑必须带测试；测试文件放在同目录的 `*.test.ts`。
+- 提交信息使用 Conventional Commits，例如 `fix(auth): handle expired token`。
+
+## Boundaries
+
+- `.env*`、`secrets/`、`.github/workflows/` 只读。
+- 不执行 `git push`、`git reset --hard`、`rm -rf`。
+- 不确定时先问，不要猜。
+```
+
+规则写完后，再配一层权限兜底：
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "edit", "resource": ".env*", "effect": "deny" }
+  ]
+}
+```
+
+`AGENTS.md` 负责「告诉它怎么做」，`permissions` 负责「做不到就拦住」。两层都要有，只写其中一层都容易在长会话里失效。
+
+更完整的分层写法（项目级 / 目录级 / 任务级）见 [智能体配置](/zh/docs/configure/agents) 和 [规则与指令](/zh/docs/configure/rules)。
+
+---
+
+<span id="mcp"></span>
+
+## 第 5 步：接一个 MCP 工具
+
+MCP 让 OpenCode 能调用外部工具，例如浏览器、数据库、GitHub 或内部 API。先用一个远程 server 验证链路：
+
+```bash
+opencode mcp add context7 --url https://mcp.context7.com/mcp
+opencode mcp list
+```
+
+也可以在配置里手写：
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "@playwright/mcp@latest"]
+      }
+    }
+  }
+}
+```
+
+接好后在会话里让它使用这个工具，而不是只描述步骤：
+
+```text
+用 playwright 打开 http://localhost:3000/login，
+复现「点击登录没有反应」的问题，记录控制台报错和网络请求。
+不要修改代码，先给我证据。
+```
+
+如果工具没有出现，先查三件事：server 名称是否拼对、命令是否能单独跑起来、`opencode mcp list` 里是否有连接状态。完整字段和排错见 [MCP 服务器](/zh/docs/configure/mcp-servers) 与 [MCP 指南](/zh/docs/mcp)。
+
+---
+
+## 常见报错对照表
+
+| 现象 | 常见原因 | 先做什么 |
+| :--- | :--- | :--- |
+| `opencode: command not found` | 安装目录不在 `PATH` | 重跑安装脚本，检查 `~/.zshrc` / `~/.bashrc` |
+| `ProviderModelNotFoundError` | 模型 ID 不是 `provider/model` | 用 `/models` 重新选择，检查配置里的 `model` |
+| `credential is only authorized for use with Claude Code` | 把 Claude Code 凭证当成 Anthropic API Key | 改用 `claude-agent`，或创建真正的 API Key |
+| 更新后行为异常 | 运行中的服务仍用旧二进制 | 重启服务或新开会话；用 `opencode --version` 确认 |
+| MCP 工具不出现 | server 没启动或名称不匹配 | `opencode mcp list`，再单独运行 server 命令 |
+| 中文输出乱码 | 终端编码或模型选择问题 | 检查终端 UTF-8，换一个中文能力稳定的模型 |
+
+更系统的日志、服务和遥测排查见 [故障排除](/zh/docs/troubleshooting)；更新问题见 [如何更新 OpenCode](/zh/how-to-update-opencode)。
+
+---
+
+<span id="faq"></span>
+
+## OpenCode 教程常见问题
+
+### OpenCode 教程应该从哪一步开始？
+
+如果你还没装，从第 1 步开始；已经装好但没接模型，直接看第 2 步。不要跳过「只读会话」直接让它改代码——先确认它能正确理解仓库，再扩大权限。
+
+### OpenCode 安装失败怎么办？
+
+先看两个输出：`opencode --version` 和 `which opencode`。常见原因是安装目录不在 `PATH`、Bun / pnpm 的 postinstall 被拦截、Windows 上用了不支持的包管理器。对应的修复方式在 [安装指南](/zh/docs/intro) 和 [Windows (WSL)](/zh/docs/windows-wsl)。
+
+### OpenCode 支持中文吗？
+
+可以。OpenCode 本身不限制提示词语言，中文体验主要取决于模型和你的规则写法。中文提示、中文注释、中文文件名都能正常处理；更完整的说明见 [OpenCode 中文支持](/zh/opencode-zhong-wen)。
+
+### 学完这一页，下一步做什么？
+
+先在你的真实项目里跑一周「只读分析 → Plan → Build → 测试」的循环，再决定要不要接 MCP 或子智能体。如果你想把规则、权限、子智能体和 MCP 一次配好，可以看下面的课程；前 2 节免费。
+
+---
+
+## 下一步
+
+到这里，你已经完成了「安装 → 连接模型 → 只读会话 → 规则 → MCP」的最小闭环。接下来通常有三个方向：
+
+- **把规则写得更细**：[智能体配置](/zh/docs/configure/agents)、[权限](/zh/docs/configure/permissions)
+- **把 MCP 接进真实项目**：[MCP 服务器](/zh/docs/configure/mcp-servers)、[MCP 实战用例](/zh/opencode-mcp-use-cases)
+- **系统学习一整套工作流**：从环境、规则、子智能体到真实项目交付，可以看下面的课程；前 2 节免费，不需要付款。
+
+> 最后更新：2026-12-10。OpenCode 迭代很快，安装命令与配置字段以本文引用的官方文档为准。
+
+<CourseCTA course="ai-coding-workflow" locale="zh" placement="tutorial-zh" />

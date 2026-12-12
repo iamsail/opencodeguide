@@ -8,17 +8,19 @@ export const metadata = {
 
 # OpenCode 中文文档
 
-欢迎使用 OpenCode 中文文档。本手册旨在为开发者提供 OpenCode 离线编程助手最全面、最权威的中文使用参考。
+欢迎使用 OpenCode 中文文档。本手册旨在为开发者提供 OpenCode 开源 AI 编码助手最全面、最权威的中文使用参考。
+
+> **第一次使用 OpenCode？** 先读 [OpenCode 教程（2026）：安装、连接模型与第一个任务](/zh/opencode-shi-yong)。它把安装、模型连接、第一个会话、AGENTS.md 和 MCP 串成一条可跟做的路径；本页是查字段用的参考手册。
 
 ## 文档目录
 
 ### [入门 (Introduction)](/zh/docs/intro)
 了解 OpenCode 的核心概念、安装方式以及初步配置。
 - [什么是 OpenCode?](/zh/docs/intro)
-- [快速开始](/zh/docs/usage)
+- [OpenCode 教程（2026）](/zh/opencode-shi-yong)
 - [常见问题排查](/zh/docs/troubleshooting)
 
-### [使用指南 (Usage Guides)](/zh/docs/usage)
+### [使用指南 (Usage Guides)](/zh/docs/cli)
 深度掌握在不同环境（终端、编辑器、CI/CD）下使用 OpenCode 的技巧。
 - [终端 TUI 模式](/zh/docs/tui)
 - [命令行（CLI）用法](/zh/docs/cli)
@@ -44,8 +46,12 @@ export const metadata = {
 ## 为什么选择 OpenCode?
 
 OpenCode 不仅仅是一个 AI 助手，它是一个：
-1. **隐私优先**：离线运行，数据不离本地。
-2. **工具驱动**：精准控制读写权限，安全可靠。
-3. **生态开放**：支持所有主流 LLM 提供商和自定义扩展。
+1. **本地编排**：在你的机器上读代码、跑命令；推理可以接本地模型，也可以接云端提供商。只有被放进上下文的内容才会发给模型。
+2. **工具驱动**：用 `permissions` / `policies` 控制读写范围与 provider 使用，边界落在仓库配置里，而不是口头约定。
+3. **生态开放**：支持主流 LLM 提供商、MCP 与自定义扩展。
 
-> **提示**：如果您是初次接触 OpenCode，建议从 [入门介绍](/zh/docs/intro) 开始。
+> **提示**：如果您是初次接触 OpenCode，建议从 [OpenCode 教程（2026）](/zh/opencode-shi-yong) 开始；需要查具体字段时再回到本手册。
+
+---
+
+<CourseCTA course="ai-coding-workflow" locale="zh" placement="docs-home-zh" />

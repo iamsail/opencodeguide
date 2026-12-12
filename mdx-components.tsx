@@ -4,6 +4,8 @@ import { CopyButton } from '@/components/copy-button'
 import { Callout } from '@/components/docs-mdx/callout'
 import { Card, CardGroup } from '@/components/docs-mdx/card'
 import { CodeTabs } from '@/components/docs-mdx/code-tabs'
+import { CourseCTA } from '@/components/courses/course-cta'
+import { ArticleJsonLd } from '@/components/articles/article-jsonld'
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -11,6 +13,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Card,
     CardGroup,
     CodeTabs,
+    CourseCTA,
+    ArticleJsonLd,
     h1: ({ children }) => (
       <h1 className="mt-8 mb-4 scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl text-gray-900 dark:text-gray-50">
         {children}

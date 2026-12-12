@@ -31,8 +31,8 @@ export function SiteHeader({ lang = "en" }: SiteHeaderProps) {
                  >
                    AI API
                  </a>
-                 <Link href="/zh/opencode" className="transition-colors hover:text-gray-800/80 text-gray-600 dark:text-gray-300 dark:hover:text-gray-100">
-                   指南
+                 <Link href="/zh/opencode-shi-yong" className="transition-colors hover:text-gray-800/80 text-gray-600 dark:text-gray-300 dark:hover:text-gray-100">
+                   教程
                  </Link>
                  <Link href="/zh/docs" className="transition-colors hover:text-gray-800/80 text-gray-600 dark:text-gray-300 dark:hover:text-gray-100">
                    文档中心
