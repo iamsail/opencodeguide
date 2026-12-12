@@ -38,8 +38,8 @@ export function LanguageSwitcher() {
         className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
       >
         <Languages className="h-4 w-4" />
-        <span>{currentLabel}</span>
-        <ChevronDown className={cn("h-3 w-3 transition-transform", isOpen && "rotate-180")} />
+        <span className="hidden sm:inline">{currentLabel}</span>
+        <ChevronDown className={cn("hidden h-3 w-3 transition-transform sm:block", isOpen && "rotate-180")} />
       </button>
 
       {isOpen && (

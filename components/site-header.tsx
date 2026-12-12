@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { MobileNav } from '@/components/mobile-nav';
 import { Search } from '@/components/search';
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -77,6 +78,7 @@ export function SiteHeader({ lang = "en" }: SiteHeaderProps) {
                 </>
             )}
           </nav>
+          <MobileNav lang={lang} />
           <Search />
           <ThemeToggle />
           <LanguageSwitcher />
