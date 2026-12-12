@@ -64,6 +64,35 @@ test("购买页：课程渐变、订单明细与 /checkout 表单", () => {
   assert.equal(html.split("AI 编程实战").length - 1, 1);
 });
 
+test("购买页：透传的 GA client_id / placement 放进隐藏字段并被转义", () => {
+  const html = renderBuyPage({
+    locale: "zh",
+    courseTitle: "x",
+    planLabel: "y",
+    total: "US$1",
+    form: {
+      course: "ai-coding-workflow",
+      plan: "single",
+      gaClientId: "123456789.1700000000",
+      placement: "tutorial-zh",
+    },
+  });
+  assert.match(html, /name="ga_client_id" value="123456789\.1700000000"/);
+  assert.match(html, /name="placement" value="tutorial-zh"/);
+});
+
+test("购买页：没有透传参数时不渲染空隐藏字段", () => {
+  const html = renderBuyPage({
+    locale: "zh",
+    courseTitle: "x",
+    planLabel: "y",
+    total: "US$1",
+    form: { course: "ai-coding-workflow", plan: "single" },
+  });
+  assert.doesNotMatch(html, /name="ga_client_id"/);
+  assert.doesNotMatch(html, /name="placement"/);
+});
+
 test("购买页：未知名 accent 回退到默认渐变", () => {
   const html = renderBuyPage({
     locale: "zh",

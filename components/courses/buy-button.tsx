@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, type MouseEvent } from "react";
 import { ArrowRight, CreditCard, Mail } from "lucide-react";
 
 interface BuyButtonProps {
@@ -26,6 +26,45 @@ declare global {
   }
 }
 
+const SAFE_PLACEMENT = /^[a-z0-9_-]{1,64}$/i;
+const SAFE_GA_CLIENT_ID = /^\d+\.\d+$/;
+
+/** 从 `_ga` cookie 取 GA4 client_id（形如 123456789.1700000000） */
+function readGaClientId(): string | null {
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
+    if (!match) return null;
+    return SAFE_GA_CLIENT_ID.test(match[1]) ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 给成员站购买链接补上 GA4 透传参数：
+ *   - `ga_client_id`：webhook 回传 purchase 时用它归因到同一个 GA4 会话；
+ *   - `placement`：当前课程页 URL 上的 `utm_campaign`（来自文档 CTA），
+ *     写入 Checkout metadata，purchase 事件才能按位点拆分。
+ * 只处理 `/buy/` 站内链接，Payment Link 等外链保持原样。
+ */
+function withPurchaseTracking(href: string): string {
+  try {
+    const url = new URL(href, window.location.origin);
+    if (!url.pathname.startsWith("/buy/")) return href;
+
+    const clientId = readGaClientId();
+    if (clientId) url.searchParams.set("ga_client_id", clientId);
+
+    const placement = new URLSearchParams(window.location.search).get("utm_campaign");
+    if (placement && SAFE_PLACEMENT.test(placement)) {
+      url.searchParams.set("placement", placement);
+    }
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
 /**
  * 购买按钮。
  * 默认指向成员站 `/buy/<slug>/<plan>`（必须先 Google 登录，权益绑定登录邮箱）；
@@ -44,26 +83,38 @@ export function BuyButton({
   emphasis = false,
   newTab = false,
 }: BuyButtonProps) {
-  const track = useCallback(() => {
-    try {
-      window.gtag?.("event", "begin_checkout", {
-        currency: "USD",
-        value: priceUSD,
-        items: [
-          {
-            item_id: courseSlug,
-            item_name: courseSlug,
-            item_variant: planId,
-          },
-        ],
-        course: courseSlug,
-        plan: planId,
-        locale,
-      });
-    } catch {
-      /* analytics must never block checkout */
-    }
-  }, [courseSlug, planId, priceUSD, locale]);
+  const track = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      try {
+        window.gtag?.("event", "begin_checkout", {
+          currency: "USD",
+          value: priceUSD,
+          items: [
+            {
+              item_id: courseSlug,
+              item_name: courseSlug,
+              item_variant: planId,
+            },
+          ],
+          course: courseSlug,
+          plan: planId,
+          locale,
+        });
+      } catch {
+        /* analytics must never block checkout */
+      }
+
+      // 在默认跳转前把归因参数挂到链接上；失败也要保证用户还能去支付
+      try {
+        const anchor = event.currentTarget;
+        const next = withPurchaseTracking(anchor.href);
+        if (next !== anchor.href) anchor.href = next;
+      } catch {
+        /* best-effort */
+      }
+    },
+    [courseSlug, planId, priceUSD, locale],
+  );
 
   if (!href) {
     return (

@@ -157,6 +157,8 @@ function handleHealth(env) {
       catalog: Boolean(env.COURSE_CATALOG),
       assets: Boolean(env.ASSETS),
       dryRun: env.EMAIL_DRY_RUN === "1",
+      // 两个都配置才算启用；只报布尔，不泄露 measurement id / api secret 的值
+      ga4: Boolean(env.GA4_MEASUREMENT_ID && env.GA4_API_SECRET),
     },
   });
 }

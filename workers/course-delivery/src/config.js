@@ -44,6 +44,15 @@ export function getSettings(env = {}) {
     googleClientSecret: env.GOOGLE_CLIENT_SECRET || null,
     /** 固定回调地址；不配则用 LEARN_URL 推导（必须与 Google 控制台一致） */
     googleRedirectUri: env.GOOGLE_REDIRECT_URI || null,
+    /**
+     * GA4 Measurement Protocol（服务端 purchase 回传）。
+     * 两者都配置才发送；缺省时静默跳过，不影响交付。
+     * 都是密钥，只能走 `wrangler secret put`，不要加 NEXT_PUBLIC_ 前缀。
+     */
+    ga4MeasurementId: env.GA4_MEASUREMENT_ID || null,
+    ga4ApiSecret: env.GA4_API_SECRET || null,
+    /** 用 /debug/mp/collect 校验参数，不写入正式报表；只在本地/测试开 */
+    ga4Debug: env.GA4_DEBUG === "1",
   };
 }
 
