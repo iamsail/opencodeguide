@@ -8,6 +8,7 @@ import {
   renderErrorPage,
   renderLoginPage,
   renderUnavailablePage,
+  safeReturnUrl,
 } from "../src/pages.js";
 import { accentFor, escapeHtml } from "../src/ui.js";
 
@@ -176,4 +177,42 @@ test("账户页：pending 自动刷新有上限，unpaid 不自动刷新", () =>
 test("账户页：没有状态时不出提示条", () => {
   const html = renderAccountPage({ locale: "zh", email: "a@b.c", courses: [] });
   assert.doesNotMatch(html, /class="notice/);
+});
+
+test("登录页：带 return_to 时一键返回原课程页，并给无 Google 账号兜底", () => {
+  const html = renderLoginPage({
+    locale: "zh",
+    next: "/buy/ai-coding-workflow/single",
+    returnTo: "https://opencodeguide.com/zh/courses/ai-coding-workflow",
+  });
+  assert.match(html, /返回课程页/);
+  assert.match(html, /href="https:\/\/opencodeguide\.com\/zh\/courses\/ai-coding-workflow"/);
+  assert.match(html, /没有 Google 账号/);
+  assert.match(html, /https:\/\/opencodeguide\.com\/contact/);
+  assert.match(html, /login_view/);
+});
+
+test("确认订单页：返回链接优先用 return_to，且提交时打 Stripe 段埋点", () => {
+  const html = renderBuyPage({
+    locale: "zh",
+    courseTitle: "AI 编程实战",
+    planLabel: "单课版",
+    total: "US$79",
+    form: { course: "ai-coding-workflow", plan: "single" },
+    returnTo: "https://opencodeguide.com/zh/courses/ai-coding-workflow",
+  });
+  assert.match(html, /href="https:\/\/opencodeguide\.com\/zh\/courses\/ai-coding-workflow"/);
+  assert.match(html, /begin_stripe_checkout/);
+  assert.match(html, /data-checkout-course="ai-coding-workflow"/);
+});
+
+test("safeReturnUrl 只允许本站，挡住开放重定向", () => {
+  assert.equal(
+    safeReturnUrl("https://opencodeguide.com/zh/courses/x"),
+    "https://opencodeguide.com/zh/courses/x",
+  );
+  assert.equal(safeReturnUrl("https://evil.example.com/steal"), null);
+  assert.equal(safeReturnUrl("javascript:alert(1)"), null);
+  assert.equal(safeReturnUrl("/zh/courses/x"), null);
+  assert.equal(safeReturnUrl("https://opencodeguide.com.evil.com/x"), null);
 });
