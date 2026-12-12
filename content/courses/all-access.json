@@ -21,14 +21,14 @@
       },
       "features": {
         "zh": [
-          "4 门课程全部内容（110 节课，永久观看）",
+          "4 门课程全部内容（123 节课，永久观看）",
           "全部模板仓库与资料包",
           "1 年内新增课程与更新免费",
           "课程社群（1 年）",
           "7 天无理由退款"
         ],
         "en": [
-          "All four courses (110 lessons, lifetime access)",
+          "All four courses (123 lessons, lifetime access)",
           "Every template repo and resource pack",
           "New courses and updates free for one year",
           "Community access for one year",
@@ -61,7 +61,7 @@
       ],
       "modules": [
         {
-          "title": "包含课程 1 · AI 编程实战（24 节）",
+          "title": "包含课程 1 · AI 编程实战（27 节）",
           "summary": "规则工程、子智能体、MCP 与真实项目交付。",
           "lessons": [
             "环境与心智模型",
@@ -73,7 +73,7 @@
           ]
         },
         {
-          "title": "包含课程 2 · 独立开发者出海（30 节）",
+          "title": "包含课程 2 · 独立开发者出海（33 节）",
           "summary": "从选题验证到 Stripe 收款与首批用户。",
           "lessons": [
             "选题与需求验证",
@@ -86,7 +86,7 @@
           ]
         },
         {
-          "title": "包含课程 3 · 跨境电商独立站（32 节，2027-01 上线）",
+          "title": "包含课程 3 · 跨境电商独立站（36 节，2027-01 上线）",
           "summary": "建站、支付风控、物流、税务合规与 AI 素材。",
           "lessons": [
             "选品与市场",
@@ -100,7 +100,7 @@
           ]
         },
         {
-          "title": "包含课程 4 · 出海网站 SEO（24 节）",
+          "title": "包含课程 4 · 出海网站 SEO（27 节）",
           "summary": "多语言架构、技术 SEO、内容流水线与度量。",
           "lessons": [
             "出海 SEO 判断",
@@ -128,7 +128,7 @@
       ],
       "seo": {
         "title": "全站通：AI 编程 + 独立开发 + 跨境电商 + 出海 SEO",
-        "description": "四门出海实战课打包：AI 编程工作流、独立开发者 SaaS 上线、跨境电商独立站、多语言 SEO 增长，110 节课覆盖从写代码到收款的完整路径。"
+        "description": "四门出海实战课打包：AI 编程工作流、独立开发者 SaaS 上线、跨境电商独立站、多语言 SEO 增长，123 节课覆盖从写代码到收款的完整路径。"
       },
       "instructor": {
         "name": "OpenCode Guide 课程组",
@@ -160,7 +160,7 @@
       ],
       "modules": [
         {
-          "title": "Included · AI Coding in Practice (24 lessons)",
+          "title": "Included · AI Coding in Practice (27 lessons)",
           "summary": "Rules, subagents, MCP and shipping real projects.",
           "lessons": [
             "Setup and mental model",
@@ -172,7 +172,7 @@
           ]
         },
         {
-          "title": "Included · Indie SaaS Launch (30 lessons)",
+          "title": "Included · Indie SaaS Launch (33 lessons)",
           "summary": "Validation through Stripe and first customers.",
           "lessons": [
             "Idea and validation",
@@ -185,7 +185,7 @@
           ]
         },
         {
-          "title": "Included · Cross-border Commerce (32 lessons, launching Jan 2027)",
+          "title": "Included · Cross-border Commerce (36 lessons, launching Jan 2027)",
           "summary": "Storefronts, payments, risk, logistics, tax compliance, AI creative.",
           "lessons": [
             "Product and market",
@@ -199,7 +199,7 @@
           ]
         },
         {
-          "title": "Included · Global Site SEO (24 lessons)",
+          "title": "Included · Global Site SEO (27 lessons)",
           "summary": "Multilingual architecture, technical SEO, content pipeline, measurement.",
           "lessons": [
             "SEO fit",
@@ -227,7 +227,7 @@
       ],
       "seo": {
         "title": "All-Access: AI Coding, Indie SaaS, Cross-border Commerce and Global SEO",
-        "description": "Four practical courses bundled: AI coding workflows, indie SaaS launch, cross-border storefronts and multilingual SEO. 110 lessons from first line of code to first payment."
+        "description": "Four practical courses bundled: AI coding workflows, indie SaaS launch, cross-border storefronts and multilingual SEO. 123 lessons from first line of code to first payment."
       },
       "instructor": {
         "name": "OpenCode Guide Course Team",

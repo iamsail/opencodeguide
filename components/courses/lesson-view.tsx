@@ -44,8 +44,14 @@ export function LessonView({
   const components = useMDXComponents({});
   const moduleTitle =
     curriculum.find((module) => module.index === lesson.module)?.title ?? `模块 ${lesson.module}`;
-  const totalReady = curriculum.reduce((sum, module) => sum + module.ready, 0);
   const totalLessons = curriculum.reduce((sum, module) => sum + module.total, 0);
+  const freeLessonCount = curriculum.reduce(
+    (sum, module) => sum + module.lessons.filter((item) => item.free).length,
+    0,
+  );
+  const totalSlugged = curriculum
+    .flatMap((module) => module.lessons)
+    .filter((item) => item.slug).length;
   const position =
     curriculum
       .flatMap((module) => module.lessons)
@@ -63,7 +69,7 @@ export function LessonView({
           paid: "付费内容",
           previous: "上一节",
           next: "下一节",
-          progress: "已完成正文",
+          curriculumMeta: "共 {total} 节 · 免费试听 {free} 节",
           buying: "查看购买方式",
           notReady: "正文制作中",
         }
@@ -76,7 +82,7 @@ export function LessonView({
           paid: "Paid lesson",
           previous: "Previous",
           next: "Next",
-          progress: "lessons written",
+          curriculumMeta: "{total} lessons · {free} free previews",
           buying: "See purchase options",
           notReady: "In production",
         };
@@ -119,7 +125,9 @@ export function LessonView({
               {copy.curriculum}
             </div>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              {copy.progress} {totalReady}/{totalLessons}
+              {copy.curriculumMeta
+                .replace("{total}", String(totalLessons))
+                .replace("{free}", String(freeLessonCount))}
             </p>
             <nav className="mt-4 space-y-4">
               {curriculum.map((module) => (
@@ -193,7 +201,7 @@ export function LessonView({
               </span>
               {position > 0 && (
                 <span className="text-gray-400 dark:text-gray-500">
-                  {position}/{totalReady}
+                  {position}/{totalSlugged}
                 </span>
               )}
             </div>

@@ -13,6 +13,7 @@ import {
   Layers,
   Lock,
   LogIn,
+  PlayCircle,
   RefreshCcw,
   ShieldCheck,
   Sparkles,
@@ -29,20 +30,95 @@ import {
   getBundle,
   getCheckoutUrl,
   getCourseContent,
+  getTrackCourses,
   type Course,
   type CoursePlan,
   type Locale,
 } from "@/lib/courses";
 import { getCourseCopy, fillTemplate } from "@/lib/course-copy";
-import type { CurriculumModule } from "@/lib/course-lessons";
+import { getReadableLessons, type CurriculumModule } from "@/lib/course-lessons";
 import { CourseIcon, StatusPill, accentClass } from "@/components/courses/course-visuals";
 import { BuyButton } from "@/components/courses/buy-button";
+import { MobileBuyBar } from "@/components/courses/mobile-buy-bar";
 import { WaitlistForm } from "@/components/courses/waitlist-form";
 import { CourseJsonLd } from "@/components/courses/course-jsonld";
 
 
 function planLabel(plan: CoursePlan, locale: Locale) {
   return PLAN_LABELS[plan.id]?.[locale] ?? plan.id;
+}
+
+/**
+ * Pro / Single 同一维度对比（L1-d）：
+ * 基础档的每条权益只出现一次；高档多出的权益单独成行，低档显式标「—」，
+ * 避免同一权益在两档重复出现却看不出差异。
+ */
+function PlanComparison({
+  plans,
+  locale,
+  copy,
+}: {
+  plans: { plan: CoursePlan }[];
+  locale: Locale;
+  copy: { compareTitle: string; comparePrice: string; compareEmpty: string };
+}) {
+  const columns = plans.map((item) => item.plan);
+  const baseFeatures = columns[0]?.features[locale] ?? [];
+  const extraFeatures = columns.slice(1).flatMap((plan, index) =>
+    plan.features[locale]
+      .filter((feature) => !/包含|everything in/i.test(feature))
+      .map((feature) => ({ feature, column: index + 1 })),
+  );
+  const rows = [
+    ...baseFeatures.map((feature) => ({
+      feature,
+      values: columns.map(() => true),
+    })),
+    ...extraFeatures.map(({ feature, column }) => ({
+      feature,
+      values: columns.map((_, index) => index === column),
+    })),
+  ];
+
+  return (
+    <div className="rounded-xl border border-gray-200 p-4 dark:border-gray-800">
+      <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{copy.compareTitle}</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[320px] border-collapse text-left text-xs">
+          <thead>
+            <tr>
+              <th className="pb-2 pr-2 font-medium text-gray-400">{copy.comparePrice}</th>
+              {columns.map((plan) => (
+                <th key={plan.id} className="pb-2 pl-2 font-semibold text-gray-900 dark:text-gray-100">
+                  {planLabel(plan, locale)}
+                  <span className="mt-0.5 block font-normal text-gray-500 dark:text-gray-400">
+                    {formatUSD(plan.priceUSD)}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.feature} className="border-t border-gray-100 dark:border-gray-800">
+                <td className="py-1.5 pr-2 leading-relaxed text-gray-600 dark:text-gray-300">
+                  {row.feature}
+                </td>
+                {row.values.map((value, index) => (
+                  <td
+                    key={`${row.feature}-${index}`}
+                    className="py-1.5 pl-2 font-medium text-gray-700 dark:text-gray-200"
+                  >
+                    {value ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : copy.compareEmpty}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 }
 
 export function CourseDetail({
@@ -58,7 +134,7 @@ export function CourseDetail({
   const content = getCourseContent(course, locale);
   // 有正文时以 MDX 为准（可点进阅读页），否则退回 JSON 大纲（仅展示标题）
   const hasLessons = Boolean(curriculum?.some((module) => module.ready > 0));
-  const modules =
+  const modules: CurriculumModule[] =
     curriculum && curriculum.length > 0
       ? curriculum
       : content.modules.map((module, index) => ({
@@ -74,7 +150,6 @@ export function CourseDetail({
           ready: 0,
           total: module.lessons.length,
         }));
-  const readyLessons = modules.reduce((sum, module) => sum + module.ready, 0);
   const totalLessons = modules.reduce((sum, module) => sum + module.total, 0);
   const track = TRACKS[course.track];
   const status = STATUS_LABELS[course.status];
@@ -93,6 +168,54 @@ export function CourseDetail({
       ? { href: "#waitlist", label: copy.detail.notifyMe }
       : { href: "/contact", label: copy.detail.contactUs };
   const guarantee = content.guarantee ?? copy.detail.guaranteeFallback;
+
+  // 完成度口径（L1-a）：对外只说「共 N 节 · 免费试听 X 节」，不再暴露 ready/total。
+  // bundle 的课时清单来自各单课 manifest，页面用 lessonCount 作为权威总节数。
+  // EN 详情页没有英文正文/课时页，统计与试听入口回退到 zh 正文，避免出现「0 节试听」。
+  const displayTotalLessons = hasLessons ? totalLessons : course.lessonCount;
+  const zhFreeLessons = getReadableLessons(course.slug, "zh").filter((lesson) => lesson.free);
+  const localeFreeLessons = getReadableLessons(course.slug, locale).filter(
+    (lesson) => lesson.free,
+  );
+  const freeLessonCount = isBundle
+    ? getTrackCourses().reduce(
+        (sum, trackCourse) =>
+          sum + getReadableLessons(trackCourse.slug, "zh").filter((lesson) => lesson.free).length,
+        0,
+      )
+    : localeFreeLessons.length > 0
+      ? localeFreeLessons.length
+      : zhFreeLessons.length;
+  const ownTrialLesson = modules.flatMap((module) => module.lessons).find(
+    (lesson) => lesson.slug && lesson.free,
+  );
+  const fallbackTrialLesson = (isBundle ? undefined : localeFreeLessons[0]) ?? zhFreeLessons[0];
+  const bundleTrial =
+    !ownTrialLesson && isBundle
+      ? getTrackCourses()
+          .map((trackCourse) => ({
+            trackCourse,
+            lesson:
+              getReadableLessons(trackCourse.slug, locale).find((item) => item.free) ??
+              getReadableLessons(trackCourse.slug, "zh").find((item) => item.free),
+          }))
+          .find((item) => item.lesson) ?? null
+      : null;
+  const trialHref = ownTrialLesson
+    ? `${localeBase}/${course.slug}/${ownTrialLesson.slug}`
+    : bundleTrial?.lesson
+      ? `/zh/courses/${bundleTrial.trackCourse.slug}/${bundleTrial.lesson.slug}`
+      : fallbackTrialLesson
+        ? `/zh/courses/${course.slug}/${fallbackTrialLesson.slug}`
+        : null;
+  const primary = plans.find((item) => item.plan.id === "single") ?? plans[0];
+  const multiplePlans = course.plans.length > 1;
+  const buyLabel =
+    course.status === "preorder"
+      ? copy.detail.preorderNow
+      : CHECKOUT_REQUIRES_LOGIN
+        ? copy.detail.heroBuy
+        : copy.detail.buyNow;
 
   return (
     <>
@@ -158,10 +281,29 @@ export function CourseDetail({
           <div className="mt-8 max-w-3xl border-l-2 border-gray-900 pl-4 text-base leading-relaxed text-gray-700 dark:border-gray-100 dark:text-gray-300">
             {content.tagline}
           </div>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="#pricing"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gray-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-gray-700 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200"
+            >
+              <CreditCard className="h-4 w-4" />
+              {buyLabel}
+            </Link>
+            {trialHref && (
+              <a
+                href={trialHref}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-gray-900 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+              >
+                <PlayCircle className="h-4 w-4" />
+                {copy.detail.freeTrial}
+              </a>
+            )}
+          </div>
         </header>
 
         {/* Body */}
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-20 md:px-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-28 md:px-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:pb-20">
           <div className="min-w-0 space-y-14">
             {/* Audience */}
             <section>
@@ -208,11 +350,10 @@ export function CourseDetail({
                   {copy.detail.curriculumTitle}
                 </h2>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  {hasLessons
-                    ? locale === "zh"
-                      ? `文章版 · 已上线 ${readyLessons}/${totalLessons} 节`
-                      : `Article edition · ${readyLessons}/${totalLessons} lessons live`
-                    : fillTemplate(copy.detail.curriculumLead, { lessonCount: course.lessonCount })}
+                  {fillTemplate(copy.detail.lessonsSummary, {
+                    total: displayTotalLessons,
+                    free: freeLessonCount,
+                  })}
                 </span>
               </div>
 
@@ -237,12 +378,11 @@ export function CourseDetail({
                           </span>
                         )}
                       </span>
-                      <span className="shrink-0 text-xs text-gray-400">
-                        {hasLessons && module.ready < module.total
-                          ? `${module.ready}/${module.total}`
-                          : module.lessons.length}{" "}
-                        {locale === "zh" ? "节" : "lessons"}
-                      </span>
+                      {hasLessons && (
+                        <span className="shrink-0 text-xs text-gray-400">
+                          {module.lessons.length} {locale === "zh" ? "节" : "lessons"}
+                        </span>
+                      )}
                       <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-open:rotate-90" />
                     </summary>
                     <ul className="space-y-2 border-t border-gray-100 bg-gray-50/60 px-5 py-4 dark:border-gray-800 dark:bg-gray-900/40">
@@ -373,7 +513,7 @@ export function CourseDetail({
               <div className={`bg-gradient-to-br px-5 py-4 text-white ${accentClass(course.accent)}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-widest text-white/80">
-                    {copy.detail.pricingTitle}
+                    {multiplePlans ? copy.detail.pricingTitle : copy.detail.singlePlanTitle}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-white/80">
                     <Lock className="h-3 w-3" />
@@ -382,20 +522,50 @@ export function CourseDetail({
                 </div>
                 <div className="mt-1 text-sm text-white/90">
                   {formatUSD(Math.min(...course.plans.map((plan) => plan.priceUSD)))}
-                  {locale === "zh" ? " 起" : "+"}
+                  {multiplePlans ? (locale === "zh" ? " 起" : "+") : ""}
                 </div>
               </div>
 
               <div className="space-y-4 p-5">
                 <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                  {copy.detail.pricingLead}
+                  {multiplePlans ? copy.detail.pricingLead : copy.detail.singlePlanLead}
                 </p>
 
+                {trialHref && (
+                  <a
+                    href={trialHref}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-gray-900 px-4 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                  >
+                    <PlayCircle className="h-4 w-4" />
+                    {copy.detail.freeTrial}
+                  </a>
+                )}
+
+                <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-300">
+                  {copy.detail.sellingPoints.map((point) => (
+                    <li key={point} className="flex items-center gap-1.5">
+                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+
                 {CHECKOUT_REQUIRES_LOGIN && (
-                  <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-                    <LogIn className="mt-0.5 h-3 w-3 shrink-0" />
-                    {copy.detail.loginNote}
-                  </p>
+                  <div className="space-y-1">
+                    <p className="flex items-start gap-1.5 text-xs font-medium leading-relaxed text-gray-700 dark:text-gray-200">
+                      <LogIn className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      {copy.detail.loginNote}
+                    </p>
+                    <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-200">
+                      {copy.detail.loginOnlyFallback}{" "}
+                      <Link
+                        href="/contact"
+                        className="font-semibold text-gray-900 underline underline-offset-2 dark:text-gray-100"
+                      >
+                        {copy.detail.loginOnlyFallbackLink}
+                      </Link>
+                    </p>
+                  </div>
                 )}
 
                 {plans.map(({ plan, checkout }) => (
@@ -427,26 +597,24 @@ export function CourseDetail({
                       )}
                     </div>
 
-                    <ul className="mt-3 space-y-1.5">
-                      {plan.features[locale].map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex gap-2 text-xs leading-relaxed text-gray-600 dark:text-gray-300"
-                        >
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
+                    {!multiplePlans && (
+                      <ul className="mt-3 space-y-1.5">
+                        {plan.features[locale].map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex gap-2 text-xs leading-relaxed text-gray-600 dark:text-gray-300"
+                          >
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <div className="mt-4">
                       <BuyButton
                         href={checkout.url}
-                        label={
-                          course.status === "preorder"
-                            ? copy.detail.preorderNow
-                            : copy.detail.buyNow
-                        }
+                        label={buyLabel}
                         courseSlug={course.slug}
                         planId={plan.id}
                         priceUSD={plan.priceUSD}
@@ -456,9 +624,18 @@ export function CourseDetail({
                         emphasis={plan.id === "pro" || course.plans.length === 1}
                         newTab={!checkout.requiresLogin}
                       />
+                      {CHECKOUT_REQUIRES_LOGIN && checkout.url && (
+                        <p className="mt-2 text-xs font-medium leading-relaxed text-gray-700 dark:text-gray-200">
+                          {copy.detail.loginNoteShort}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
+
+                {multiplePlans && (
+                  <PlanComparison plans={plans} locale={locale} copy={copy.detail} />
+                )}
 
                 <div className="space-y-2 rounded-xl bg-gray-50 p-3.5 text-xs leading-relaxed text-gray-600 dark:bg-gray-900 dark:text-gray-400">
                   <p className="flex items-start gap-2">
@@ -469,6 +646,16 @@ export function CourseDetail({
                     <CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {copy.detail.paymentNote}
                   </p>
+                  <p className="flex items-start gap-2">
+                    <LogIn className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    {copy.detail.instantDelivery}
+                  </p>
+                  {locale === "en" && copy.detail.enPriceNote && (
+                    <p className="flex items-start gap-2">
+                      <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      {copy.detail.enPriceNote}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -501,6 +688,25 @@ export function CourseDetail({
             )}
           </aside>
         </div>
+
+        {/* 375–1023px 首屏固定购买栏（L1-b） */}
+        {primary && (
+          <MobileBuyBar
+            locale={locale}
+            courseSlug={course.slug}
+            planId={primary.plan.id}
+            priceUSD={primary.plan.priceUSD}
+            priceLabel={formatUSD(primary.plan.priceUSD)}
+            priceSuffix={multiplePlans ? (locale === "zh" ? " 起" : "+") : undefined}
+            buyLabel={buyLabel}
+            href={primary.checkout.url}
+            fallbackHref={fallback.href}
+            fallbackLabel={fallback.label}
+            newTab={!primary.checkout.requiresLogin}
+            trialHref={trialHref}
+            trialLabel={copy.detail.freeTrial}
+          />
+        )}
 
         {/* Footer CTA */}
         <section className="border-t border-gray-200 bg-gray-50 py-14 dark:border-gray-800 dark:bg-gray-900">

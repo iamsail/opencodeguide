@@ -16,6 +16,9 @@ const STRINGS = {
     googleButton: "使用 Google 账号继续",
     loginHint: "我们只读取你的邮箱和昵称，不会访问 Gmail、Drive 或任何其它数据。",
     loginCardFoot: "7 天内可无理由退款 · 支持支付宝 / 微信 / 银行卡",
+    loginBack: "返回课程页",
+    loginNoGoogle: "目前仅支持 Google 登录。没有 Google 账号？",
+    contactUs: "联系我们",
     buyTitle: "确认订单",
     buyHeading: "确认订单",
     buyLead: "支付宝/微信或银行卡都在 Stripe 页面完成，我们不接触你的卡号。",
@@ -73,6 +76,9 @@ const STRINGS = {
     googleButton: "Continue with Google",
     loginHint: "We only read your email and display name — no access to Gmail, Drive or anything else.",
     loginCardFoot: "7-day refund window · Card, Alipay and WeChat Pay",
+    loginBack: "Back to course",
+    loginNoGoogle: "Google is the only sign-in option. No Google account?",
+    contactUs: "Contact us",
     buyTitle: "Confirm order",
     buyHeading: "Confirm order",
     buyLead: "Card, Alipay and WeChat Pay are handled on Stripe's page. We never see your card details.",
@@ -149,13 +155,58 @@ function coursesHome(locale) {
   return `${SITE}/${normalizeLocale(locale) === "en" ? "en" : "zh"}/courses`;
 }
 
+/**
+ * 只接受公开站（或本地开发）的 https 回跳地址，避免开放重定向。
+ * 公开站在购买链接里带上 `return_to=<课程详情页>`。
+ */
+export function safeReturnUrl(value) {
+  if (typeof value !== "string" || !value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    const host = url.hostname;
+    const allowed =
+      host === "opencodeguide.com" ||
+      host.endsWith(".opencodeguide.com") ||
+      host === "localhost" ||
+      host === "127.0.0.1";
+    return allowed ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 从 return_to 的课程详情页路径里取出 slug，仅用于埋点占位。 */
+function courseSlugFromReturn(returnTo) {
+  const match = /\/(?:zh|en)\/courses\/([a-z0-9-]+)/.exec(returnTo || "");
+  return match ? match[1] : "";
+}
+
+/**
+ * 结账链路三段埋点占位（与 L3 purchase 事件对齐，L3 未就绪前先打 console/GA4）：
+ *   1. 公开站 Buy 点击 → `begin_checkout`（components/courses/buy-button.tsx）
+ *   2. 成员站登录页 → `login_view`（本文件）
+ *   3. 前往 Stripe → `begin_stripe_checkout`（确认订单页表单提交）
+ * 事件名固定，后续接 GA4 时无需改页面语义。
+ */
+function trackingScript(step, detail) {
+  return `<script>(function(){try{var d=${JSON.stringify(detail)};console.info("[track] ${step}",d);if(window.gtag){window.gtag("event","${step}",d);}}catch(e){}})();</script>`;
+}
+
 /* ------------------------------------------------------------------ */
 /* 登录                                                                */
 /* ------------------------------------------------------------------ */
 
-export function renderLoginPage({ locale = "zh", next = "/account", error = null } = {}) {
+export function renderLoginPage({
+  locale = "zh",
+  next = "/account",
+  error = null,
+  returnTo = null,
+} = {}) {
   const t = strings(locale);
   const href = `/auth/google?next=${encodeURIComponent(next)}`;
+  const back = safeReturnUrl(returnTo);
+  const courseSlug = courseSlugFromReturn(back);
   const body = `
     <div class="card">
       <div class="card-body">
@@ -164,9 +215,12 @@ export function renderLoginPage({ locale = "zh", next = "/account", error = null
         ${error ? `<div class="alert">${ICONS.alert}<span>${escapeHtml(error)}</span></div>` : ""}
         <a class="btn btn-primary" href="${escapeHtml(href)}">${googleMark(18)}<span>${escapeHtml(t.googleButton)}</span></a>
         <p class="muted" style="margin:14px 0 0">${escapeHtml(t.loginHint)}</p>
+        <p style="margin:14px 0 0;font-size:13px;color:var(--fg)">${escapeHtml(t.loginNoGoogle)} <a class="course-link" href="${SITE}/contact">${escapeHtml(t.contactUs)} →</a></p>
       </div>
       <div class="card-foot">${escapeHtml(t.loginCardFoot)}</div>
-    </div>`;
+    </div>
+    ${back ? `<p style="margin-top:18px"><a class="btn btn-ghost" href="${escapeHtml(back)}">← ${escapeHtml(t.loginBack)}</a></p>` : ""}
+    ${trackingScript("login_view", { course: courseSlug, step: "login" })}`;
   return shell({ locale, title: t.loginTitle, body, narrow: true });
 }
 
@@ -181,8 +235,12 @@ export function renderBuyPage({
   total,
   form = {},
   accent = null,
+  returnTo = null,
 } = {}) {
   const t = strings(locale);
+  const back = safeReturnUrl(returnTo) || coursesHome(locale);
+  const trackCourse = String(form.course ?? "").replace(/[^a-z0-9-]/gi, "");
+  const trackPlan = String(form.plan ?? "").replace(/[^a-z0-9-]/gi, "");
   const body = `
     <div class="page-head">
       <h1>${escapeHtml(t.buyHeading)}</h1>
@@ -202,13 +260,13 @@ export function renderBuyPage({
           </dl>
         </div>
         <div class="card-foot">
-          <a class="course-link" href="${escapeHtml(coursesHome(locale))}">${escapeHtml(t.buyBack)} →</a>
+          <a class="course-link" href="${escapeHtml(back)}">${escapeHtml(t.buyBack)} →</a>
         </div>
       </div>
       <aside class="buy-aside">
         <div class="card">
           <div class="card-body">
-            <form method="post" action="/checkout">
+            <form method="post" action="/checkout" data-checkout-course="${escapeHtml(trackCourse)}" data-checkout-plan="${escapeHtml(trackPlan)}">
               <input type="hidden" name="course" value="${escapeHtml(form.course ?? "")}">
               <input type="hidden" name="plan" value="${escapeHtml(form.plan ?? "")}">
               <div class="buy-actions">
@@ -223,7 +281,8 @@ export function renderBuyPage({
           </div>
         </div>
       </aside>
-    </div>`;
+    </div>
+    <script>(function(){try{var f=document.querySelector('form[action="/checkout"]');if(!f)return;f.addEventListener("submit",function(){var d={course:f.getAttribute("data-checkout-course")||"",plan:f.getAttribute("data-checkout-plan")||"",step:"stripe"};console.info("[track] begin_stripe_checkout",d);if(window.gtag){window.gtag("event","begin_stripe_checkout",d);}});}catch(e){}})();</script>`;
   return shell({ locale, title: t.buyTitle, body });
 }
 

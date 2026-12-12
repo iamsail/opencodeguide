@@ -177,7 +177,21 @@ npm run dev
 - 新增位点：改 MDX → 在 `scripts/courses/assert-course-ctas.mjs` 的 `REQUIRED` 里加一行 → 在本文件表格里登记 → 跑 `npm run courses:cta`。
 - 课程正文仍在私有仓；公开仓只保留免费试听节。CTA 不改变付费墙，`npm run build` 末尾的 `assert-no-gated-content` 仍然是最后一道闸门。
 
-## 五、下一步（不在本轮）
+## 五、购买链路三段事件（DEE-52 / L1-c）
+
+购买从公开站跨到成员站（`learn.opencodeguide.com`），因此需要三段事件才能定位流失点：
+
+| 顺序 | 事件 | 触发位置 | 关键参数 |
+| :--- | :--- | :--- | :--- |
+| 1 | `begin_checkout` | 公开站详情页 / 移动底栏 Buy 点击 | `course`、`plan`、`value`、`locale` |
+| 2 | `login_view` | 成员站登录页渲染 | `course`、`step=login` |
+| 3 | `begin_stripe_checkout` | 确认订单页提交 /checkout | `course`、`plan`、`step=stripe` |
+
+- L3 的 `purchase` 埋点就绪前，2/3 段先以 `console.info("[track] …")` + `window.gtag`（若成员站已加载 GA4）占位，事件名固定，后续接 L3 不改页面语义。
+- 公开站购买链接带 `return_to=<课程详情页>`，成员站登录页与确认订单页都渲染「返回课程页」，避免跨域后无路可退。
+- `safeReturnUrl` 只接受 `opencodeguide.com` / `*.opencodeguide.com` / 本地开发地址，防止开放重定向。
+
+## 六、下一步（不在本轮）
 
 1. **英文免费试听**：英文文档 CTA 目前只能落到英文课程目录。要提升英文转化，需要给 `ai-coding-workflow` 的第一节做英文版，并补 `/en/courses/[slug]/[lesson]` 路由。
 2. **课程页 → 文档**：本轮只做了文档 → 课程；课程详情页仍可补「相关文档」。

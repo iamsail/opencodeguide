@@ -41,21 +41,30 @@ function originFor(env, request) {
 const BUY_PATH = /^\/buy\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
 export async function handleBuyPage(request, env = {}) {
-  const match = BUY_PATH.exec(new URL(request.url).pathname);
+  const url = new URL(request.url);
+  const match = BUY_PATH.exec(url.pathname);
   if (!match) return null;
 
   const [, slug, plan] = match;
   const locale = resolveLocale(request);
+  const returnTo = url.searchParams.get("return_to");
   const session = await verifySession({
     token: readSessionToken(request),
     secret: env.SESSION_SECRET,
   });
 
   if (!session.valid) {
+    // 保留 return_to：登录后回到 /buy 时仍能「返回原课程页」
+    const nextPath = returnTo
+      ? `${url.pathname}?return_to=${encodeURIComponent(returnTo)}`
+      : url.pathname;
+    const location = returnTo
+      ? `/login?next=${encodeURIComponent(nextPath)}&return_to=${encodeURIComponent(returnTo)}`
+      : `/login?next=${encodeURIComponent(url.pathname)}`;
     return new Response(null, {
       status: 302,
       headers: {
-        location: `/login?next=${encodeURIComponent(new URL(request.url).pathname)}`,
+        location,
         "cache-control": "no-store",
       },
     });
@@ -75,6 +84,7 @@ export async function handleBuyPage(request, env = {}) {
       total: formatPrice(entry, locale),
       accent: entry.accent ?? null,
       form: { course: slug, plan },
+      returnTo,
     }),
   );
 }

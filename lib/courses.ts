@@ -213,6 +213,8 @@ function learnBuyUrl(slug: string, planId: string, locale: Locale): string {
   target.searchParams.set("utm_medium", "course_page");
   target.searchParams.set("utm_campaign", slug);
   target.searchParams.set("utm_content", `${locale}_${planId}`);
+  // L1-c：登录页 / 购买页都提供「返回原课程页」，不让用户从结账链路里迷路。
+  target.searchParams.set("return_to", `${SITE_URL}/${locale}/courses/${slug}`);
   return target.toString();
 }
 
