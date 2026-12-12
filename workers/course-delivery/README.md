@@ -67,6 +67,9 @@ npx wrangler deploy
 | `SITE_URL` / `BRAND_NAME` | 可选 | 邮件页脚 |
 | `DEFAULT_WATCH_URL` / `DEFAULT_REPO_URL` / `DEFAULT_COMMUNITY_URL` | 可选 | 全局兜底交付链接 |
 | `EMAIL_DRY_RUN` | 可选 | `1` 时只打日志不发信，用于本地联调 |
+| `GA4_MEASUREMENT_ID` | 可选 | GA4 媒体流的 `G-…`；与 `GA4_API_SECRET` 同时配置才回传 `purchase` |
+| `GA4_API_SECRET` | 可选 | GA4 Measurement Protocol API secret（按密钥对待） |
+| `GA4_DEBUG` | 可选 | `1` 时用 `/debug/mp/collect` 校验参数，不写入正式报表；只在本地/测试开 |
 
 ### COURSE_DELIVERY 写法
 
@@ -87,6 +90,43 @@ npx wrangler deploy
 ```
 
 只强制要求 `watch`（观看入口）；`repo` / `community` 没有时邮件里不会出现空行。
+
+### GA4 purchase 回传（Measurement Protocol）
+
+Stripe webhook 确认付款、D1 落单成功后，Worker 通过 GA4 Measurement Protocol 回传一条
+`purchase` 事件。**D1 `orders` 是唯一订单口径**：GA4 只用于归因/看板，对账永远以 D1 为准。
+
+参数命名与站点 `course_cta_click` 注册的 4 个自定义维度保持一致：
+
+| 参数 | 来源 | 说明 |
+| :--- | :--- | :--- |
+| `course` | `client_reference_id` / metadata | 课程 slug |
+| `locale` | Checkout Session | `zh` / `en` |
+| `placement` | 下单链路透传的 `placement` | 缺失时记为 `course_page` |
+| `cta` | 下单链路透传的 `cta` | 缺失时记为 `course` |
+| `transaction_id` | D1 `orders.id` | GA4 按它去重，重复 webhook 不会重复计数 |
+| `value` / `currency` | `amount_total` / `currency` | 金额（元，不是分）与币种 |
+| `client_reference_id` | Stripe Session | `slug:plan`，可与 Stripe 付款记录交叉核对 |
+
+`client_id` 优先用公开站透传的 GA client id（`BuyButton` 从 `_ga` cookie 读取并挂到
+`/buy/...` 链接上），缺失时退回 Stripe session id（每单唯一）。
+**`GA4_MEASUREMENT_ID` 必须与公开站的 `NEXT_PUBLIC_GA_ID` 指向同一个媒体流**，
+否则 client_id 对不上，只能看到孤立的 purchase，无法归因到原会话。
+GA4 未配置、网络超时、HTTP 失败都只记日志，**不会阻塞交付，也不会让 Stripe 重试**。
+
+**测试方法（不产生真实扣款）**：
+
+1. 用 Stripe 测试模式密钥（`sk_test_…`）+ 测试 webhook secret 起本地 Worker；
+2. 按「本地联调」一节用 `signPayload` 构造一个 `checkout.session.completed` 测试事件，
+   `amount_total: 7900`、`client_reference_id: "ai-coding-workflow:single"`；
+3. 本地 `.dev.vars` 配测试媒体流的 `GA4_MEASUREMENT_ID` / `GA4_API_SECRET`，并设 `GA4_DEBUG=1`；
+4. `curl` 把事件打到 `http://127.0.0.1:8787/stripe/webhook`，观察 Worker 日志；
+   GA4 后台 → Realtime 应能看到 `purchase`；`GA4_DEBUG=1` 时日志还会打印
+   debug 端点的 `validationMessages`（只校验，不写正式报表）；
+5. 同时用 `npx wrangler d1 execute course-delivery --local --command "select id, course_slug, amount_cents, currency from orders"` 核对 D1 订单，二者数量应一致。
+
+> 线上验收：Deploy 后（需单独审批）用一笔测试单触发，GA4 Realtime 出现 `purchase`，
+> 且 `transaction_id` 能在 D1 `orders` 里查到同一条记录。
 
 **交付主入口是成员站，不是邮件**（TASK111，2026-11-24）：权益写进 `entitlements` 之后，
 买家登录 `/account` 就能看到课程正文与 `repo` / `community` 链接。因此：

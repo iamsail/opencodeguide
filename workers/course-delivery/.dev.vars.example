@@ -28,3 +28,11 @@ EMAIL_DRY_RUN=1
 # STRIPE_SECRET_KEY=sk_test_xxx
 # STRIPE_WEBHOOK_SECRET=whsec_xxx
 # RESEND_API_KEY=re_xxx
+
+# GA4 服务端 purchase 回传（Stripe webhook 成功后走 Measurement Protocol）。
+# 用测试媒体流：GA4 管理 → 数据流 → 选中测试流 → Measurement ID（G-…），
+# API secret 在「Measurement Protocol API secrets」里创建。
+# 本地联调用 GA4_DEBUG=1 打 /debug/mp/collect，能看到参数校验结果但不进正式报表。
+# GA4_MEASUREMENT_ID=G-XXXXXXXXXX
+# GA4_API_SECRET=xxxxx
+# GA4_DEBUG=1

@@ -5,12 +5,18 @@ import { processEvent } from "../src/handlers.js";
 import { createStore } from "../src/store.js";
 import { checkoutEvent, createFakeD1, createFakeMailer, createTestEnv, refundEvent } from "./fakes.js";
 
-function setup({ envOverrides = {}, mailerOptions } = {}) {
+function setup({ envOverrides = {}, mailerOptions, analytics } = {}) {
   const db = createFakeD1();
   const store = createStore(db);
   const mailer = createFakeMailer(mailerOptions);
   const env = createTestEnv({ db, overrides: envOverrides });
-  return { db, store, mailer, env, deps: { store, mailer, env } };
+  return {
+    db,
+    store,
+    mailer,
+    env,
+    deps: { store, mailer, env, ...(analytics ? { analytics } : {}) },
+  };
 }
 
 test("付款成功：落单并发送含观看链接的开通邮件", async () => {
@@ -206,6 +212,91 @@ test("未知事件类型安全忽略", async () => {
   const { deps } = setup();
   const result = await processEvent({ id: "evt_x", type: "customer.created" }, deps);
   assert.equal(result.outcome, "ignored");
+});
+
+/* ------------------------------------------------------------------ */
+/* L3 埋点：Stripe 成功后回传 GA4 purchase                             */
+/* ------------------------------------------------------------------ */
+
+test("付款成功：回传 purchase，字段与 D1 订单对账口径一致", async () => {
+  const calls = [];
+  const analytics = async (args) => {
+    calls.push(args);
+    return { sent: true };
+  };
+  const { deps } = setup({ analytics });
+
+  const result = await processEvent(checkoutEvent({ sessionId: "cs_ga4_1" }), deps);
+
+  assert.equal(result.outcome, "granted");
+  assert.equal(calls.length, 1);
+  const order = calls[0].order;
+  assert.equal(order.id, result.orderId);
+  assert.equal(order.courseSlug, "ai-coding-workflow");
+  assert.equal(order.planId, "single");
+  assert.equal(order.amountCents, 7900);
+  assert.equal(order.currency, "usd");
+  assert.equal(order.locale, "zh");
+  assert.equal(order.clientReferenceId, "ai-coding-workflow:single");
+  assert.equal(order.clientId, "cs_ga4_1");
+});
+
+test("purchase 透传下单链路的 placement / cta / GA client_id", async () => {
+  const calls = [];
+  const analytics = async (args) => {
+    calls.push(args);
+    return { sent: true };
+  };
+  const { deps } = setup({ analytics });
+
+  await processEvent(
+    checkoutEvent({
+      reference: null,
+      metadata: {
+        course_slug: "ai-coding-workflow",
+        plan_id: "single",
+        placement: "tutorial-zh",
+        cta: "trial",
+        ga_client_id: "987654321.1700000000",
+      },
+    }),
+    deps,
+  );
+
+  const order = calls[0].order;
+  assert.equal(order.placement, "tutorial-zh");
+  assert.equal(order.cta, "trial");
+  assert.equal(order.clientId, "987654321.1700000000");
+  assert.equal(order.clientReferenceId, "ai-coding-workflow:single");
+});
+
+test("GA4 回传失败/异常不影响订单、权益与邮件", async () => {
+  const analytics = async () => {
+    throw new Error("GA4 down");
+  };
+  const { db, mailer, deps } = setup({ analytics });
+
+  const result = await processEvent(checkoutEvent({ sessionId: "cs_ga4_fail" }), deps);
+
+  assert.equal(result.outcome, "granted");
+  assert.equal(db._orders.size, 1);
+  assert.equal(db._entitlements.size, 1);
+  assert.equal(mailer.sent.length, 1);
+});
+
+test("识别不出课程：不伪造 purchase（D1 仍记录订单并转人工）", async () => {
+  const calls = [];
+  const analytics = async (args) => {
+    calls.push(args);
+    return { sent: true };
+  };
+  const { db, deps } = setup({ analytics });
+
+  const result = await processEvent(checkoutEvent({ reference: null, metadata: {} }), deps);
+
+  assert.equal(result.outcome, "needs_manual_delivery");
+  assert.equal(calls.length, 0);
+  assert.equal(db._orders.size, 1);
 });
 
 /* ------------------------------------------------------------------ */

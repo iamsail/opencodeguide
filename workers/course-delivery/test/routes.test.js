@@ -215,6 +215,95 @@ test("/buy 已登录：显示课程与价格", async () => {
   assert.match(html, /action="\/checkout"/);
 });
 
+test("/buy 已登录：透传 ga_client_id / placement 到下单表单", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request(
+      "https://learn.test/buy/ai-coding-workflow/single?ga_client_id=123456789.1700000000&placement=tutorial-zh",
+      { headers: { cookie: await sessionCookie(env) } },
+    ),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /name="ga_client_id" value="123456789\.1700000000"/);
+  assert.match(html, /name="placement" value="tutorial-zh"/);
+});
+
+test("/buy 忽略非法透传参数（不能把任意字符串带进 Stripe metadata）", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request(
+      'https://learn.test/buy/ai-coding-workflow/single?ga_client_id=%3Cscript%3E&placement=../../etc',
+      { headers: { cookie: await sessionCookie(env) } },
+    ),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(html, /name="ga_client_id"/);
+  assert.doesNotMatch(html, /name="placement"/);
+});
+
+test("POST /checkout：GA 透传参数写入 Checkout metadata", async () => {
+  const stub = stubFetch();
+  try {
+    const env = makeEnv();
+    const response = await worker.fetch(
+      new Request("https://learn.test/checkout", {
+        method: "POST",
+        headers: {
+          cookie: await sessionCookie(env),
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          course: "ai-coding-workflow",
+          plan: "single",
+          ga_client_id: "123456789.1700000000",
+          placement: "tutorial-zh",
+        }).toString(),
+      }),
+      env,
+    );
+
+    assert.equal(response.status, 303);
+    const sessionCall = stub.calls.find((call) => call.url === "https://api.stripe.com/v1/checkout/sessions");
+    const body = new URLSearchParams(sessionCall.init.body);
+    assert.equal(body.get("metadata[ga_client_id]"), "123456789.1700000000");
+    assert.equal(body.get("metadata[placement]"), "tutorial-zh");
+  } finally {
+    stub.restore();
+  }
+});
+
+test("POST /checkout：非法 GA 参数被丢弃，不影响下单", async () => {
+  const stub = stubFetch();
+  try {
+    const env = makeEnv();
+    const response = await worker.fetch(
+      new Request("https://learn.test/checkout", {
+        method: "POST",
+        headers: {
+          cookie: await sessionCookie(env),
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        body: "course=ai-coding-workflow&plan=single&ga_client_id=<script>&placement=../../etc",
+      }),
+      env,
+    );
+
+    assert.equal(response.status, 303);
+    const sessionCall = stub.calls.find((call) => call.url === "https://api.stripe.com/v1/checkout/sessions");
+    const body = new URLSearchParams(sessionCall.init.body);
+    assert.equal(body.get("metadata[ga_client_id]"), null);
+    assert.equal(body.get("metadata[placement]"), null);
+  } finally {
+    stub.restore();
+  }
+});
+
 test("POST /checkout：创建 Customer + Checkout Session 并跳转 Stripe", async () => {
   const stub = stubFetch();
   try {

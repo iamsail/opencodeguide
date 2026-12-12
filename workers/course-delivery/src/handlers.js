@@ -22,6 +22,7 @@ import {
 } from "./config.js";
 import { buildGrantEmail, buildOpsAlert, buildRefundEmail } from "./templates.js";
 import { grantEntitlements, normalizeEmail, revokeEntitlements } from "./entitlements.js";
+import { sendPurchaseEvent } from "./ga4.js";
 
 const DELIVERABLE_EVENTS = new Set([
   "checkout.session.completed",
@@ -33,6 +34,58 @@ function idOf(value) {
   if (typeof value === "string") return value;
   if (typeof value === "object" && typeof value.id === "string") return value.id;
   return null;
+}
+
+/**
+ * 从 Checkout Session 组装 GA4 purchase 需要的字段。
+ * `placement` / `cta` 只有下单链路透传时才有；缺失时由 ga4.js 用 course_page / course 兜底。
+ */
+function purchaseFromSession({ orderId, session, courseSlug, planId, locale }) {
+  const metadata = session?.metadata || {};
+  const reference =
+    typeof session?.client_reference_id === "string" && session.client_reference_id.trim()
+      ? session.client_reference_id.trim()
+      : courseSlug && planId
+        ? `${courseSlug}:${planId}`
+        : null;
+
+  return {
+    id: orderId,
+    courseSlug,
+    planId,
+    amountCents: Number(session?.amount_total ?? 0),
+    currency: session?.currency || "usd",
+    locale,
+    clientReferenceId: reference,
+    clientId: metadata.ga_client_id || session?.id || orderId,
+    placement: metadata.placement || null,
+    cta: metadata.cta || null,
+  };
+}
+
+/**
+ * 服务端回传 purchase（best-effort）。
+ * 没有解析出课程/计划时不发：事件的价值就是按课程归因，D1 仍是唯一订单口径。
+ */
+async function trackPurchase(context, order, analytics) {
+  if (!order.courseSlug || !order.planId) return { sent: false, skipped: true };
+
+  const { settings, logger } = context;
+  const send = analytics ?? sendPurchaseEvent;
+
+  try {
+    const result = await send({ settings, order, logger });
+    if (result?.sent) {
+      logger.info(`[ga4] purchase 已回传：${order.id} (${order.courseSlug})`);
+    } else if (!result?.skipped) {
+      // 不回传给 Stripe 重试：重试只会重复发信，GA4 不会因此变得更可靠
+      logger.warn(`[ga4] purchase 回传失败（不重试）：${order.id} · ${result?.reason ?? "unknown"}`);
+    }
+    return result;
+  } catch (error) {
+    logger.warn(`[ga4] purchase 回传异常（忽略）：${error?.message ?? error}`);
+    return { sent: false, reason: "exception" };
+  }
 }
 
 async function notifyOps(mailer, settings, { title, lines }, logger) {
@@ -62,10 +115,11 @@ export async function processEvent(event, deps) {
     logger = console,
     now = () => new Date(),
     idFactory = () => crypto.randomUUID(),
+    analytics,
   } = deps;
 
   const settings = getSettings(env);
-  const context = { store, mailer, env, logger, now, idFactory, settings };
+  const context = { store, mailer, env, logger, now, idFactory, settings, analytics };
 
   if (DELIVERABLE_EVENTS.has(event?.type)) return onCheckoutCompleted(event, context);
   if (event?.type === "checkout.session.async_payment_failed") {
@@ -78,7 +132,7 @@ export async function processEvent(event, deps) {
 }
 
 async function onCheckoutCompleted(event, context) {
-  const { store, mailer, settings, logger, now, idFactory, env } = context;
+  const { store, mailer, settings, logger, now, idFactory, env, analytics } = context;
   const session = event?.data?.object ?? {};
 
   if (session.mode && session.mode !== "payment") {
@@ -141,6 +195,26 @@ async function onCheckoutCompleted(event, context) {
     const existing = await store.findBySession(session.id);
     if (existing && !existing.revoked_at) {
       await grantEntitlements({ store, order: existing, env, logger, now });
+      // 上一轮可能「订单落库成功、后续步骤失败」，Stripe 重投时走到这里。
+      // GA4 以 transaction_id 去重，所以补发不会重复计数。
+      if (existing.status === "paid" && existing.course_slug && existing.plan_id) {
+        await trackPurchase(
+          context,
+          {
+            id: existing.id,
+            courseSlug: existing.course_slug,
+            planId: existing.plan_id,
+            amountCents: Number(existing.amount_cents ?? 0),
+            currency: existing.currency || "usd",
+            locale: existing.locale || "en",
+            clientReferenceId: `${existing.course_slug}:${existing.plan_id}`,
+            clientId: existing.stripe_session_id,
+            placement: null,
+            cta: null,
+          },
+          analytics,
+        );
+      }
     }
     return { outcome: "duplicate", reason: `session ${session.id} already recorded` };
   }
@@ -154,6 +228,14 @@ async function onCheckoutCompleted(event, context) {
     logger,
     now,
   });
+
+  // 权益写成功 = 这笔钱对应的课已经交付；此时回传 GA4 purchase。
+  // 放在邮件之前：邮件失败不影响「这是一笔成交」的事实。
+  await trackPurchase(
+    context,
+    purchaseFromSession({ orderId, session, courseSlug, planId, locale }),
+    analytics,
+  );
 
   if (deliveryNote) {
     const lines = [
