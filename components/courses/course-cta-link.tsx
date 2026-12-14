@@ -11,7 +11,8 @@ interface CourseCtaLinkProps {
   course: string;
   placement: string;
   locale: "zh" | "en";
-  cta: "trial" | "course";
+  /** trial = 免费试听；course = 主入口课程/全站通详情；secondary = 次入口单课 */
+  cta: "trial" | "course" | "secondary";
   emphasis?: boolean;
   /** 是否给站内链接加 UTM；免费试听页的二级 CTA 传 false，避免覆盖上游文档位点 */
   utm?: boolean;
