@@ -15,6 +15,10 @@ interface CourseCtaLinkProps {
   emphasis?: boolean;
   /** 是否给站内链接加 UTM；免费试听页的二级 CTA 传 false，避免覆盖上游文档位点 */
   utm?: boolean;
+  /** 追加类名，用于紧凑卡片等场景调整尺寸/宽度 */
+  className?: string;
+  /** 可见文案不足时补充无障碍名称，例如带上课程名 */
+  "aria-label"?: string;
 }
 
 /**
@@ -49,6 +53,8 @@ export function CourseCtaLink({
   cta,
   emphasis = false,
   utm = true,
+  className = "",
+  "aria-label": ariaLabel,
 }: CourseCtaLinkProps) {
   const trackedHref = utm ? withCtaTracking(href, placement, locale) : href;
 
@@ -61,11 +67,13 @@ export function CourseCtaLink({
       href={trackedHref}
       onClick={track}
       data-course-cta-link={cta}
-      className={
+      data-placement={placement}
+      aria-label={ariaLabel}
+      className={`${
         emphasis
           ? "inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200"
           : "inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
-      }
+      } ${className}`}
     >
       {label}
       <ArrowRight className="h-4 w-4" aria-hidden="true" />

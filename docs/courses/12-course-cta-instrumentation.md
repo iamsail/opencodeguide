@@ -53,6 +53,19 @@
 
 > 英文文档的 CTA 指向英文课程目录；课程正文目前只有中文，所以英文 CTA 不承诺英文试听。中文文档与教程直接指向 `ai-coding-workflow` 的免费试听第 1 节。
 
+### 正文意图位（2026-12 · DEE-93）
+
+除页尾 `<CourseCTA>` 外，4 个高意图页在「导语之后、首个 H2 之前」新增紧凑课程卡 `<CourseIntentCard>`。它只渲染一个按钮（免费试听；无试听时退回课程详情），与页尾 placement 分开，便于对比「正文意图位」和「页尾」：
+
+| 页面 | 新增 placement | 页尾 placement（保留） |
+| :--- | :--- | :--- |
+| `/en/installation/` | `install-intent` | `installation` |
+| `/en/how-to-update-opencode/` | `update-intent` | `update-guide` |
+| `/en/what-is-opencode/` | `intro-intent` | `what-is-opencode` |
+| `/zh/how-to-update-opencode/` | `update-intent-zh` | `update-guide-zh` |
+
+> 备选 `/zh/install/` 的 `install-intent-zh` 已在设计稿预留；切换时同步改 MDX 与本表。
+
 ### 组件行为
 
 - 服务端部分：解析课程、取 `getReadableLessons()` 的第一节作为试听；没有可读正文时退回课程详情页。
