@@ -199,6 +199,29 @@ test("/buy 未登录：302 到登录页并带回跳", async () => {
   assert.equal(response.headers.get("location"), "/login?next=%2Fbuy%2Fai-coding-workflow%2Fsingle");
 });
 
+test("/buy 未登录 + return_to：302 到登录页且原样保留回跳", async () => {
+  const env = makeEnv();
+  const returnTo = "https://opencodeguide.com/zh/courses/ai-coding-workflow";
+  const response = await worker.fetch(
+    new Request(
+      `https://learn.test/buy/ai-coding-workflow/single?return_to=${encodeURIComponent(returnTo)}`,
+    ),
+    env,
+  );
+
+  assert.equal(response.status, 302);
+  const location = response.headers.get("location");
+  const login = new URL(location, "https://learn.test");
+  assert.equal(login.pathname, "/login");
+  // return_to 原样透传，登录后还能回到原课程页
+  assert.equal(login.searchParams.get("return_to"), returnTo);
+  // next 指回 /buy，并带上同一份 return_to，避免确认页丢掉回跳
+  assert.equal(
+    login.searchParams.get("next"),
+    `/buy/ai-coding-workflow/single?return_to=${encodeURIComponent(returnTo)}`,
+  );
+});
+
 test("/buy 已登录：显示课程与价格", async () => {
   const env = makeEnv();
   const response = await worker.fetch(

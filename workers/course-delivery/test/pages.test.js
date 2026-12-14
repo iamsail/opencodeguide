@@ -213,6 +213,7 @@ test("safeReturnUrl 只允许本站，挡住开放重定向", () => {
   );
   assert.equal(safeReturnUrl("https://evil.example.com/steal"), null);
   assert.equal(safeReturnUrl("javascript:alert(1)"), null);
+  assert.equal(safeReturnUrl("//evil.com/zh/courses/x"), null);
   assert.equal(safeReturnUrl("/zh/courses/x"), null);
   assert.equal(safeReturnUrl("https://opencodeguide.com.evil.com/x"), null);
 });
