@@ -72,7 +72,11 @@ export const COURSE_COPY = {
       faqTitle: "常见问题",
       pricingTitle: "选择版本",
       pricingLead: "两个版本内容相同，Pro 版额外提供模板仓库、答疑与 1:1 诊断。",
+      singlePlanTitle: "课程包含",
+      singlePlanLead: "一次购买，永久观看；以美元结算，由 Stripe 安全处理支付。",
       loginNote: "购买前需用 Google 账号登录，课程权限绑定该账号邮箱。",
+      freeTrial: "免费试听第 1 节",
+      heroBuy: "登录并购买",
       guaranteeFallback: "7 天无理由退款。",
       paymentTitle: "支付方式",
       paymentMethods:
@@ -229,7 +233,11 @@ export const COURSE_COPY = {
       faqTitle: "FAQ",
       pricingTitle: "Choose your plan",
       pricingLead: "Same content in both plans; Pro adds the private repo, support and 1:1 review.",
+      singlePlanTitle: "What's included",
+      singlePlanLead: "One-time purchase, lifetime access. Charged in USD via Stripe.",
       loginNote: "Sign in with Google before checkout — access is tied to that account's email.",
+      freeTrial: "Try lesson 1 free",
+      heroBuy: "Sign in & buy",
       guaranteeFallback: "7-day no-questions refund.",
       paymentTitle: "Payment",
       paymentMethods:
