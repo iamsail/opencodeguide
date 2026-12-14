@@ -78,7 +78,7 @@ export function buildGrantEmail({ locale, order, courseTitle, planLabel, deliver
   if (locale === "zh") {
     const subject = delivery.accountFallback
       ? `《${courseTitle}》已开通 · 登录后即可阅读`
-      : `《${courseTitle}》已开通 · 观看链接与社群邀请`;
+      : `《${courseTitle}》已开通 · 查看课程入口`;
     const rows = [
       accessRow(
         "课程观看入口",
@@ -94,7 +94,7 @@ export function buildGrantEmail({ locale, order, courseTitle, planLabel, deliver
     const html = layout({
       brandName: settings.brandName,
       siteUrl: settings.siteUrl,
-      preheader: `《${courseTitle}》的观看链接与社群邀请`,
+      preheader: `《${courseTitle}》已开通 · 查看课程访问方式`,
       bodyHtml: `
         <h1 style="margin:0 0 6px;font-size:20px;line-height:1.4;">付款成功，课程已开通 🎉</h1>
         <p style="margin:0 0 4px;color:#4b5563;">你好，感谢购买《${escapeHtml(courseTitle)}》（${escapeHtml(

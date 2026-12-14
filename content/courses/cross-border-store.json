@@ -166,7 +166,7 @@
         },
         {
           "q": "预售付款后能马上看吗？",
-          "a": "预售用户会先获得已完成章节与资料包（模块 1-2 先行版），正式上线后自动解锁全部内容。"
+          "a": "预售用户会先获得已完成章节；资料包将随章节陆续上线，正式上线后自动解锁全部内容。"
         }
       ],
       "seo": {
@@ -309,7 +309,7 @@
         },
         {
           "q": "Can I watch immediately after pre-ordering?",
-          "a": "Pre-order buyers get the finished chapters and resource packs first (modules 1-2 preview), then everything unlocks at launch."
+          "a": "Pre-order buyers get the finished chapters first; resource packs roll out chapter by chapter, and everything unlocks at launch."
         }
       ],
       "seo": {

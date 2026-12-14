@@ -18,13 +18,13 @@
       "features": {
         "zh": [
           "33 节图文课 + 全部课件（永久观看）",
-          "SaaS 启动模板仓库（Next.js + Stripe + Auth）",
+          "多租户登录 / Stripe 订阅的最小架构讲解与代码示例",
           "定价 / 落地页 / 邮件 文案模板",
           "7 天无理由退款"
         ],
         "en": [
           "33 article lessons + all courseware (lifetime access)",
-          "SaaS starter repo (Next.js + Stripe + Auth)",
+          "Walkthroughs and code samples for multi-tenant auth and Stripe subscriptions",
           "Pricing, landing page and email copy templates",
           "7-day no-questions refund"
         ]
@@ -51,7 +51,7 @@
         "拿到前 10 个付费用户的可复制获客动作"
       ],
       "deliverables": [
-        "SaaS 启动模板：Next.js App Router + 认证 + Stripe 订阅 + 额度中间件",
+        "最小架构实现指南：Next.js App Router + 认证 + Stripe 订阅 + 额度中间件",
         "定价页与 5 种定价模型对照表",
         "上线前 60 项检查清单（技术 / 支付 / 法务 / 增长）",
         "冷启动渠道清单：20 个可直接发帖的社区与打法"
@@ -140,7 +140,7 @@
         },
         {
           "q": "需要会写前端吗？",
-          "a": "需要基础的 React / TypeScript。模板仓库会给你一个能跑的应用，你主要工作是改业务逻辑和接自己的产品。"
+          "a": "需要基础的 React / TypeScript。课程会带你从零搭出一个能跑的最小应用，重点放在业务逻辑和接自己的产品上。"
         },
         {
           "q": "课程会教投放广告吗？",
@@ -152,7 +152,7 @@
         },
         {
           "q": "课程内容会过时吗？",
-          "a": "会持续更新。Stripe API、认证服务和部署平台的变更都会同步到课件与模板仓库，已购用户免费获取。"
+          "a": "会持续更新。Stripe API、认证服务和部署平台的变更都会同步到课件，已购用户免费获取。"
         }
       ],
       "seo": {
@@ -185,7 +185,7 @@
         "Run a repeatable playbook for your first ten paying customers"
       ],
       "deliverables": [
-        "SaaS starter repo: Next.js App Router + auth + Stripe subscriptions + quota middleware",
+        "Minimal architecture guide: Next.js App Router + auth + Stripe subscriptions + quota middleware",
         "Pricing page and a comparison of five pricing models",
         "A 60-item pre-launch checklist (engineering / payments / legal / growth)",
         "Cold-start channel list: 20 places to post with concrete angles"
@@ -274,7 +274,7 @@
         },
         {
           "q": "Do I need frontend skills?",
-          "a": "Basic React and TypeScript. The starter repo gives you a working app; you adapt business logic and wire your own product."
+          "a": "Basic React and TypeScript. The course walks you through building a working minimal app; you focus on business logic and wiring your own product."
         },
         {
           "q": "Do you cover paid ads?",
@@ -286,7 +286,7 @@
         },
         {
           "q": "Will it get outdated?",
-          "a": "Stripe API, auth and hosting changes are synced into courseware and the template repo; buyers get updates free."
+          "a": "Stripe API, auth and hosting changes are synced into the courseware; buyers get updates free."
         }
       ],
       "seo": {
