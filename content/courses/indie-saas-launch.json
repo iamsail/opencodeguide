@@ -29,32 +29,6 @@
           "7-day no-questions refund"
         ]
       }
-    },
-    {
-      "id": "pro",
-      "priceUSD": 229,
-      "priceCNYRef": 1649,
-      "compareAtUSD": 329,
-      "badge": {
-        "zh": "推荐",
-        "en": "Recommended"
-      },
-      "features": {
-        "zh": [
-          "包含「单课版」全部内容",
-          "Stripe 上线陪跑：产品、价格、税务、Webhook 逐项检查",
-          "60 天社群答疑 + 每周直播答疑",
-          "一次 1:1 商业模型诊断（45 分钟）",
-          "收入与转化看板模板（Notion / Sheets）"
-        ],
-        "en": [
-          "Everything in the Single plan",
-          "Stripe go-live walkthrough: products, prices, tax, webhooks",
-          "60 days of community support + weekly office hours",
-          "One 45-minute 1:1 business model review",
-          "Revenue and conversion dashboard templates (Notion / Sheets)"
-        ]
-      }
     }
   ],
   "locales": {

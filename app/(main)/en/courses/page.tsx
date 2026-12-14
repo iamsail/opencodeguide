@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Courses for Global Developers | OpenCode Guide",
     description:
-      "AI coding, indie SaaS, cross-border commerce and multilingual SEO — practical courses with template repos and real project walkthroughs.",
+      "AI coding, indie SaaS, cross-border commerce and multilingual SEO — practical courses with real project walkthroughs.",
     url: "/en/courses",
     type: "website",
   },

@@ -29,32 +29,6 @@
           "7-day no-questions refund"
         ]
       }
-    },
-    {
-      "id": "pro",
-      "priceUSD": 149,
-      "priceCNYRef": 1079,
-      "compareAtUSD": 229,
-      "badge": {
-        "zh": "推荐",
-        "en": "Recommended"
-      },
-      "features": {
-        "zh": [
-          "包含「单课版」全部内容",
-          "私有 GitHub 仓库：完整示例代码 + 每周更新",
-          "30 天社群答疑（Discord / 微信群）",
-          "2 次 1:1 代码工作流诊断（每次 30 分钟）",
-          "团队落地 checklist 与内部培训模板"
-        ],
-        "en": [
-          "Everything in the Single plan",
-          "Private GitHub repo: full example code, updated weekly",
-          "30 days of community support (Discord / WeChat)",
-          "Two 30-minute 1:1 workflow reviews",
-          "Team rollout checklist and internal training deck"
-        ]
-      }
     }
   ],
   "locales": {
@@ -161,11 +135,11 @@
         },
         {
           "q": "课程是视频还是图文？",
-          "a": "全部为图文文章：每节 8–12 分钟读完，配可直接复制的命令、配置与检查清单，可永久回看并随课程更新。Pro 版另有模板仓库、社群与 1:1 诊断。"
+          "a": "全部为图文文章：每节 8–12 分钟读完，配可直接复制的命令、配置与检查清单，可永久回看；现有课程 1 年内更新免费。Pro 版（含 1:1 诊断等增值服务）筹备中，暂不开售。"
         },
         {
           "q": "购买后如何交付？",
-          "a": "Stripe 付款成功后会跳转到开通指引页，同时向你填写的邮箱发送观看链接与资料包。若 10 分钟内未收到，请先检查垃圾邮件，再联系我们。"
+          "a": "Stripe 付款成功后会跳转到开通指引页，课程权限会自动绑定购买邮箱，同时发送开通说明。若 10 分钟内未收到，请先检查垃圾邮件，再联系我们。"
         },
         {
           "q": "可以开发票 / 退款吗？",
@@ -286,11 +260,11 @@
         },
         {
           "q": "Video or article format?",
-          "a": "Article-based: every lesson is an 8–12 minute read with copy-paste commands, configs and checklists, plus lifetime access and updates. Pro adds the template repo, community and 1:1 reviews."
+          "a": "Article-based: every lesson is an 8–12 minute read with copy-paste commands, configs and checklists, plus lifetime access. Existing courses include free updates for one year. The Pro plan (1:1 reviews and other extras) is in preparation and not on sale yet."
         },
         {
           "q": "How do I get access after buying?",
-          "a": "Stripe redirects you to an onboarding page after payment and we email your access link and resource pack. If it doesn't arrive within 10 minutes, check spam and then contact us."
+          "a": "Stripe redirects you to an onboarding page after payment; access is bound to your purchase email and we send onboarding instructions. If it doesn't arrive within 10 minutes, check spam and then contact us."
         },
         {
           "q": "Refunds and invoices?",
