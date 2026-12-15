@@ -34,32 +34,6 @@
           "7-day refund starting from official launch"
         ]
       }
-    },
-    {
-      "id": "pro",
-      "priceUSD": 299,
-      "priceCNYRef": 2149,
-      "compareAtUSD": 399,
-      "badge": {
-        "zh": "早鸟推荐",
-        "en": "Early bird"
-      },
-      "features": {
-        "zh": [
-          "包含「单课版」全部内容",
-          "店铺诊断：上线后 1 次 60 分钟 1:1 店铺体检",
-          "供应商 / 物流 / 支付渠道对比表（持续更新）",
-          "90 天社群答疑",
-          "预售期专属：优先参与内容共创与案例拆解"
-        ],
-        "en": [
-          "Everything in the Single plan",
-          "One 60-minute store audit after launch",
-          "Continuously updated vendor, logistics and payment comparison sheets",
-          "90 days of community support",
-          "Pre-order perk: early access to case studies and co-creation sessions"
-        ]
-      }
     }
   ],
   "locales": {
@@ -192,7 +166,7 @@
         },
         {
           "q": "预售付款后能马上看吗？",
-          "a": "预售用户会先获得已完成章节与资料包（模块 1-2 先行版），正式上线后自动解锁全部内容。"
+          "a": "预售用户会先获得已完成章节；资料包将随章节陆续上线，正式上线后自动解锁全部内容。"
         }
       ],
       "seo": {
@@ -335,7 +309,7 @@
         },
         {
           "q": "Can I watch immediately after pre-ordering?",
-          "a": "Pre-order buyers get the finished chapters and resource packs first (modules 1-2 preview), then everything unlocks at launch."
+          "a": "Pre-order buyers get the finished chapters first; resource packs roll out chapter by chapter, and everything unlocks at launch."
         }
       ],
       "seo": {

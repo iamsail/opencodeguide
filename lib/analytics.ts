@@ -50,8 +50,8 @@ export interface CourseCtaClickPayload {
   /** 哪个页面位点带来的点击，用于比较「哪类文档带来购买意图」 */
   placement: CourseCtaPlacement | string;
   locale: "zh" | "en";
-  /** trial = 免费试听；course = 课程详情 */
-  cta: "trial" | "course";
+  /** trial = 免费试听；course = 主入口课程/全站通详情；secondary = 次入口单课 */
+  cta: "trial" | "course" | "secondary";
   /** 链接目标，便于在 GA4 里按落地页拆分 */
   destination: string;
 }

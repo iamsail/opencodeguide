@@ -19,6 +19,9 @@ export default function ContactPage() {
         <p>
           We appreciate your interest in OpenCode Guide. Whether you have a question about the documentation, found a bug, or just want to say hello, here is how you can reach us.
         </p>
+        <p>
+          We aim to reply within one business day (Monday&ndash;Friday, excluding public holidays). Messages from other time zones may take a little longer.
+        </p>
       </div>
 
       <div className="flex justify-center">

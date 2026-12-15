@@ -13,6 +13,7 @@ import {
   Layers,
   Lock,
   LogIn,
+  PlayCircle,
   RefreshCcw,
   ShieldCheck,
   Sparkles,
@@ -34,9 +35,10 @@ import {
   type Locale,
 } from "@/lib/courses";
 import { getCourseCopy, fillTemplate } from "@/lib/course-copy";
-import type { CurriculumModule } from "@/lib/course-lessons";
+import { getReadableLessons, type CurriculumModule } from "@/lib/course-lessons";
 import { CourseIcon, StatusPill, accentClass } from "@/components/courses/course-visuals";
 import { BuyButton } from "@/components/courses/buy-button";
+import { MobileBuyBar } from "@/components/courses/mobile-buy-bar";
 import { WaitlistForm } from "@/components/courses/waitlist-form";
 import { CourseJsonLd } from "@/components/courses/course-jsonld";
 
@@ -93,6 +95,30 @@ export function CourseDetail({
       ? { href: "#waitlist", label: copy.detail.notifyMe }
       : { href: "/contact", label: copy.detail.contactUs };
   const guarantee = content.guarantee ?? copy.detail.guaranteeFallback;
+
+  // 单套餐（plans.length === 1）不显示「选择版本 / 起」，避免误导；bundle 只有一个 $399 档。
+  const multiplePlans = course.plans.length > 1;
+  const primary = plans.find((item) => item.plan.id === "single") ?? plans[0];
+  const buyLabel = course.status === "preorder"
+    ? copy.detail.preorderNow
+    : CHECKOUT_REQUIRES_LOGIN
+      ? copy.detail.heroBuy
+      : copy.detail.buyNow;
+
+  // 试听入口：bundle（全站通）不渲染试听按钮，避免和「四门课打包」承诺混淆。
+  const localeFreeLessons = getReadableLessons(course.slug, locale).filter((lesson) => lesson.free);
+  const zhFreeLessons = getReadableLessons(course.slug, "zh").filter((lesson) => lesson.free);
+  const ownTrialLesson = modules
+    .flatMap((module) => module.lessons)
+    .find((lesson) => lesson.slug && lesson.free);
+  const fallbackTrialLesson = localeFreeLessons[0] ?? zhFreeLessons[0];
+  const trialHref = isBundle
+    ? null
+    : ownTrialLesson
+      ? `${localeBase}/${course.slug}/${ownTrialLesson.slug}`
+      : fallbackTrialLesson
+        ? `/zh/courses/${course.slug}/${fallbackTrialLesson.slug}`
+        : null;
 
   return (
     <>
@@ -158,10 +184,29 @@ export function CourseDetail({
           <div className="mt-8 max-w-3xl border-l-2 border-gray-900 pl-4 text-base leading-relaxed text-gray-700 dark:border-gray-100 dark:text-gray-300">
             {content.tagline}
           </div>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="#pricing"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gray-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-gray-700 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200"
+            >
+              <CreditCard className="h-4 w-4" />
+              {buyLabel}
+            </Link>
+            {trialHref && (
+              <a
+                href={trialHref}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-gray-900 px-5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+              >
+                <PlayCircle className="h-4 w-4" />
+                {copy.detail.freeTrial}
+              </a>
+            )}
+          </div>
         </header>
 
         {/* Body */}
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-20 md:px-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-28 md:px-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:pb-20">
           <div className="min-w-0 space-y-14">
             {/* Audience */}
             <section>
@@ -373,7 +418,7 @@ export function CourseDetail({
               <div className={`bg-gradient-to-br px-5 py-4 text-white ${accentClass(course.accent)}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-widest text-white/80">
-                    {copy.detail.pricingTitle}
+                    {multiplePlans ? copy.detail.pricingTitle : copy.detail.singlePlanTitle}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-white/80">
                     <Lock className="h-3 w-3" />
@@ -382,14 +427,24 @@ export function CourseDetail({
                 </div>
                 <div className="mt-1 text-sm text-white/90">
                   {formatUSD(Math.min(...course.plans.map((plan) => plan.priceUSD)))}
-                  {locale === "zh" ? " 起" : "+"}
+                  {multiplePlans ? (locale === "zh" ? " 起" : "+") : ""}
                 </div>
               </div>
 
               <div className="space-y-4 p-5">
                 <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                  {copy.detail.pricingLead}
+                  {multiplePlans ? copy.detail.pricingLead : copy.detail.singlePlanLead}
                 </p>
+
+                {trialHref && (
+                  <a
+                    href={trialHref}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-gray-900 px-4 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                  >
+                    <PlayCircle className="h-4 w-4" />
+                    {copy.detail.freeTrial}
+                  </a>
+                )}
 
                 {CHECKOUT_REQUIRES_LOGIN && (
                   <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
@@ -501,6 +556,25 @@ export function CourseDetail({
             )}
           </aside>
         </div>
+
+        {/* 375–1023px 首屏固定购买栏（L1-b）：滚到 #pricing 后自动隐藏 */}
+        {primary && (
+          <MobileBuyBar
+            locale={locale}
+            courseSlug={course.slug}
+            planId={primary.plan.id}
+            priceUSD={primary.plan.priceUSD}
+            priceLabel={formatUSD(primary.plan.priceUSD)}
+            priceSuffix={multiplePlans ? (locale === "zh" ? " 起" : "+") : undefined}
+            buyLabel={buyLabel}
+            href={primary.checkout.url}
+            fallbackHref={fallback.href}
+            fallbackLabel={fallback.label}
+            newTab={!primary.checkout.requiresLogin}
+            trialHref={trialHref}
+            trialLabel={copy.detail.freeTrial}
+          />
+        )}
 
         {/* Footer CTA */}
         <section className="border-t border-gray-200 bg-gray-50 py-14 dark:border-gray-800 dark:bg-gray-900">

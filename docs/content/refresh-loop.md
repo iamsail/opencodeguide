@@ -107,6 +107,9 @@ npm run content:test             # 13 个离线用例
 按报告顺序同步了 P0 的 7 个页面（`index`、`cli/keybinds`、`config`、`build/plugins`、`troubleshooting`、`migrate-v1`、`cli`）：
 
 - `docs:sync` 逐页「英文 → 中文」重译，`metadata`（title/canonical）保留，只换正文；
+- 页面里只属于本站的内容（课程 CTA、教程内链等）用
+  `{/* opencodeguide:local:start */}` 与 `{/* opencodeguide:local:end */}` 包起来，
+  同步时会被提取并追加回新正文末尾；标记不成对会直接报错，不会静默丢内容；
 - `npm run build` 通过：148 条 sitemap、付费墙闸门 0 泄露、148 页全部可生成；
 - 审计复跑：上游已变从 **64 → 57**，P0 **0**，新增 P2 4 页、P3 1 页；
 - `processed.json` 已更新到这 7 页的最新 sha，下次不会重复翻译。
@@ -329,7 +332,8 @@ Anthropic API Key（`/connect`、`auth list`、`{env:...}` 配置）与 Claude A
 
 上游 `zh/` 已有 73 页官方中文。对「上游已变、曝光 <100」的 P1 页面，重新翻译的性价比很低，于是新增
 `scripts/docs-sync/import-zh.mjs`：拉取官方 `zh/<slug>.mdx`，走同一套 transform（剥 frontmatter、重写内链、
-CodeTabs 转 JSON 属性），再用 generate 更新正文——已有页面的 metadata（title/canonical/hreflang）原样保留。
+CodeTabs 转 JSON 属性），再用 generate 更新正文——已有页面的 metadata（title/canonical/hreflang）原样保留；
+带 `opencodeguide:local:*` 标记的本地区块也会保留，避免官方译文覆盖课程 CTA 和教程入口。
 
 - 支持目录型页面：`zh/build.mdx` 不存在时回退 `zh/build/index.mdx`；
 - 导入前先 `--dry-run` 看标题与正文规模；

@@ -41,6 +41,20 @@ function originFor(env, request) {
 const BUY_PATH = /^\/buy\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
 /**
+ * 未登录去登录页时保留显式语言：`/buy/...?lang=en` → `/login?lang=en&next=...`。
+ * next 里也带上 lang，登录成功回跳购买页时仍然是英文，不会退回中文。
+ */
+function loginRedirectFor(url) {
+  const lang = url.searchParams.get("lang");
+  const explicit = lang === "en" || lang === "zh" ? lang : null;
+  const next = explicit ? `${url.pathname}?lang=${explicit}` : url.pathname;
+  const params = new URLSearchParams();
+  if (explicit) params.set("lang", explicit);
+  params.set("next", next);
+  return `/login?${params.toString()}`;
+}
+
+/**
  * GA4 埋点透传：公开站在跳转购买页前会把 `_ga` 的 client_id 和文档位点
  * （utm_campaign）挂到查询串上。这里只接受白名单形状，避免把任意字符串
  * 带进 Stripe metadata 或 GA4。
@@ -71,7 +85,7 @@ export async function handleBuyPage(request, env = {}) {
     return new Response(null, {
       status: 302,
       headers: {
-        location: `/login?next=${encodeURIComponent(new URL(request.url).pathname)}`,
+        location: loginRedirectFor(url),
         "cache-control": "no-store",
       },
     });
