@@ -12,6 +12,8 @@
  *   node scripts/docs-sync/import-zh.mjs --all --dry-run
  *
  * 注意：只更新正文；已有页面的 metadata（title/canonical/hreflang）原样保留。
+ * 页面里用 `{/* opencodeguide:local:start *\/}` / `{/* opencodeguide:local:end *\/}`
+ * 包起来的本地区块（课程 CTA、教程内链等）会被提取并追加回新正文末尾。
  */
 import fs from "node:fs";
 
