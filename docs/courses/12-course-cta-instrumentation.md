@@ -51,7 +51,20 @@
 | `/zh/docs/`（文档首页） | — | `docs-home-zh` | zh |
 | 免费试听课时页（2 节） | — | `free-lesson` | zh |
 
-> 英文文档的 CTA 指向英文课程目录；课程正文目前只有中文，所以英文 CTA 不承诺英文试听。中文文档与教程直接指向 `ai-coding-workflow` 的免费试听第 1 节。
+> 26 个文档位点的主按钮统一指向 `all-access`（$399 全站通）详情页，原单课 `ai-coding-workflow` 作为次入口；bundle 没有试听页，不渲染试听按钮。免费试听课时页的二级 CTA 仍指向单课，不受影响。
+
+### 正文意图位（2026-12 · DEE-93）
+
+除页尾 `<CourseCTA>` 外，4 个高意图页在「导语之后、首个 H2 之前」新增紧凑课程卡 `<CourseIntentCard>`。它只渲染一个按钮（免费试听；无试听时退回课程详情），与页尾 placement 分开，便于对比「正文意图位」和「页尾」：
+
+| 页面 | 新增 placement | 页尾 placement（保留） |
+| :--- | :--- | :--- |
+| `/en/installation/` | `install-intent` | `installation` |
+| `/en/how-to-update-opencode/` | `update-intent` | `update-guide` |
+| `/en/what-is-opencode/` | `intro-intent` | `what-is-opencode` |
+| `/zh/how-to-update-opencode/` | `update-intent-zh` | `update-guide-zh` |
+
+> 备选 `/zh/install/` 的 `install-intent-zh` 已在设计稿预留；切换时同步改 MDX 与本表。
 
 ### 组件行为
 
@@ -66,10 +79,10 @@
 
 | 参数 | 示例 | 说明 |
 | :--- | :--- | :--- |
-| `course` | `ai-coding-workflow` | 课程 slug |
+| `course` | `all-access` | 课程 slug（主入口为 bundle，次入口为单课 slug） |
 | `placement` | `update-guide` | 文档位点；与上面表格一一对应 |
 | `locale` | `en` / `zh` | 页面语言 |
-| `cta` | `trial` / `course` | 免费试听 / 课程详情 |
+| `cta` | `trial` / `course` / `secondary` | 免费试听 / 全站通主入口 / 单课次入口 |
 | `destination` | `/zh/courses/ai-coding-workflow/local-first-vs-cloud` | 链接目标 |
 | `page_path` | `/en/how-to-update-opencode/` | 触发页 |
 | `page_location` | 完整 URL | 触发页完整地址 |

@@ -269,6 +269,16 @@ export function renderBuyPage({
             <form method="post" action="/checkout" data-checkout-course="${escapeHtml(trackCourse)}" data-checkout-plan="${escapeHtml(trackPlan)}">
               <input type="hidden" name="course" value="${escapeHtml(form.course ?? "")}">
               <input type="hidden" name="plan" value="${escapeHtml(form.plan ?? "")}">
+              ${
+                form.gaClientId
+                  ? `<input type="hidden" name="ga_client_id" value="${escapeHtml(form.gaClientId)}">`
+                  : ""
+              }
+              ${
+                form.placement
+                  ? `<input type="hidden" name="placement" value="${escapeHtml(form.placement)}">`
+                  : ""
+              }
               <div class="buy-actions">
                 <button class="btn btn-primary" type="submit">${ICONS.card}<span>${escapeHtml(t.buyButton)}</span></button>
               </div>
