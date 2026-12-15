@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { inter } from "@/app/fonts";
 import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
@@ -10,6 +10,13 @@ import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 
 
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // 让移动端购买底栏的 env(safe-area-inset-bottom) 生效，避免压住 iOS Home 指示条
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: {

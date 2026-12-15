@@ -41,16 +41,21 @@ function originFor(env, request) {
 const BUY_PATH = /^\/buy\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
 /**
- * 未登录去登录页时保留显式语言：`/buy/...?lang=en` → `/login?lang=en&next=...`。
- * next 里也带上 lang，登录成功回跳购买页时仍然是英文，不会退回中文。
+ * 未登录去登录页时保留显式语言与 return_to：
+ *   `/buy/...?lang=en` → `/login?lang=en&next=...`
+ *   `/buy/...?return_to=...` → next 里也带 return_to，登录后仍能返回原课程页。
  */
-function loginRedirectFor(url) {
+function loginRedirectFor(url, returnTo = null) {
   const lang = url.searchParams.get("lang");
   const explicit = lang === "en" || lang === "zh" ? lang : null;
-  const next = explicit ? `${url.pathname}?lang=${explicit}` : url.pathname;
+  const nextParams = new URLSearchParams();
+  if (explicit) nextParams.set("lang", explicit);
+  if (returnTo) nextParams.set("return_to", returnTo);
+  const next = nextParams.toString() ? `${url.pathname}?${nextParams.toString()}` : url.pathname;
   const params = new URLSearchParams();
   if (explicit) params.set("lang", explicit);
   params.set("next", next);
+  if (returnTo) params.set("return_to", returnTo);
   return `/login?${params.toString()}`;
 }
 
@@ -76,6 +81,7 @@ export async function handleBuyPage(request, env = {}) {
 
   const [, slug, plan] = match;
   const locale = resolveLocale(request);
+  const returnTo = url.searchParams.get("return_to");
   const session = await verifySession({
     token: readSessionToken(request),
     secret: env.SESSION_SECRET,
@@ -85,7 +91,7 @@ export async function handleBuyPage(request, env = {}) {
     return new Response(null, {
       status: 302,
       headers: {
-        location: loginRedirectFor(url),
+        location: loginRedirectFor(url, returnTo),
         "cache-control": "no-store",
       },
     });
@@ -111,6 +117,7 @@ export async function handleBuyPage(request, env = {}) {
         gaClientId: readSafeParam(url.searchParams, "ga_client_id", SAFE_CLIENT_ID),
         placement: readSafeParam(url.searchParams, "placement", SAFE_DIMENSION),
       },
+      returnTo,
     }),
   );
 }

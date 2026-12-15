@@ -75,7 +75,11 @@ export async function handleAuthRoutes(request, env = {}) {
       return htmlPage(renderUnavailablePage({ locale }), 503);
     }
     return htmlPage(
-      renderLoginPage({ locale, next: safeNextPath(url.searchParams.get("next")) }),
+      renderLoginPage({
+        locale,
+        next: safeNextPath(url.searchParams.get("next")),
+        returnTo: url.searchParams.get("return_to"),
+      }),
     );
   }
 

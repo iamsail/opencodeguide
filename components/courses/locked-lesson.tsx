@@ -29,7 +29,6 @@ export function LockedLesson({
 }) {
   const content = getCourseContent(course, locale);
   const freeLimit = getFreeLessonLimit();
-  const readyLessons = curriculum.reduce((sum, module) => sum + module.ready, 0);
   const totalLessons = curriculum.reduce((sum, module) => sum + module.total, 0);
 
   const previews = curriculum
@@ -42,7 +41,7 @@ export function LockedLesson({
       ? {
           eyebrow: "付费内容",
           title: "这一节的正文仅对付费学员开放",
-          lead: `《${content.title}》共 ${totalLessons} 节，已上线 ${readyLessons} 节，其中前 ${freeLimit} 节可以免费试听。你正在读的「${lesson.title}」属于付费部分。`,
+          lead: `《${content.title}》共 ${totalLessons} 节，其中前 ${freeLimit} 节可以免费试听。你正在读的「${lesson.title}」属于付费部分。`,
           previewTitle: "先免费试听",
           cta: "查看课程与价格",
           note: "购买后通过邮件收到完整正文的阅读入口，7 天内可申请退款。已经购买过？邮件里有你的专属链接。",
@@ -51,7 +50,7 @@ export function LockedLesson({
       : {
           eyebrow: "Paid lesson",
           title: "This lesson is part of the paid course",
-          lead: `“${content.title}” has ${totalLessons} lessons (${readyLessons} published). The first ${freeLimit} are free to preview — “${lesson.title}” is not one of them.`,
+          lead: `“${content.title}” has ${totalLessons} lessons. The first ${freeLimit} are free to preview — “${lesson.title}” is not one of them.`,
           previewTitle: "Try a free lesson first",
           cta: "See pricing",
           note: "After purchase you get the full lessons by email, with a 7-day refund window. Already bought? Your delivery email has the link.",
