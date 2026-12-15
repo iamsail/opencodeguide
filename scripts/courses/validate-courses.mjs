@@ -885,6 +885,92 @@ function validateLessonsFromFiles(coursesBySlug) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 全站通节数一致性（防止文案 / 课表 / 数据三方漂移）                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 从一段文案里抽出「多少节课」的数字：
+ *   - 中文：「123 节课」「27 节」
+ *   - 英文：「123 lessons」「27 lessons」
+ * 只认带「节 / lesson」量词的数字，避免把「4 门课程」「2027-01」误判成节数。
+ */
+function parseLessonTotal(text) {
+  const match = /(\d+)\s*(?:节课?|lessons?)/i.exec(String(text ?? ""));
+  return match ? Number(match[1]) : null;
+}
+
+/**
+ * 全站通（bundle）的 lessonCount 必须同时等于三处口径：
+ *   1. manifest 各课 locales.zh 的节数合计（课表真相源）
+ *   2. 计划 features 里写的「N 节课 / N lessons」
+ *   3. 章节标题里逐课标的「（N 节）」合计
+ * 任意一处漂移，用户看到的数字就和实际解锁内容对不上。
+ */
+function validateBundleLessonCount(bundle) {
+  if (!bundle) return;
+  const file = `content/courses/${bundle.slug}.json`;
+  const bundleCount = bundle.lessonCount;
+
+  const manifest = readLessonManifest();
+  if (!manifest) {
+    warn(
+      file,
+      "lessonCount",
+      "缺少 manifest，跳过全站通节数与课表合计的比对（先跑 npm run courses:manifest）",
+    );
+    return;
+  }
+
+  const manifestTotal = manifest.courses.reduce(
+    (sum, course) => sum + (course.locales?.zh?.length ?? 0),
+    0,
+  );
+  if (isPositiveInt(bundleCount) && bundleCount !== manifestTotal) {
+    error(
+      file,
+      "lessonCount",
+      `全站通标 ${bundleCount} 节，但 manifest 各课 zh 合计 ${manifestTotal} 节：课表与文案已漂移`,
+    );
+  }
+
+  const plan = bundle.plans?.find((item) => item.id === "all-access") ?? bundle.plans?.[0];
+  const expected = isPositiveInt(bundleCount) ? bundleCount : manifestTotal;
+
+  for (const locale of ["zh", "en"]) {
+    const content = bundle.locales?.[locale];
+    if (!content) continue;
+
+    for (const [index, text] of (plan?.features?.[locale] ?? []).entries()) {
+      const value = parseLessonTotal(text);
+      if (value !== null && value !== expected) {
+        error(
+          file,
+          `plans.features.${locale}[${index}]`,
+          `文案写 ${value} 节，与全站通 ${expected} 节不一致`,
+        );
+      }
+    }
+
+    const moduleTotals = (content.modules ?? []).map((module) => parseLessonTotal(module?.title));
+    if (moduleTotals.some((value) => value === null)) {
+      warn(
+        file,
+        `locales.${locale}.modules`,
+        "有模块标题没写节数，无法计入全站通节数比对（建议写成「包含课程 · 名称（N 节）」）",
+      );
+    }
+    const moduleSum = moduleTotals.reduce((sum, value) => sum + (value ?? 0), 0);
+    if (moduleSum > 0 && moduleSum !== expected) {
+      error(
+        file,
+        `locales.${locale}.modules`,
+        `章节标题节数合计 ${moduleSum}，与全站通 ${expected} 节不一致`,
+      );
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* 主流程                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -969,6 +1055,7 @@ function main() {
 
   validateLinks(coursesBySlug, args);
   validateLessons(coursesBySlug);
+  validateBundleLessonCount(bundle);
   return report(args, files.length);
 }
 
