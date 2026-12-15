@@ -40,8 +40,23 @@ function originFor(env, request) {
 
 const BUY_PATH = /^\/buy\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
+/**
+ * 未登录去登录页时保留显式语言：`/buy/...?lang=en` → `/login?lang=en&next=...`。
+ * next 里也带上 lang，登录成功回跳购买页时仍然是英文，不会退回中文。
+ */
+function loginRedirectFor(url) {
+  const lang = url.searchParams.get("lang");
+  const explicit = lang === "en" || lang === "zh" ? lang : null;
+  const next = explicit ? `${url.pathname}?lang=${explicit}` : url.pathname;
+  const params = new URLSearchParams();
+  if (explicit) params.set("lang", explicit);
+  params.set("next", next);
+  return `/login?${params.toString()}`;
+}
+
 export async function handleBuyPage(request, env = {}) {
-  const match = BUY_PATH.exec(new URL(request.url).pathname);
+  const url = new URL(request.url);
+  const match = BUY_PATH.exec(url.pathname);
   if (!match) return null;
 
   const [, slug, plan] = match;
@@ -55,7 +70,7 @@ export async function handleBuyPage(request, env = {}) {
     return new Response(null, {
       status: 302,
       headers: {
-        location: `/login?next=${encodeURIComponent(new URL(request.url).pathname)}`,
+        location: loginRedirectFor(url),
         "cache-control": "no-store",
       },
     });
