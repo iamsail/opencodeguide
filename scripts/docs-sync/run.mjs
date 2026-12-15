@@ -88,7 +88,8 @@ async function main() {
       const { localUrlToMdxPath } = await import("./lib.mjs")
       try {
         existingZh = extractBody(
-          await fs.readFile(localUrlToMdxPath(item.localUrl), "utf8")
+          await fs.readFile(localUrlToMdxPath(item.localUrl), "utf8"),
+          { stripLocal: true }
         )
       } catch {
         /* create */
