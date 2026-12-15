@@ -66,7 +66,7 @@ export default async function SkillsPage() {
           <SkillsList skills={skills} locale="en" />
         </div>
 
-        <CourseCTA course="ai-coding-workflow" locale="en" placement="skills-index" />
+        <CourseCTA course="all-access" locale="en" placement="skills-index" />
       </div>
     </div>
   );

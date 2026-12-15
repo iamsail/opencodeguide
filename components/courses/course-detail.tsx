@@ -169,14 +169,21 @@ export function CourseDetail({
       : { href: "/contact", label: copy.detail.contactUs };
   const guarantee = content.guarantee ?? copy.detail.guaranteeFallback;
 
+  // 单套餐（plans.length === 1）不显示「选择版本 / 起」，避免误导；bundle 只有一个 $399 档。
+  const multiplePlans = course.plans.length > 1;
+  const primary = plans.find((item) => item.plan.id === "single") ?? plans[0];
+  const buyLabel = course.status === "preorder"
+    ? copy.detail.preorderNow
+    : CHECKOUT_REQUIRES_LOGIN
+      ? copy.detail.heroBuy
+      : copy.detail.buyNow;
+
   // 完成度口径（L1-a）：对外只说「共 N 节 · 免费试听 X 节」，不再暴露 ready/total。
   // bundle 的课时清单来自各单课 manifest，页面用 lessonCount 作为权威总节数。
   // EN 详情页没有英文正文/课时页，统计与试听入口回退到 zh 正文，避免出现「0 节试听」。
   const displayTotalLessons = hasLessons ? totalLessons : course.lessonCount;
+  const localeFreeLessons = getReadableLessons(course.slug, locale).filter((lesson) => lesson.free);
   const zhFreeLessons = getReadableLessons(course.slug, "zh").filter((lesson) => lesson.free);
-  const localeFreeLessons = getReadableLessons(course.slug, locale).filter(
-    (lesson) => lesson.free,
-  );
   const freeLessonCount = isBundle
     ? getTrackCourses().reduce(
         (sum, trackCourse) =>
@@ -186,36 +193,18 @@ export function CourseDetail({
     : localeFreeLessons.length > 0
       ? localeFreeLessons.length
       : zhFreeLessons.length;
-  const ownTrialLesson = modules.flatMap((module) => module.lessons).find(
-    (lesson) => lesson.slug && lesson.free,
-  );
-  const fallbackTrialLesson = (isBundle ? undefined : localeFreeLessons[0]) ?? zhFreeLessons[0];
-  const bundleTrial =
-    !ownTrialLesson && isBundle
-      ? getTrackCourses()
-          .map((trackCourse) => ({
-            trackCourse,
-            lesson:
-              getReadableLessons(trackCourse.slug, locale).find((item) => item.free) ??
-              getReadableLessons(trackCourse.slug, "zh").find((item) => item.free),
-          }))
-          .find((item) => item.lesson) ?? null
-      : null;
-  const trialHref = ownTrialLesson
-    ? `${localeBase}/${course.slug}/${ownTrialLesson.slug}`
-    : bundleTrial?.lesson
-      ? `/zh/courses/${bundleTrial.trackCourse.slug}/${bundleTrial.lesson.slug}`
+  const ownTrialLesson = modules
+    .flatMap((module) => module.lessons)
+    .find((lesson) => lesson.slug && lesson.free);
+  const fallbackTrialLesson = localeFreeLessons[0] ?? zhFreeLessons[0];
+  // 试听入口：bundle（全站通）不渲染试听按钮，避免和「四门课打包」承诺混淆。
+  const trialHref = isBundle
+    ? null
+    : ownTrialLesson
+      ? `${localeBase}/${course.slug}/${ownTrialLesson.slug}`
       : fallbackTrialLesson
         ? `/zh/courses/${course.slug}/${fallbackTrialLesson.slug}`
         : null;
-  const primary = plans.find((item) => item.plan.id === "single") ?? plans[0];
-  const multiplePlans = course.plans.length > 1;
-  const buyLabel =
-    course.status === "preorder"
-      ? copy.detail.preorderNow
-      : CHECKOUT_REQUIRES_LOGIN
-        ? copy.detail.heroBuy
-        : copy.detail.buyNow;
 
   return (
     <>
@@ -689,7 +678,7 @@ export function CourseDetail({
           </aside>
         </div>
 
-        {/* 375–1023px 首屏固定购买栏（L1-b） */}
+        {/* 375–1023px 首屏固定购买栏（L1-b）：滚到 #pricing 后自动隐藏 */}
         {primary && (
           <MobileBuyBar
             locale={locale}

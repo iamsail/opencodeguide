@@ -27,158 +27,189 @@ const REQUIRED = [
   {
     file: "app/(main)/en/(articles)/how-to-update-opencode/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "update-guide",
   },
   {
     file: "app/(main)/en/(docs)/cli-commands/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "cli-commands",
   },
   {
     file: "app/(main)/en/(docs)/mcp/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "mcp-hub",
   },
   {
     file: "app/(main)/en/(docs)/installation/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "installation",
   },
   {
     file: "app/(main)/en/(docs)/neovim-integration/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "neovim",
   },
   {
     file: "app/(main)/en/(docs)/docs/configure/agents/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "agents-config",
   },
   {
     file: "app/(main)/en/(articles)/opencode-claude/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "claude-integration",
   },
   {
     file: "app/(main)/en/(docs)/opencode-skills/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "skills",
   },
   {
     file: "app/(main)/en/(articles)/oh-my-opencode-best-practices/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "oh-my-opencode",
   },
   {
     file: "app/(main)/en/(docs)/opencode-with-ollama/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "ollama",
   },
   {
     file: "app/(main)/en/(docs)/use-cases/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "use-cases",
   },
   {
     file: "app/(main)/en/(articles)/opencode-mcp/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "opencode-mcp",
   },
   {
     file: "app/(main)/en/(docs)/what-is-opencode/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "what-is-opencode",
   },
   {
     file: "app/(main)/en/(articles)/opencode-mcp-playwright/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "playwright-mcp",
   },
   {
     file: "app/(main)/en/(docs)/oh-my-opencode/quick-start/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "oh-my-opencode-quickstart",
   },
   {
     file: "app/(main)/en/(docs)/oh-my-opencode/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "oh-my-opencode-hub",
   },
   {
     file: "app/(main)/en/(articles)/opencode-anthropic-auth/page.mdx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "anthropic-auth",
   },
   {
     file: "app/(main)/en/skills/page.tsx",
     locale: "en",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "skills-index",
   },
   {
     file: "app/(zh)/zh/(articles)/opencode-shi-yong/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "tutorial-zh",
   },
   {
     file: "app/(zh)/zh/docs/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "docs-home-zh",
   },
   {
     file: "app/(zh)/zh/docs/troubleshooting/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "troubleshooting-zh",
   },
   {
     file: "app/(zh)/zh/docs/intro/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "intro-zh",
   },
   {
     file: "app/(zh)/zh/docs/config/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "config-zh",
   },
   {
     file: "app/(zh)/zh/(articles)/install/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "install-zh",
   },
   {
     file: "app/(zh)/zh/(articles)/how-to-update-opencode/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "update-guide-zh",
   },
   {
     file: "app/(zh)/zh/(articles)/opencode-claude/page.mdx",
     locale: "zh",
-    course: "ai-coding-workflow",
+    course: "all-access",
     placement: "claude-integration-zh",
+  },
+];
+
+/**
+ * 正文「学习意图位」的紧凑课程卡（CourseIntentCard）。
+ * 它们和页尾 <CourseCTA> 同时存在，placement 必须与页尾不同。
+ */
+const REQUIRED_INTENT = [
+  {
+    file: "app/(main)/en/(docs)/installation/page.mdx",
+    locale: "en",
+    course: "ai-coding-workflow",
+    placement: "install-intent",
+  },
+  {
+    file: "app/(main)/en/(articles)/how-to-update-opencode/page.mdx",
+    locale: "en",
+    course: "ai-coding-workflow",
+    placement: "update-intent",
+  },
+  {
+    file: "app/(main)/en/(docs)/what-is-opencode/page.mdx",
+    locale: "en",
+    course: "ai-coding-workflow",
+    placement: "intro-intent",
+  },
+  {
+    file: "app/(zh)/zh/(articles)/how-to-update-opencode/page.mdx",
+    locale: "zh",
+    course: "ai-coding-workflow",
+    placement: "update-intent-zh",
   },
 ];
 
@@ -193,6 +224,12 @@ function read(file) {
 function attr(source, name) {
   const match = source.match(new RegExp(`${name}="([^"]+)"`));
   return match?.[1] ?? null;
+}
+
+/** 取某个组件在源码里的第一个开标签，避免把同页其他组件的 placement 误当成它的 */
+function openingTag(source, component) {
+  const match = source.match(new RegExp(`<${component}\\b[^>]*>`));
+  return match?.[0] ?? null;
 }
 
 function walk(dir, collected = []) {
@@ -226,6 +263,9 @@ function main() {
   }
   if (!ctaLink?.includes("utm_medium")) {
     errors.push("components/courses/course-cta-link.tsx 没有给课程链接加 UTM 归因参数");
+  }
+  if (!ctaLink?.includes("data-placement={placement}")) {
+    errors.push("components/courses/course-cta-link.tsx 的链接缺少 data-placement 属性");
   }
 
   // 教程是这一轮的主承接页，站内入口不能只剩侧栏一条。
@@ -265,14 +305,15 @@ function main() {
       errors.push(`缺少页面：${item.file}`);
       continue;
     }
-    if (!source.includes("<CourseCTA")) {
+    const tag = openingTag(source, "CourseCTA");
+    if (!tag) {
       errors.push(`缺少 <CourseCTA>：${item.file}`);
       continue;
     }
 
-    const course = attr(source, "course");
-    const locale = attr(source, "locale");
-    const placement = attr(source, "placement");
+    const course = attr(tag, "course");
+    const locale = attr(tag, "locale");
+    const placement = attr(tag, "placement");
 
     if (course !== item.course) {
       errors.push(`${item.file}: course 应为 "${item.course}"，实际 "${course ?? "缺失"}"`);
@@ -285,10 +326,38 @@ function main() {
     }
   }
 
+  for (const item of REQUIRED_INTENT) {
+    const source = read(item.file);
+    if (source === null) {
+      errors.push(`缺少页面：${item.file}`);
+      continue;
+    }
+    const tag = openingTag(source, "CourseIntentCard");
+    if (!tag) {
+      errors.push(`缺少 <CourseIntentCard>：${item.file}`);
+      continue;
+    }
+
+    const course = attr(tag, "course");
+    const locale = attr(tag, "locale");
+    const placement = attr(tag, "placement");
+
+    if (course !== item.course) {
+      errors.push(`${item.file}: CourseIntentCard course 应为 "${item.course}"，实际 "${course ?? "缺失"}"`);
+    }
+    if (locale !== item.locale) {
+      errors.push(`${item.file}: CourseIntentCard locale 应为 "${item.locale}"，实际 "${locale ?? "缺失"}"`);
+    }
+    if (placement !== item.placement) {
+      errors.push(`${item.file}: CourseIntentCard placement 应为 "${item.placement}"，实际 "${placement ?? "缺失"}"`);
+    }
+  }
+
   // 全站扫描：同一个 placement 只能出现一次，否则 GA4 无法按页面归因。
+  // 页尾 <CourseCTA> 与正文 <CourseIntentCard> 共享同一命名空间，新旧位点不能撞名。
   for (const file of walk(path.join(ROOT, "app"))) {
     const source = fs.readFileSync(file, "utf8");
-    for (const match of source.matchAll(/<CourseCTA\b[^>]*>/g)) {
+    for (const match of source.matchAll(/<CourseCTA\b[^>]*>|<CourseIntentCard\b[^>]*>/g)) {
       const placement = attr(match[0], "placement");
       if (!placement) continue;
       const relative = path.relative(ROOT, file);
@@ -313,7 +382,7 @@ function main() {
   }
 
   console.log(
-    `✔ 文档课程 CTA 正常：${REQUIRED.length} 个位点，placement 唯一，course / locale 与清单一致`,
+    `✔ 文档课程 CTA 正常：${REQUIRED.length} 个页尾位点 + ${REQUIRED_INTENT.length} 个意图位，placement 唯一，course / locale 与清单一致`,
   );
   return 0;
 }

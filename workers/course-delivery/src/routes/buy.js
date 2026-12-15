@@ -40,6 +40,40 @@ function originFor(env, request) {
 
 const BUY_PATH = /^\/buy\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
+/**
+ * 未登录去登录页时保留显式语言与 return_to：
+ *   `/buy/...?lang=en` → `/login?lang=en&next=...`
+ *   `/buy/...?return_to=...` → next 里也带 return_to，登录后仍能返回原课程页。
+ */
+function loginRedirectFor(url, returnTo = null) {
+  const lang = url.searchParams.get("lang");
+  const explicit = lang === "en" || lang === "zh" ? lang : null;
+  const nextParams = new URLSearchParams();
+  if (explicit) nextParams.set("lang", explicit);
+  if (returnTo) nextParams.set("return_to", returnTo);
+  const next = nextParams.toString() ? `${url.pathname}?${nextParams.toString()}` : url.pathname;
+  const params = new URLSearchParams();
+  if (explicit) params.set("lang", explicit);
+  params.set("next", next);
+  if (returnTo) params.set("return_to", returnTo);
+  return `/login?${params.toString()}`;
+}
+
+/**
+ * GA4 埋点透传：公开站在跳转购买页前会把 `_ga` 的 client_id 和文档位点
+ * （utm_campaign）挂到查询串上。这里只接受白名单形状，避免把任意字符串
+ * 带进 Stripe metadata 或 GA4。
+ */
+const SAFE_DIMENSION = /^[a-z0-9_-]{1,64}$/i;
+const SAFE_CLIENT_ID = /^\d+\.\d+$/;
+
+function readSafeParam(params, name, pattern) {
+  const raw = params?.get?.(name);
+  if (typeof raw !== "string") return null;
+  const value = raw.trim();
+  return pattern.test(value) ? value : null;
+}
+
 export async function handleBuyPage(request, env = {}) {
   const url = new URL(request.url);
   const match = BUY_PATH.exec(url.pathname);
@@ -54,17 +88,10 @@ export async function handleBuyPage(request, env = {}) {
   });
 
   if (!session.valid) {
-    // 保留 return_to：登录后回到 /buy 时仍能「返回原课程页」
-    const nextPath = returnTo
-      ? `${url.pathname}?return_to=${encodeURIComponent(returnTo)}`
-      : url.pathname;
-    const location = returnTo
-      ? `/login?next=${encodeURIComponent(nextPath)}&return_to=${encodeURIComponent(returnTo)}`
-      : `/login?next=${encodeURIComponent(url.pathname)}`;
     return new Response(null, {
       status: 302,
       headers: {
-        location,
+        location: loginRedirectFor(url, returnTo),
         "cache-control": "no-store",
       },
     });
@@ -83,7 +110,13 @@ export async function handleBuyPage(request, env = {}) {
       planLabel: entry.planLabel,
       total: formatPrice(entry, locale),
       accent: entry.accent ?? null,
-      form: { course: slug, plan },
+      form: {
+        course: slug,
+        plan,
+        // 公开站透传；缺失时 webhook 回退到 Stripe session id / course_page
+        gaClientId: readSafeParam(url.searchParams, "ga_client_id", SAFE_CLIENT_ID),
+        placement: readSafeParam(url.searchParams, "placement", SAFE_DIMENSION),
+      },
       returnTo,
     }),
   );
@@ -106,6 +139,9 @@ export async function handleCheckout(request, env = {}) {
   const form = await request.formData().catch(() => null);
   const slug = String(form?.get("course") ?? "").trim();
   const plan = String(form?.get("plan") ?? "").trim();
+  // 埋点参数只做透传，校验不过就丢；不影响下单
+  const gaClientId = readSafeParam(form, "ga_client_id", SAFE_CLIENT_ID);
+  const placement = readSafeParam(form, "placement", SAFE_DIMENSION);
   const entry = getCatalogEntry(env, slug, plan);
   if (!entry) {
     console.warn(`[checkout] 未配置的课程/计划：${slug}:${plan}`);
@@ -150,6 +186,9 @@ export async function handleCheckout(request, env = {}) {
         plan_id: plan,
         course_title: entry.title,
         plan_label: entry.planLabel,
+        // purchase 事件的自定义维度：与 course_cta_click 的命名保持一致
+        ...(gaClientId ? { ga_client_id: gaClientId } : {}),
+        ...(placement ? { placement } : {}),
       },
     });
 

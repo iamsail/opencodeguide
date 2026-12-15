@@ -29,32 +29,6 @@
           "7-day no-questions refund"
         ]
       }
-    },
-    {
-      "id": "pro",
-      "priceUSD": 179,
-      "priceCNYRef": 1299,
-      "compareAtUSD": 249,
-      "badge": {
-        "zh": "推荐",
-        "en": "Recommended"
-      },
-      "features": {
-        "zh": [
-          "包含「单课版」全部内容",
-          "一次站点 SEO 体检（60 分钟，含录屏与改法清单）",
-          "关键词与内容日历模板",
-          "60 天社群答疑",
-          "Google Search Console 数据解读陪跑"
-        ],
-        "en": [
-          "Everything in the Single plan",
-          "One 60-minute SEO audit with recording and fix list",
-          "Keyword and content calendar templates",
-          "60 days of community support",
-          "Search Console interpretation walkthrough"
-        ]
-      }
     }
   ],
   "locales": {
@@ -167,7 +141,7 @@
       ],
       "seo": {
         "title": "出海网站 SEO 课程：多语言站点的流量飞轮",
-        "description": "面向出海产品的 SEO 工程课：多语言架构与 hreflang、技术 SEO、结构化数据、内容生产流水线、外链分发与 Search Console 度量，24 节课建立可迭代的增长系统。"
+        "description": "面向出海产品的 SEO 工程课：多语言架构与 hreflang、技术 SEO、结构化数据、内容生产流水线、外链分发与 Search Console 度量，27 节课建立可迭代的增长系统。"
       },
       "instructor": {
         "name": "OpenCode Guide 课程组",
@@ -285,7 +259,7 @@
       ],
       "seo": {
         "title": "Global Site SEO Course — The Multilingual Traffic Flywheel",
-        "description": "An SEO engineering course for global products: multilingual architecture and hreflang, technical SEO, structured data, content pipelines, distribution and Search Console measurement. 24 lessons."
+        "description": "An SEO engineering course for global products: multilingual architecture and hreflang, technical SEO, structured data, content pipelines, distribution and Search Console measurement. 27 lessons."
       },
       "instructor": {
         "name": "OpenCode Guide Course Team",

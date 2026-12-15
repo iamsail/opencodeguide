@@ -222,6 +222,89 @@ test("/buy 未登录 + return_to：302 到登录页且原样保留回跳", async
   );
 });
 
+test("/buy 未登录且带 lang=en：登录页与回跳都保留英文", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request("https://learn.test/buy/ai-coding-workflow/single?lang=en", {
+      headers: { "accept-language": "zh-CN" },
+    }),
+    env,
+  );
+
+  assert.equal(response.status, 302);
+  const location = response.headers.get("location");
+  assert.match(location, /^\/login\?lang=en&next=/);
+  const next = new URLSearchParams(location.split("?")[1]).get("next");
+  assert.equal(next, "/buy/ai-coding-workflow/single?lang=en");
+});
+
+test("GET /login?lang=en：Accept-Language 为中文时仍渲染英文", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request("https://learn.test/login?lang=en&next=%2Fbuy%2Fai-coding-workflow%2Fsingle%3Flang%3Den", {
+      headers: { "accept-language": "zh-CN,zh;q=0.9" },
+    }),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>Sign in · Course library<\/title>/);
+  assert.match(html, /Sign in to start learning/);
+});
+
+test("GET /login?lang=zh：Accept-Language 为英文时渲染中文", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request("https://learn.test/login?lang=zh", {
+      headers: { "accept-language": "en-US,en;q=0.9" },
+    }),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /<html lang="zh-CN">/);
+  assert.match(html, /登录后开始学习/);
+});
+
+test("GET /login 无 lang：继续按 Accept-Language 回退", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request("https://learn.test/login", { headers: { "accept-language": "en-US,en;q=0.9" } }),
+    env,
+  );
+  const html = await response.text();
+
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /Sign in to start learning/);
+});
+
+test("OAuth 回调保留带 lang 的回跳地址", async () => {
+  const stub = stubFetch();
+  try {
+    const env = makeEnv();
+    const start = await worker.fetch(
+      new Request("https://learn.test/auth/google?next=%2Fbuy%2Fai-coding-workflow%2Fsingle%3Flang%3Den"),
+      env,
+    );
+    const state = new URL(start.headers.get("location")).searchParams.get("state");
+
+    const callback = await worker.fetch(
+      new Request(`https://learn.test/auth/google/callback?code=code-1&state=${encodeURIComponent(state)}`, {
+        headers: { cookie: cookieHeader(start) },
+      }),
+      env,
+    );
+
+    assert.equal(callback.status, 302);
+    assert.equal(callback.headers.get("location"), "/buy/ai-coding-workflow/single?lang=en");
+  } finally {
+    stub.restore();
+  }
+});
+
 test("/buy 已登录：显示课程与价格", async () => {
   const env = makeEnv();
   const response = await worker.fetch(
@@ -236,6 +319,95 @@ test("/buy 已登录：显示课程与价格", async () => {
   assert.match(html, /AI 编程实战/);
   assert.match(html, /\$79/);
   assert.match(html, /action="\/checkout"/);
+});
+
+test("/buy 已登录：透传 ga_client_id / placement 到下单表单", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request(
+      "https://learn.test/buy/ai-coding-workflow/single?ga_client_id=123456789.1700000000&placement=tutorial-zh",
+      { headers: { cookie: await sessionCookie(env) } },
+    ),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /name="ga_client_id" value="123456789\.1700000000"/);
+  assert.match(html, /name="placement" value="tutorial-zh"/);
+});
+
+test("/buy 忽略非法透传参数（不能把任意字符串带进 Stripe metadata）", async () => {
+  const env = makeEnv();
+  const response = await worker.fetch(
+    new Request(
+      'https://learn.test/buy/ai-coding-workflow/single?ga_client_id=%3Cscript%3E&placement=../../etc',
+      { headers: { cookie: await sessionCookie(env) } },
+    ),
+    env,
+  );
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(html, /name="ga_client_id"/);
+  assert.doesNotMatch(html, /name="placement"/);
+});
+
+test("POST /checkout：GA 透传参数写入 Checkout metadata", async () => {
+  const stub = stubFetch();
+  try {
+    const env = makeEnv();
+    const response = await worker.fetch(
+      new Request("https://learn.test/checkout", {
+        method: "POST",
+        headers: {
+          cookie: await sessionCookie(env),
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          course: "ai-coding-workflow",
+          plan: "single",
+          ga_client_id: "123456789.1700000000",
+          placement: "tutorial-zh",
+        }).toString(),
+      }),
+      env,
+    );
+
+    assert.equal(response.status, 303);
+    const sessionCall = stub.calls.find((call) => call.url === "https://api.stripe.com/v1/checkout/sessions");
+    const body = new URLSearchParams(sessionCall.init.body);
+    assert.equal(body.get("metadata[ga_client_id]"), "123456789.1700000000");
+    assert.equal(body.get("metadata[placement]"), "tutorial-zh");
+  } finally {
+    stub.restore();
+  }
+});
+
+test("POST /checkout：非法 GA 参数被丢弃，不影响下单", async () => {
+  const stub = stubFetch();
+  try {
+    const env = makeEnv();
+    const response = await worker.fetch(
+      new Request("https://learn.test/checkout", {
+        method: "POST",
+        headers: {
+          cookie: await sessionCookie(env),
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        body: "course=ai-coding-workflow&plan=single&ga_client_id=<script>&placement=../../etc",
+      }),
+      env,
+    );
+
+    assert.equal(response.status, 303);
+    const sessionCall = stub.calls.find((call) => call.url === "https://api.stripe.com/v1/checkout/sessions");
+    const body = new URLSearchParams(sessionCall.init.body);
+    assert.equal(body.get("metadata[ga_client_id]"), null);
+    assert.equal(body.get("metadata[placement]"), null);
+  } finally {
+    stub.restore();
+  }
 });
 
 test("POST /checkout：创建 Customer + Checkout Session 并跳转 Stripe", async () => {

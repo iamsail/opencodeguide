@@ -5,6 +5,7 @@ import { Callout } from '@/components/docs-mdx/callout'
 import { Card, CardGroup } from '@/components/docs-mdx/card'
 import { CodeTabs } from '@/components/docs-mdx/code-tabs'
 import { CourseCTA } from '@/components/courses/course-cta'
+import { CourseIntentCard } from '@/components/courses/course-intent-card'
 import { ArticleJsonLd } from '@/components/articles/article-jsonld'
 import { TutorialFaqJsonLd } from '@/components/articles/tutorial-faq-jsonld'
 
@@ -15,6 +16,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     CardGroup,
     CodeTabs,
     CourseCTA,
+    CourseIntentCard,
     ArticleJsonLd,
     TutorialFaqJsonLd,
     h1: ({ children }) => (

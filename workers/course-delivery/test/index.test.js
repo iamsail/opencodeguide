@@ -147,6 +147,24 @@ test("/health 只暴露布尔开关，不泄露密钥", async () => {
   assert.ok(!text.includes(env.RESEND_API_KEY));
 });
 
+test("/health 报告 GA4 purchase 回传开关，但不泄露 api secret", async () => {
+  const off = createTestEnv({ db: createFakeD1() });
+  const offPayload = await (
+    await worker.fetch(new Request("https://worker.test/health"), off)
+  ).json();
+  assert.equal(offPayload.bindings.ga4, false);
+
+  const on = createTestEnv({
+    db: createFakeD1(),
+    overrides: { GA4_MEASUREMENT_ID: "G-TEST123", GA4_API_SECRET: "ga4_super_secret" },
+  });
+  const onPayload = await (
+    await worker.fetch(new Request("https://worker.test/health"), on)
+  ).json();
+  assert.equal(onPayload.bindings.ga4, true);
+  assert.ok(!JSON.stringify(onPayload).includes("ga4_super_secret"));
+});
+
 test("未知路由：404", async () => {
   const env = createTestEnv({ db: createFakeD1() });
   const response = await worker.fetch(new Request("https://worker.test/nope"), env);

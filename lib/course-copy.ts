@@ -13,12 +13,12 @@ export const COURSE_COPY = {
       title: "课程",
       lead: "面向出海开发者的实战课程：把 AI 编程、独立开发、跨境电商与全球增长，拆成可以照着做的步骤。",
       subLead:
-        "每门课都配有模板仓库、检查清单与真实项目演练。一次购买，永久观看，内容持续更新。",
+        "每门课都配有检查清单与真实项目演练。一次购买，永久观看，现有课程 1 年内更新免费。",
       stats: [
         { value: "4", label: "门实战课程" },
         { value: "123", label: "节图文课" },
         { value: "18", label: "小时阅读量" },
-        { value: "永久", label: "观看与更新" },
+        { value: "永久", label: "观看" },
       ],
       tracksTitle: "四条学习路线",
       tracksLead: "按你的阶段选课，也可以直接拿下全站通。",
@@ -71,7 +71,7 @@ export const COURSE_COPY = {
       instructorTitle: "讲师",
       faqTitle: "常见问题",
       pricingTitle: "选择版本",
-      pricingLead: "两个版本内容相同，Pro 版额外提供模板仓库、答疑与 1:1 诊断。",
+      pricingLead: "当前开售单课版；Pro 版（含 1:1 诊断等增值服务）筹备中，暂不开售。",
       singlePlanTitle: "课程包含",
       singlePlanLead: "一次购买，永久观看；以美元结算，由 Stripe 安全处理支付。",
       loginNote: "购买前需用 Google 账号登录，课程权限绑定该账号邮箱。",
@@ -124,15 +124,15 @@ export const COURSE_COPY = {
         {
           title: "查收开通邮件",
           detail:
-            "Stripe 会发送付款收据，我们随后发送观看链接与资料包。若 10 分钟内没收到，请检查垃圾邮件。",
+            "Stripe 会发送付款收据；我们随后发送开通说明。若 10 分钟内没收到，请检查垃圾邮件。",
         },
         {
-          title: "加入课程社群",
-          detail: "邮件中会附带社群邀请链接（Discord / 微信群），用于答疑与作业点评。",
+          title: "站内即时解锁",
+          detail: "付款成功后课程权限会自动绑定购买邮箱，用该邮箱登录即可站内阅读已购课程。",
         },
         {
           title: "从第一模块开始",
-          detail: "建议先看课程导学与模块 1，再按模块顺序推进；遇到问题直接到社群提问。",
+          detail: "建议先看课程导学与模块 1，再按模块顺序推进；遇到问题可通过联系页面联系我们，通常 1 个工作日内回复。",
         },
       ],
       purchaseTitle: "你的订单",
@@ -149,7 +149,7 @@ export const COURSE_COPY = {
     faq: [
       {
         q: "课程是视频还是图文？",
-        a: "全部为图文文章，可永久回看；每节 8–12 分钟读完，Pro 版本另含模板仓库、社群与 1:1 诊断。",
+        a: "全部为图文文章，可永久回看；每节 8–12 分钟读完。Pro 版（含 1:1 诊断等增值服务）筹备中，暂不开售。",
       },
       {
         q: "购买后可以退款吗？",
@@ -161,7 +161,7 @@ export const COURSE_COPY = {
       },
       {
         q: "课程内容会更新吗？",
-        a: "会。工具与 API 变更会同步到课件与模板仓库，已购用户免费获取更新。",
+        a: "会。工具与 API 变更会同步更新到课件；现有课程购买后 1 年内更新免费。",
       },
       {
         q: "可以开票或团队采购吗？",
@@ -184,12 +184,12 @@ export const COURSE_COPY = {
       title: "Courses",
       lead: "Practical courses for developers going global: AI coding, indie SaaS, cross-border commerce and search growth, broken into steps you can follow.",
       subLead:
-        "Every course ships with template repos, checklists and real project walkthroughs. Buy once, watch forever, updates included.",
+        "Every course includes checklists and real project walkthroughs. Buy once, watch forever, with free updates to existing courses for one year.",
       stats: [
         { value: "4", label: "practical courses" },
         { value: "123", label: "article lessons" },
         { value: "18", label: "hours of reading" },
-        { value: "Lifetime", label: "access and updates" },
+        { value: "Lifetime", label: "access" },
       ],
       tracksTitle: "Four learning tracks",
       tracksLead: "Pick by stage, or take the bundle.",
@@ -242,7 +242,7 @@ export const COURSE_COPY = {
       instructorTitle: "Instructor",
       faqTitle: "FAQ",
       pricingTitle: "Choose your plan",
-      pricingLead: "Same content in both plans; Pro adds the private repo, support and 1:1 review.",
+      pricingLead: "The Single plan is available now; the Pro plan (with 1:1 reviews and other extras) is in preparation and not on sale yet.",
       singlePlanTitle: "What's included",
       singlePlanLead: "One-time purchase, lifetime access. Charged in USD via Stripe.",
       loginNote: "Sign in with Google before checkout — access is tied to that account's email.",
@@ -300,16 +300,16 @@ export const COURSE_COPY = {
         {
           title: "Check your inbox",
           detail:
-            "Stripe sends the receipt; we follow up with your access link and resource pack. If it is missing after 10 minutes, check spam.",
+            "Stripe sends the receipt; we follow up with on-boarding instructions. If it is missing after 10 minutes, check spam.",
         },
         {
-          title: "Join the community",
-          detail: "The email includes an invite to our Discord / WeChat group for questions and reviews.",
+          title: "Unlock on-site",
+          detail: "Course access is bound to your purchase email. Sign in with that email to read every course you bought, right away.",
         },
         {
           title: "Start with module 1",
           detail:
-            "Watch the orientation and module 1, then work through the modules in order. Ask in the community any time.",
+            "Read the orientation and module 1, then work through the modules in order. If you get stuck, contact us and we usually reply within one business day.",
         },
       ],
       purchaseTitle: "Your order",
@@ -328,7 +328,7 @@ export const COURSE_COPY = {
     faq: [
       {
         q: "Video or article format?",
-        a: "Article-based with lifetime access. Each lesson is an 8–12 minute read; Pro plans add the template repo, community and 1:1 reviews.",
+        a: "Article-based with lifetime access. Each lesson is an 8–12 minute read. The Pro plan (1:1 reviews and other extras) is in preparation and not on sale yet.",
       },
       {
         q: "Can I get a refund?",
@@ -340,7 +340,7 @@ export const COURSE_COPY = {
       },
       {
         q: "Will content stay current?",
-        a: "Yes. Tool and API changes are synced into courseware and template repos; buyers get updates free.",
+        a: "Yes. Tool and API changes are synced into the courseware; existing courses include free updates for one year after purchase.",
       },
       {
         q: "Invoices or team licences?",
