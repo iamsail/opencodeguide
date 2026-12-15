@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenCode Starter Kit · $29 (Design)</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="demo-bar">
+  <strong>DEE-153 design file</strong>
+  <span>English / desktop + 375px</span>
+  <span class="spacer"></span>
+  <button id="btn-promo" type="button" aria-pressed="false">Price: $29</button>
+  <button id="btn-anno" type="button" aria-pressed="false">Show annotations</button>
+  <button id="btn-dark" type="button" aria-pressed="false">Dark preview</button>
+</div>
+
+<div class="promo-bar">
+  <div class="inner">
+    <span class="tag">Launch price</span>
+    <span>Get the Starter Kit for <strong>$19</strong> (regular $29). Price returns to $29 when the launch window ends.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#">OpenCode Guide</a>
+    <nav class="site-nav">
+      <a href="#">Courses</a>
+      <a href="#">AI API</a>
+      <a href="#">Docs</a>
+      <a href="#">Skills</a>
+    </nav>
+    <div class="header-actions">
+      <span>Search</span>
+      <span>Theme</span>
+      <button class="lang-toggle" type="button">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#">All courses</a>
+      <span class="sep">/</span>
+      <span class="current">OpenCode Starter Kit</span>
+    </nav>
+
+    <div class="anno-legend">
+      <b>Legend</b>　Blue = structure (S); orange = analytics (E); purple = component reuse (C).
+      Event names and <code>placement</code> values are listed in the spec.
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-anno="S1 Hero · price + CTA within 375px fold">
+      <div class="hero-copy">
+        <div class="eyebrow-row">
+          <span class="eyebrow">OpenCode Starter Kit</span>
+          <span class="pill live"><span class="dot"></span>Available now</span>
+          <span class="pill promo">Launch price $19</span>
+        </div>
+
+        <h1>Set up OpenCode properly — in one afternoon.</h1>
+
+        <p class="lede">
+          Skip the 123-lesson course. A focused English quickstart and a copy-paste template pack take you from install to a working AGENTS.md and MCP setup.
+        </p>
+      </div>
+
+      <aside class="price-card" id="pricing" data-anno="E1 Price view · starter_kit_price_view">
+        <div class="cap">
+          <span>Starter Kit · everything included</span>
+          <span class="safe">Secure checkout</span>
+        </div>
+        <div class="price-body">
+          <div class="price-row">
+            <span class="price-now" data-price-now>$29</span>
+            <span class="price-was" data-price-was hidden>$29</span>
+            <span class="price-ref">one-time</span>
+          </div>
+          <div class="price-label">
+            <span class="regular-note">One-time purchase. Lifetime access. Same price in every region.</span>
+            <span class="promo-note">Launch price $19 (regular $29). Returns to $29 after the launch window.</span>
+          </div>
+
+          <a class="cta" href="#" data-anno="E2 Buy CTA · starter_kit_buy_click · placement=price-block">
+            Get the Starter Kit <span class="arrow">→</span>
+          </a>
+
+          <div class="trust">
+            <span>✓ 7-day no-questions refund</span>
+            <span>✓ Google sign-in required; access is tied to your email</span>
+            <span>✓ Visa / Mastercard / Amex / Apple Pay / Google Pay</span>
+          </div>
+
+          <ul class="price-features">
+            <li><span class="check">✓</span>English quickstart (4 chapters)</li>
+            <li><span class="check">✓</span>AGENTS.md + MCP template pack</li>
+            <li><span class="check">✓</span>$29 credit toward the $399 All-Access Pass</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="hero-values">
+        <div class="meta-row">
+          <span>▤ English quickstart</span>
+          <span>◷ ~45 min</span>
+          <span>⌘ Copy-paste templates</span>
+        </div>
+        <ul class="value-list">
+          <li><span class="check">✓</span>Install OpenCode locally without following stale tutorials</li>
+          <li><span class="check">✓</span>Configure providers and token costs so you know where spend goes</li>
+          <li><span class="check">✓</span>Turn AGENTS.md and MCP into a reusable workflow, not one-off config</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= WHAT YOU GET ================= -->
+    <section class="section" id="included" data-anno="S2 Deliverables (4 value anchors)">
+      <div class="section-head">
+        <p class="kicker">What you get</p>
+        <h2>Not more content — a path that actually runs</h2>
+        <p>Four deliverables in one purchase. No subscription, no community gate, no upsell required to start.</p>
+      </div>
+
+      <div class="deliver-grid">
+        <article class="deliver-card">
+          <div class="ico">01</div>
+          <div>
+            <h3>English quickstart</h3>
+            <p>Install / first session / AGENTS.md / MCP config. Written in English, with commands you can paste as-is.</p>
+            <span class="value-tag">4 chapters · ~45 min</span>
+          </div>
+        </article>
+        <article class="deliver-card">
+          <div class="ico">02</div>
+          <div>
+            <h3>AGENTS.md + MCP template pack</h3>
+            <p>Project-level and directory-level examples plus common MCP configs. Language-neutral and ready to adapt.</p>
+            <span class="value-tag">Copy-paste ready</span>
+          </div>
+        </article>
+        <article class="deliver-card">
+          <div class="ico">03</div>
+          <div>
+            <h3>7-day no-questions refund</h3>
+            <p>Send one email and we refund the original payment method. No reason required.</p>
+            <span class="value-tag">Zero risk</span>
+          </div>
+        </article>
+        <article class="deliver-card">
+          <div class="ico">04</div>
+          <div>
+            <h3>$29 credit toward All-Access</h3>
+            <p>Upgrade later and the full amount of this purchase comes off the $399 All-Access Pass.</p>
+            <span class="value-tag">No double paying</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= QUICKSTART OUTLINE ================= -->
+    <section class="section" id="outline" data-anno="S3 English quickstart outline + scope boundary">
+      <div class="section-head">
+        <p class="kicker">Inside the kit</p>
+        <h2>Four chapters, in the order you actually need them</h2>
+        <p>Each chapter is 5–10 minutes and ends with something working in your own project.</p>
+      </div>
+
+      <div class="outline-wrap">
+        <div class="outline">
+          <div class="outline-row">
+            <span class="num">01</span>
+            <div>
+              <div class="t">Install: local-first setup</div>
+              <div class="d">Pick the right install path and verify your first command.</div>
+            </div>
+            <span class="badge">Free preview</span>
+          </div>
+          <div class="outline-row">
+            <span class="num">02</span>
+            <div>
+              <div class="t">Your first session: from prompt to diff</div>
+              <div class="d">Run a small task through read → edit → verify.</div>
+            </div>
+          </div>
+          <div class="outline-row">
+            <span class="num">03</span>
+            <div>
+              <div class="t">AGENTS.md: rules that stick</div>
+              <div class="d">Root and directory-level rules so the agent stays on target.</div>
+            </div>
+          </div>
+          <div class="outline-row">
+            <span class="num">04</span>
+            <div>
+              <div class="t">MCP config: connect real tools</div>
+              <div class="d">Add common MCP servers with safe, reusable config.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="scope-card">
+          <h3>Not included in this kit</h3>
+          <ul>
+            <li>Translated Chinese course lessons (planned later)</li>
+            <li>Private template repository and weekly updates</li>
+            <li>Community support or 1:1 reviews</li>
+            <li>Any promise of future courses</li>
+          </ul>
+          <p class="scope-note">This is the English starter path, not the full Chinese course translated. Need the full program? The $399 All-Access Pass includes 4 courses and 123 lessons.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FIT ================= -->
+    <section class="section" id="fit" data-anno="S4 Who it's for / not for">
+      <div class="section-head">
+        <p class="kicker">Is this for you?</p>
+        <h2>Built for getting unstuck fast, not for finishing a full curriculum</h2>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-card">
+          <h3><span class="check">✓</span>Get it if</h3>
+          <ul>
+            <li>You just installed OpenCode — or are about to — and want fewer dead ends</li>
+            <li>You are stuck on providers, AGENTS.md or MCP configuration</li>
+            <li>You want adaptable templates instead of another long article</li>
+            <li>You are not ready for $399 and want a $29 way to validate</li>
+          </ul>
+        </div>
+        <div class="fit-card no">
+          <h3>Skip it if</h3>
+          <ul>
+            <li>You need the complete 4-course program → see All-Access</li>
+            <li>You want community support or 1:1 reviews</li>
+            <li>You only want free material → the docs and free preview are enough</li>
+            <li>You expect the full Chinese course in English — the kit is a quickstart</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REFUND ================= -->
+    <section class="section" id="refund" data-anno="S5 Refund detail + expand event">
+      <div class="section-head">
+        <p class="kicker">Refund</p>
+        <h2>Not happy within 7 days? Full refund.</h2>
+      </div>
+
+      <div class="refund-highlight">
+        <span>◈</span>
+        <span>Email hello@opencodeguide.com with your order email. Refunds go back to the original payment method, usually within 5–10 business days. Access closes after the refund.</span>
+      </div>
+
+      <div class="fold">
+        <details data-anno="E3 Refund expand · starter_kit_refund_expand · placement=refund-section">
+          <summary>
+            Refund rules and common exceptions
+            <span class="chev">›</span>
+          </summary>
+          <div class="body">
+            <p>Request a full refund within 7 calendar days of purchase. No reason is required.</p>
+            <p>Repeated requests from the same account or an open chargeback are reviewed with the payment provider before processing.</p>
+            <p>After a refund, access to the kit and the $29 All-Access credit are revoked. Template files you already downloaded are not recalled, but updates stop.</p>
+            <p><a href="#" style="text-decoration:underline">Read the full refund policy</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" data-anno="S6 FAQ (price / credit / language / login)">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>Before you buy</h2>
+      </div>
+      <div class="fold">
+        <details>
+          <summary>How is this different from the $399 All-Access Pass?<span class="chev">›</span></summary>
+          <div class="body">
+            <p>The Starter Kit covers 5 core topics plus templates so you can get running. All-Access adds 4 full courses (123 lessons) and one year of updates. Upgrading applies your $29 as credit.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How does the $29 credit work?<span class="chev">›</span></summary>
+          <div class="body">
+            <p>After purchase, the upgrade page detects your account and shows $370. If it does not, email us from the order address and we will issue a credit code.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is the kit fully in English?<span class="chev">›</span></summary>
+          <div class="body">
+            <p>Yes. The quickstart and FAQ are written in English, and the template pack is language-neutral. The kit does not include translated Chinese course lessons; those are planned for a later release.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I access it after purchase?<span class="chev">›</span></summary>
+          <div class="body">
+            <p>Sign in with Google; access is tied to that email. After checkout you return to the site and the kit unlocks, with the template pack downloadable from your order page.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= UPSELL ================= -->
+    <section class="upsell" id="all-access" data-anno="S7 $399 upsell + click event">
+      <div>
+        <p class="kicker">Go further</p>
+        <h2>Want the whole AI coding workflow?</h2>
+        <p>The All-Access Pass includes four courses — AI coding, indie SaaS, multilingual SEO and cross-border e-commerce — 123 lessons in total, with one year of updates.</p>
+        <span class="credit">✓ Apply your $29 in full — upgrade for $370</span>
+      </div>
+      <div class="side">
+        <div class="amount">$399 <small>one-time</small></div>
+        <a class="cta" href="#" data-anno="E4 Upsell click · starter_kit_upsell_click · placement=price-aside">View All-Access →</a>
+        <div class="fine">7-day refund · same terms as the Starter Kit</div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final" id="buy" data-anno="S8 Final purchase CTA">
+      <div class="inner">
+        <div>
+          <h2>Get OpenCode set up today</h2>
+          <p>English quickstart plus template pack. One-time purchase, lifetime access, full refund within 7 days.</p>
+        </div>
+        <div class="buy-side">
+          <div class="price-inline">
+            <span class="now" data-price-now>$29</span>
+            <span class="was" data-price-was hidden>$29</span>
+            <span class="ref">one-time</span>
+          </div>
+          <a class="cta" href="#" data-anno="E5 Bottom buy CTA · starter_kit_buy_click · placement=bottom">Get the Starter Kit →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>
+      <strong>OpenCode Guide</strong> · Independent, community-driven resource. Not affiliated with the official OpenCode project.
+    </div>
+    <nav class="footer-links">
+      <a href="#">Courses</a>
+      <a href="#">Refund policy</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mobile-buybar" data-anno="E6 Mobile sticky buy bar · starter_kit_buy_click · placement=mobile-bar">
+  <div>
+    <div class="now" data-price-now>$29</div>
+    <div class="label">7-day refund</div>
+  </div>
+  <a class="cta" href="#">Get the Starter Kit →</a>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const body = document.body;
+  const promoBtn = document.getElementById('btn-promo');
+  const annoBtn = document.getElementById('btn-anno');
+  const darkBtn = document.getElementById('btn-dark');
+
+  function setPromo(on) {
+    body.classList.toggle('promo', on);
+    promoBtn.setAttribute('aria-pressed', String(on));
+    promoBtn.textContent = on ? 'Price: $19 launch' : 'Price: $29';
+    document.querySelectorAll('[data-price-now]').forEach(el => el.textContent = on ? '$19' : '$29');
+    document.querySelectorAll('[data-price-was]').forEach(el => { el.hidden = !on; });
+  }
+
+  function setAnno(on) {
+    body.classList.toggle('annotate', on);
+    annoBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  function setDark(on) {
+    body.classList.toggle('dark', on);
+    darkBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  setPromo(params.get('promo') === '1');
+  setAnno(params.get('annotate') === '1');
+  setDark(params.get('theme') === 'dark');
+  if (params.get('measure') === '1') {
+    const pick = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return sel + ': MISSING';
+      const r = el.getBoundingClientRect();
+      return sel + ': top=' + Math.round(r.top) + ' bottom=' + Math.round(r.bottom) + ' h=' + Math.round(r.height);
+    };
+    const pre = document.createElement('pre');
+    pre.id = 'measure';
+    pre.textContent = ['VIEWPORT ' + innerWidth + 'x' + innerHeight,
+      pick('h1'), pick('.lede'), pick('.price-card'), pick('.price-now'),
+      pick('.price-card .cta'), pick('.value-list'), pick('.mobile-buybar'),
+      'DOCHEIGHT ' + document.documentElement.scrollHeight].join('\n');
+    document.body.appendChild(pre);
+  }
+  if (params.get('bar') === '1') body.classList.add('show-bar');
+  if (params.get('demo') === '0') document.querySelector('.demo-bar').style.display = 'none';
+
+  const heroCta = document.querySelector('.price-card .cta');
+  if (heroCta && params.get('bar') !== '1') {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top < 0) body.classList.add('show-bar');
+        if (entry.isIntersecting) body.classList.remove('show-bar');
+      });
+    }, { threshold: 0 });
+    io.observe(heroCta);
+  }
+
+  promoBtn.addEventListener('click', () => setPromo(!body.classList.contains('promo')));
+  annoBtn.addEventListener('click', () => setAnno(!body.classList.contains('annotate')));
+  darkBtn.addEventListener('click', () => setDark(!body.classList.contains('dark')));
+</script>
+</body>
+</html>

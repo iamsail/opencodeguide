@@ -54,6 +54,9 @@ SYNC_REPORT.md
 # 生成的 SQL / 临时产物
 .tmp/
 
+# 设计稿压缩包与设计目录里的源文件重复（html / css / screenshots 已入库）
+design/*.zip
+
 # Stripe 资源 ID 映射（本地幂等用，含 test/live 环境相关 id）
 content/courses/stripe-products.json
 

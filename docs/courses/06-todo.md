@@ -1,6 +1,6 @@
 # 06 · TODO 与进度看板
 
-> 更新时间：2026-11-30（**公开站已发版，课程板块正式上线**；live 收款 + 真卡支付/退款验收通过；文章版内容 **123/123 节**）· 分支 `dev`
+> 更新时间：2026-12-15（§7.6 补记 2026-12-15 上线内容；其余内容基线 2026-11-30。**公开站已发版，课程板块正式上线**；live 收款 + 真卡支付/退款验收通过；文章版内容 **123/123 节**）· 分支 `dev`
 > 状态图例：`[x]` 已完成 · `[ ]` 未开始 · `[~]` 进行中 · `[!]` 需外部输入
 
 ## 0. 总览
@@ -190,3 +190,42 @@
 | 5 | ~~中文站首页 404~~ **已补 2026-12-10** | `app/(zh)/zh/page.tsx` | 新增中文首页：教程 / 文档 / 课程三个入口 + 四门课程卡，`/zh/` 不再 404；同时给教程增加一条站内入口 |
 | 6 | Resend 接入（体验项） | Cloudflare + Worker secret | `RESEND_API_KEY` 未配，开通信不发；交付已走站内。配好后新订单自动从 `skipped_no_resend` 转为正常发信，历史订单用 `POST /admin/resend` 补发 |
 | 7 | 测试单留存 | D1 `orders` | 2026-11-30 那笔 $1（`status=refunded`）建议保留做验收留痕；如需「第一单是真实客户」可手工删除 |
+
+## 7.6 课程导流 / 教程 SEO 上线后待办（2026-12-12）
+
+> 代码与部署已完成：26 个文档位点接入 `<CourseCTA>` + GA4 `course_cta_click` + UTM；`/zh/opencode-shi-yong` 重写并上线；`/zh/docs/usage` canonical 合并到教程；`/zh/install` 更新为 v2。2026-12-12 版本 `4891207`（PR #69）；2026-12-15 合并 #70/#71/#72/#73/#74/#75/#76/#79，最新线上版本 `9cfbe4b`。
+>
+> 当前阻塞：Google 尚未重抓 2026-12-12 部署后的页面。URL Inspection 显示教程页 `lastCrawlTime=2026-11-15T09:59:25Z`，`userCanonical` 仍是 `/zh/docs/usage/`；sitemap 已于 `2026-12-12T07:31:00Z` 下载，但没有重抓。
+
+### 已完成（2026-12-12）
+
+- [x] 26 个高流量文档位点接入课程 CTA，含 GA4 `course_cta_click` 与 UTM
+- [x] 教程重写、静态目录/锚点、FAQPage JSON-LD、免费试听页课程 CTA
+- [x] 线上 CTA 真实点击验证（`tutorial-zh` / `troubleshooting-zh` / `update-guide` / `free-lesson`）
+- [x] sitemap 重新提交；教程页 `lastmod=2026-12-12T07:29:48Z`
+- [x] 2026-12-15 上线：文档 CTA 主入口切全站通、4 个正文意图卡、GA4 purchase 回传、移动端课程入口、购买面 L1 修复、`/buy` 登录语言保留
+- [x] 2026-12-15 修复周更同步：上游译文更新时保留 `opencodeguide:local:*` 本地区块，避免覆盖课程 CTA 与教程内链（#79）
+
+### 需要人工完成
+
+- [ ] **GSC 手动 Request Indexing（最重要）**
+  - 打开 [Google Search Console](https://search.google.com/search-console)，选中 `opencodeguide.com`
+  - 顶部「检查任何网址」，依次输入并点「请求编入索引」：
+    - `https://opencodeguide.com/zh/opencode-shi-yong/`
+    - `https://opencodeguide.com/zh/docs/usage/`
+    - `https://opencodeguide.com/zh/install/`
+    - `https://opencodeguide.com/zh/`
+- [ ] **GA4 注册自定义维度**
+  - 管理 → 自定义定义 → 创建自定义维度，事件范围，分别创建：
+    - `placement`
+    - `course`
+    - `cta`
+    - `locale`
+  - 否则 `course_cta_click` 能收到，但报表里拆不开。
+- [ ] **1–3 天后复查**
+  - 重新跑 URL Inspection，确认 `/zh/opencode-shi-yong/` 的 `lastCrawlTime` 变成 2026-12-12 之后。
+  - 跑 `npm run seo:tutorial`；基线是 `opencode 教程` 10 曝光 / 0 点击 / 均位 11.5。
+  - 目标：均位 ≤ 5；至少先看是否从 11.5 下降。
+- [ ] **复查后决定**
+  - 若已重抓但排名没动：检查 GSC 的 canonical/页面归属，必要时继续补内链或内容。
+  - 若仍未重抓：不要反复改页面；页面改动会刷新 `lastmod`，反而干扰抓取判断。
