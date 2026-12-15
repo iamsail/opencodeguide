@@ -43,7 +43,12 @@ export type CourseCtaPlacement =
   | "tutorial-zh"
   | "docs-home-zh"
   | "free-lesson"
-  | "install-zh";
+  | "install-zh"
+  | "install-intent"
+  | "install-intent-zh"
+  | "update-intent"
+  | "update-intent-zh"
+  | "intro-intent";
 
 export interface CourseCtaClickPayload {
   course: string;

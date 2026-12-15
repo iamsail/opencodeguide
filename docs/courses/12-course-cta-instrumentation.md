@@ -53,6 +53,19 @@
 
 > 26 个文档位点的主按钮统一指向 `all-access`（$399 全站通）详情页，原单课 `ai-coding-workflow` 作为次入口；bundle 没有试听页，不渲染试听按钮。免费试听课时页的二级 CTA 仍指向单课，不受影响。
 
+### 正文意图位（2026-12 · DEE-93）
+
+除页尾 `<CourseCTA>` 外，4 个高意图页在「导语之后、首个 H2 之前」新增紧凑课程卡 `<CourseIntentCard>`。它只渲染一个按钮（免费试听；无试听时退回课程详情），与页尾 placement 分开，便于对比「正文意图位」和「页尾」：
+
+| 页面 | 新增 placement | 页尾 placement（保留） |
+| :--- | :--- | :--- |
+| `/en/installation/` | `install-intent` | `installation` |
+| `/en/how-to-update-opencode/` | `update-intent` | `update-guide` |
+| `/en/what-is-opencode/` | `intro-intent` | `what-is-opencode` |
+| `/zh/how-to-update-opencode/` | `update-intent-zh` | `update-guide-zh` |
+
+> 备选 `/zh/install/` 的 `install-intent-zh` 已在设计稿预留；切换时同步改 MDX 与本表。
+
 ### 组件行为
 
 - 服务端部分：解析课程、取 `getReadableLessons()` 的第一节作为试听；没有可读正文时退回课程详情页。
