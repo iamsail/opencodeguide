@@ -1,0 +1,5267 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-21T01:26:05.034Z",
+    "today": "2026-12-21",
+    "upstream": {
+      "repo": "anomalyco/opencode",
+      "branch": "dev",
+      "snapshotCommit": "378528e614aa1048cd82c564da630df695685f18",
+      "snapshotFetchedAt": "2026-12-21T01:25:23.392Z",
+      "liveCommit": "378528e614aa1048cd82c564da630df695685f18",
+      "source": "live"
+    },
+    "gsc": {
+      "startDate": "2026-11-13",
+      "endDate": "2026-12-10",
+      "reportEndDate": "2026-12-10"
+    },
+    "contentPath": "services/site/src/docs/content",
+    "contentPathDetected": false,
+    "structureWarning": null,
+    "officialLocales": [
+      {
+        "locale": "zh",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "ar",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "br",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "da",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "de",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "es",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "fr",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "it",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "ja",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "ko",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "no",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "pl",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "ru",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "th",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "tr",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "uk",
+        "count": 76,
+        "overlap": 66
+      },
+      {
+        "locale": "zht",
+        "count": 76,
+        "overlap": 66
+      }
+    ],
+    "newUpstream": [
+      {
+        "slug": "build/ai/effect",
+        "sha": "26d5dbb0640632fcf9267e8571a74ca19952ebe2"
+      },
+      {
+        "slug": "build/ai",
+        "sha": "b14ac00fd1485e22eb1681b94c51a736882f5259"
+      },
+      {
+        "slug": "build/ai/rust",
+        "sha": "ba0bfda9cd34cfd6bd1634b15528b366157a16fd"
+      },
+      {
+        "slug": "console/api/ai-sdk",
+        "sha": "ae86c66d9edaa71d5a930c268c4e4f5842b1281a"
+      },
+      {
+        "slug": "console/api/budget-policies",
+        "sha": "713680276266997641438f26e8768cd228cb3fa8"
+      },
+      {
+        "slug": "console/api/images",
+        "sha": "e3d64da93da3b89baa57705d80ef5870a8000a6f"
+      },
+      {
+        "slug": "console/api/management",
+        "sha": "a7ef2caf854746abcc2f20390041e79b295466b4"
+      },
+      {
+        "slug": "console/api/responses-websocket",
+        "sha": "5ae430047d2af2618e92844610b6f28233c4a300"
+      },
+      {
+        "slug": "console/api/videos",
+        "sha": "1fa5b1abc44d0e90c8905390c089bc7040f218d1"
+      }
+    ],
+    "deferred": [
+      {
+        "slug": "build/plugins/gui",
+        "titleZh": "插件 GUI（上游新增，待评估）"
+      },
+      {
+        "slug": "build/plugins/server",
+        "titleZh": "插件服务端（上游新增，待评估）"
+      },
+      {
+        "slug": "claude-agent",
+        "titleZh": "Claude 智能体（上游新增，待评估）"
+      },
+      {
+        "slug": "console/api/batches",
+        "titleZh": "批量 API（上游新增，官方 zh 尚未提供，待评估）"
+      },
+      {
+        "slug": "console/api/models",
+        "titleZh": "API 模型（上游新增，待评估）"
+      },
+      {
+        "slug": "console/api/usage-export",
+        "titleZh": "用量导出（上游新增，待评估）"
+      },
+      {
+        "slug": "console/harnesses/openclaw",
+        "titleZh": "OpenClaw（上游新增，待评估）"
+      },
+      {
+        "slug": "enterprise",
+        "titleZh": "企业版（上游新增，待评估）"
+      }
+    ],
+    "externalSkipped": 0
+  },
+  "stats": {
+    "mapped": 66,
+    "sitePages": 74,
+    "withTraffic": 122,
+    "noSource": 2,
+    "changed": 0,
+    "exposedChanged": 0,
+    "exposedChangedImpressions": 0,
+    "removed": 0,
+    "newUpstream": 9,
+    "deferred": 8,
+    "neverSynced": 0,
+    "P0": 0,
+    "P1": 0,
+    "P2": 9,
+    "P3": 21,
+    "P4": 0,
+    "P5": 10
+  },
+  "rows": [
+    {
+      "slug": "index",
+      "localUrl": "/zh/docs/intro",
+      "titleZh": "介绍",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/intro/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:23.620Z",
+      "syncedSha": "0ce9b279c08bc16369fb417cdf2c1a2400f40b7d",
+      "upstreamSha": "0ce9b279c08bc16369fb417cdf2c1a2400f40b7d",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 7,
+        "impressions": 179,
+        "ctr": 0.03910614525139665,
+        "position": 10.078212290502794
+      },
+      "prevGsc": {
+        "clicks": 5,
+        "impressions": 221,
+        "ctr": 0.02262443438914027,
+        "position": 8.054298642533936
+      },
+      "trend": {
+        "clickDelta": 2,
+        "clickRatio": 1.4,
+        "impressionDelta": -42,
+        "impressionRatio": 0.8099547511312217
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 179 / 点击 7"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "config",
+      "localUrl": "/zh/docs/config",
+      "titleZh": "配置",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/config/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:23.698Z",
+      "syncedSha": "c78936d37df8860dbf83bc9a76f63c51c50bee33",
+      "upstreamSha": "c78936d37df8860dbf83bc9a76f63c51c50bee33",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 3,
+        "impressions": 201,
+        "ctr": 0.014925373134328358,
+        "position": 9.7363184079602
+      },
+      "prevGsc": {
+        "clicks": 2,
+        "impressions": 179,
+        "ctr": 0.0111731843575419,
+        "position": 9.40782122905028
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": 1.5,
+        "impressionDelta": 22,
+        "impressionRatio": 1.1229050279329609
+      },
+      "expectedCtr": 0.015,
+      "reasons": [
+        "曝光 201 / 点击 3"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "migrate-v1",
+      "localUrl": "/zh/docs/migrating-to-v2",
+      "titleZh": "从 v1 迁移到 v2",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/migrating-to-v2/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:23.780Z",
+      "syncedSha": "b5db0d4f1dda064081c7cdf2367c891344f58f8b",
+      "upstreamSha": "b5db0d4f1dda064081c7cdf2367c891344f58f8b",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 6,
+        "impressions": 151,
+        "ctr": 0.039735099337748346,
+        "position": 7.801324503311259
+      },
+      "prevGsc": {
+        "clicks": 6,
+        "impressions": 61,
+        "ctr": 0.09836065573770492,
+        "position": 5.360655737704918
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": 1,
+        "impressionDelta": 90,
+        "impressionRatio": 2.4754098360655736
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 151 / 点击 6"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "troubleshooting",
+      "localUrl": "/zh/docs/troubleshooting",
+      "titleZh": "故障排除",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/troubleshooting/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:23.864Z",
+      "syncedSha": "6cb375a3a5b96c59b99fdb43dc9f288572967950",
+      "upstreamSha": "6cb375a3a5b96c59b99fdb43dc9f288572967950",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 174,
+        "ctr": 0.011494252873563218,
+        "position": 9.063218390804598
+      },
+      "prevGsc": {
+        "clicks": 4,
+        "impressions": 400,
+        "ctr": 0.01,
+        "position": 8.344999999999997
+      },
+      "trend": {
+        "clickDelta": -2,
+        "clickRatio": 0.5,
+        "impressionDelta": -226,
+        "impressionRatio": 0.435
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 174 / 点击 2"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "agents",
+      "localUrl": "/zh/docs/configure/agents",
+      "titleZh": "智能体",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/agents/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:23.937Z",
+      "syncedSha": "538cbdb3b7b738fd7fb6cd3116a33ef780f374e5",
+      "upstreamSha": "538cbdb3b7b738fd7fb6cd3116a33ef780f374e5",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 41,
+        "ctr": 0.024390243902439025,
+        "position": 9.195121951219512
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 74,
+        "ctr": 0.013513513513513514,
+        "position": 7.216216216216216
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": 1,
+        "impressionDelta": -33,
+        "impressionRatio": 0.5540540540540541
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 41 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "models",
+      "localUrl": "/zh/docs/configure/models",
+      "titleZh": "模型",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/models/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.027Z",
+      "syncedSha": "deac757a5e2dc20361d88a27dbcb3aa55840f043",
+      "upstreamSha": "deac757a5e2dc20361d88a27dbcb3aa55840f043",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 5.2
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 13.5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -1,
+        "impressionRatio": 0.8333333333333334
+      },
+      "expectedCtr": 0.05,
+      "reasons": [
+        "曝光 5 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "skills",
+      "localUrl": "/zh/docs/configure/agent-skills",
+      "titleZh": "智能体技能",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/agent-skills/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.111Z",
+      "syncedSha": "3829aae0a91dfdef75caa224b150b414e3e6b92f",
+      "upstreamSha": "3829aae0a91dfdef75caa224b150b414e3e6b92f",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "themes",
+      "localUrl": "/zh/docs/configure/themes",
+      "titleZh": "主题",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/themes/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.183Z",
+      "syncedSha": "5c7dbaae75d1d88d85434f9cabfe661f543edf6e",
+      "upstreamSha": "5c7dbaae75d1d88d85434f9cabfe661f543edf6e",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 4,
+        "impressions": 76,
+        "ctr": 0.05263157894736842,
+        "position": 16.605263157894736
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 28,
+        "ctr": 0.03571428571428571,
+        "position": 7.25
+      },
+      "trend": {
+        "clickDelta": 3,
+        "clickRatio": 4,
+        "impressionDelta": 48,
+        "impressionRatio": 2.7142857142857144
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 76 / 点击 4"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "commands",
+      "localUrl": "/zh/docs/configure/commands",
+      "titleZh": "命令",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/commands/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.266Z",
+      "syncedSha": "b5f5784e091f45cabd93710662bea4324554df6c",
+      "upstreamSha": "b5f5784e091f45cabd93710662bea4324554df6c",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 35,
+        "ctr": 0,
+        "position": 10.742857142857142
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 34,
+        "impressionRatio": 35
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 35 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "plugins",
+      "localUrl": "/zh/docs/configure/plugins",
+      "titleZh": "插件",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/plugins/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.356Z",
+      "syncedSha": "6b162130a15b9a81e614560ebeb3d45eb464ff03",
+      "upstreamSha": "6b162130a15b9a81e614560ebeb3d45eb464ff03",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "providers",
+      "localUrl": "/zh/docs/providers",
+      "titleZh": "模型提供商",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/providers/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.440Z",
+      "syncedSha": "780b7997f864b639d5a7fddc76b4de5b8c7ebc05",
+      "upstreamSha": "780b7997f864b639d5a7fddc76b4de5b8c7ebc05",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 6.266666666666667
+      },
+      "prevGsc": {
+        "clicks": 2,
+        "impressions": 48,
+        "ctr": 0.041666666666666664,
+        "position": 9.520833333333334
+      },
+      "trend": {
+        "clickDelta": -2,
+        "clickRatio": 0,
+        "impressionDelta": -33,
+        "impressionRatio": 0.3125
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 15 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "websearch",
+      "localUrl": "/zh/docs/configure/websearch",
+      "titleZh": "网络搜索",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/websearch/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.537Z",
+      "syncedSha": "9861f8f45bd3fc2c9ca88abf428709a531a74617",
+      "upstreamSha": "9861f8f45bd3fc2c9ca88abf428709a531a74617",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 65,
+        "ctr": 0.015384615384615385,
+        "position": 13.138461538461538
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 65 / 点击 1"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "network",
+      "localUrl": "/zh/docs/network",
+      "titleZh": "网络",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/network/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.612Z",
+      "syncedSha": "73c5764592439bd192e11fb2c2c758e7d3c9691a",
+      "upstreamSha": "73c5764592439bd192e11fb2c2c758e7d3c9691a",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 8
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -6,
+        "impressionRatio": 0.14285714285714285
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "snapshots",
+      "localUrl": "/zh/docs/configure/snapshots",
+      "titleZh": "快照",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/snapshots/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.686Z",
+      "syncedSha": "e8f67bbf2b7f0c7a129ca807d7304313af26a3c9",
+      "upstreamSha": "e8f67bbf2b7f0c7a129ca807d7304313af26a3c9",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "compaction",
+      "localUrl": "/zh/docs/configure/compaction",
+      "titleZh": "上下文压缩",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/compaction/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.765Z",
+      "syncedSha": "afaf458f67ffcdfe0965f6caea70770dabfb025b",
+      "upstreamSha": "afaf458f67ffcdfe0965f6caea70770dabfb025b",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0,
+        "position": 7.166666666666667
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 72 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "formatters",
+      "localUrl": "/zh/docs/configure/formatters",
+      "titleZh": "格式化",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/formatters/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.842Z",
+      "syncedSha": "dc5c532fba7935a3a4832a58c903fb8fc5de4c15",
+      "upstreamSha": "dc5c532fba7935a3a4832a58c903fb8fc5de4c15",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 16
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 1,
+        "impressionRatio": 2
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 2 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "references",
+      "localUrl": "/zh/docs/configure/references",
+      "titleZh": "引用",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/references/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:24.919Z",
+      "syncedSha": "c37bbe5bb9908ab5f3c3882a7b33a2393d27b2bf",
+      "upstreamSha": "c37bbe5bb9908ab5f3c3882a7b33a2393d27b2bf",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "attachments",
+      "localUrl": "/zh/docs/configure/attachments",
+      "titleZh": "附件",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/attachments/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.034Z",
+      "syncedSha": "2dd52976f68ea2da6bf0156a570fccb5fd427fe6",
+      "upstreamSha": "2dd52976f68ea2da6bf0156a570fccb5fd427fe6",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 28,
+        "ctr": 0.03571428571428571,
+        "position": 5.714285714285714
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 28 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "tools",
+      "localUrl": "/zh/docs/configure/tools",
+      "titleZh": "工具",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/tools/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.135Z",
+      "syncedSha": "ac7ff8be09be6a9d102731384c52f95051bd3fd2",
+      "upstreamSha": "ac7ff8be09be6a9d102731384c52f95051bd3fd2",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 7.454545454545454
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 17,
+        "ctr": 0.058823529411764705,
+        "position": 7.117647058823529
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": 5,
+        "impressionRatio": 1.2941176470588236
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 22 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "mcp-servers",
+      "localUrl": "/zh/docs/configure/mcp-servers",
+      "titleZh": "MCP 服务器",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/mcp-servers/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.225Z",
+      "syncedSha": "04645d5db9a76495428499cf22dca288e1a8570f",
+      "upstreamSha": "04645d5db9a76495428499cf22dca288e1a8570f",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 40,
+        "ctr": 0,
+        "position": 7.425
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 55,
+        "ctr": 0,
+        "position": 7.0181818181818185
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -15,
+        "impressionRatio": 0.7272727272727273
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 40 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "permissions",
+      "localUrl": "/zh/docs/configure/permissions",
+      "titleZh": "权限",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/permissions/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:25.293Z",
+      "syncedSha": "69f652cfa30761a5dee64441248d70b855ea49d9",
+      "upstreamSha": "69f652cfa30761a5dee64441248d70b855ea49d9",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 102,
+        "ctr": 0,
+        "position": 10.27450980392157
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 8.411764705882353
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 68,
+        "impressionRatio": 3
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 102 / 点击 0"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": "policies",
+      "localUrl": "/zh/docs/configure/policies",
+      "titleZh": "策略",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/policies/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.348Z",
+      "syncedSha": "e34e78ed52ca4b781a8d2b6ab977ec20e82b2c36",
+      "upstreamSha": "e34e78ed52ca4b781a8d2b6ab977ec20e82b2c36",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 5.666666666666667
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 6 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "instructions",
+      "localUrl": "/zh/docs/configure/rules",
+      "titleZh": "规则与指令",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/rules/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.412Z",
+      "syncedSha": "a090dc5b70d240b7f98c08a1ed52d0a72abb60f4",
+      "upstreamSha": "a090dc5b70d240b7f98c08a1ed52d0a72abb60f4",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 18,
+        "ctr": 0.05555555555555555,
+        "position": 9.88888888888889
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 8.3
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 8,
+        "impressionRatio": 1.8
+      },
+      "expectedCtr": 0.015,
+      "reasons": [
+        "曝光 18 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "warming",
+      "localUrl": "/zh/docs/configure/warming",
+      "titleZh": "预热",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/warming/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.472Z",
+      "syncedSha": "a5a7dbd5f0d4ff8dfb92f0b702ba7ef5268c7c6f",
+      "upstreamSha": "a5a7dbd5f0d4ff8dfb92f0b702ba7ef5268c7c6f",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "cli",
+      "localUrl": "/zh/docs/cli",
+      "titleZh": "命令行",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:25.605Z",
+      "syncedSha": "9942cc950477b6d31847cf399bf767efd724d2ef",
+      "upstreamSha": "9942cc950477b6d31847cf399bf767efd724d2ef",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 112,
+        "ctr": 0.008928571428571428,
+        "position": 7.098214285714286
+      },
+      "prevGsc": {
+        "clicks": 2,
+        "impressions": 134,
+        "ctr": 0.014925373134328358,
+        "position": 8.08955223880597
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0.5,
+        "impressionDelta": -22,
+        "impressionRatio": 0.835820895522388
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 112 / 点击 1"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": "cli/tui",
+      "localUrl": "/zh/docs/tui",
+      "titleZh": "终端界面",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/tui/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:25.685Z",
+      "syncedSha": "8084b142dfbd71f6625a9c56e7bd5892b9d13e5c",
+      "upstreamSha": "8084b142dfbd71f6625a9c56e7bd5892b9d13e5c",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 53,
+        "ctr": 0.018867924528301886,
+        "position": 8.69811320754717
+      },
+      "prevGsc": {
+        "clicks": 3,
+        "impressions": 100,
+        "ctr": 0.03,
+        "position": 7.64
+      },
+      "trend": {
+        "clickDelta": -2,
+        "clickRatio": 0.3333333333333333,
+        "impressionDelta": -47,
+        "impressionRatio": 0.53
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 53 / 点击 1"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "cli/config",
+      "localUrl": "/zh/docs/cli/config",
+      "titleZh": "CLI 设置",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/config/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.761Z",
+      "syncedSha": "cdba9f1b5bbaa48147c36b09726f14bd1fa40c6e",
+      "upstreamSha": "cdba9f1b5bbaa48147c36b09726f14bd1fa40c6e",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "cli/web",
+      "localUrl": "/zh/docs/cli/web",
+      "titleZh": "Web 界面",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/web/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.838Z",
+      "syncedSha": "66bb8729bfe9629727546073eb14aeaca84757f5",
+      "upstreamSha": "66bb8729bfe9629727546073eb14aeaca84757f5",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "cli/providers",
+      "localUrl": "/zh/docs/cli/providers",
+      "titleZh": "连接提供商",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/providers/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:25.908Z",
+      "syncedSha": "19c2270ecaf921b8690586206cdf182a03d0f9d0",
+      "upstreamSha": "19c2270ecaf921b8690586206cdf182a03d0f9d0",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "cli/commands",
+      "localUrl": "/zh/docs/cli/commands",
+      "titleZh": "CLI 命令",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/commands/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:25.984Z",
+      "syncedSha": "2b69c2a779f814813bc4e5f5e9943d03349a04d9",
+      "upstreamSha": "2b69c2a779f814813bc4e5f5e9943d03349a04d9",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0,
+        "position": 8.916666666666668
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 37,
+        "ctr": 0,
+        "position": 9.837837837837839
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 35,
+        "impressionRatio": 1.945945945945946
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 72 / 点击 0"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "cli/acp",
+      "localUrl": "/zh/docs/configure/acp-support",
+      "titleZh": "ACP 支持",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/acp-support/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.063Z",
+      "syncedSha": "3f4a76148fba9a16716ddb98584e0a66b199e708",
+      "upstreamSha": "3f4a76148fba9a16716ddb98584e0a66b199e708",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 39,
+        "ctr": 0,
+        "position": 10.897435897435898
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 6.75
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 27,
+        "impressionRatio": 3.25
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 39 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "cli/theme",
+      "localUrl": "/zh/docs/cli/theme",
+      "titleZh": "CLI 主题",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/theme/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.141Z",
+      "syncedSha": "ddef3a9be70b2a5b889041b7ab2a212b30ea6578",
+      "upstreamSha": "ddef3a9be70b2a5b889041b7ab2a212b30ea6578",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 6.333333333333333
+      },
+      "prevGsc": {
+        "clicks": 4,
+        "impressions": 20,
+        "ctr": 0.2,
+        "position": 4.55
+      },
+      "trend": {
+        "clickDelta": -4,
+        "clickRatio": 0,
+        "impressionDelta": 13,
+        "impressionRatio": 1.65
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 33 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "cli/plugins",
+      "localUrl": "/zh/docs/cli/plugins",
+      "titleZh": "CLI 插件",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/cli/plugins/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.210Z",
+      "syncedSha": "91fcd61167d8e959256e67f71f2c41e2d2763363",
+      "upstreamSha": "91fcd61167d8e959256e67f71f2c41e2d2763363",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 17.625
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.666666666666667
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 5,
+        "impressionRatio": 2.6666666666666665
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 8 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "cli/keybinds",
+      "localUrl": "/zh/docs/configure/keybinds",
+      "titleZh": "快捷键",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/configure/keybinds/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": "2026-12-21T01:25:26.282Z",
+      "syncedSha": "577101b99ecf8a4f1661016d9c37c0bd7f1d3629",
+      "upstreamSha": "577101b99ecf8a4f1661016d9c37c0bd7f1d3629",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 233,
+        "ctr": 0.004291845493562232,
+        "position": 6.9957081545064375
+      },
+      "prevGsc": {
+        "clicks": 2,
+        "impressions": 199,
+        "ctr": 0.010050251256281407,
+        "position": 7.055276381909548
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0.5,
+        "impressionDelta": 34,
+        "impressionRatio": 1.170854271356784
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 233 / 点击 1"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": "build",
+      "localUrl": "/zh/docs/develop",
+      "titleZh": "构建",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.433Z",
+      "syncedSha": "f78c6ef218bf0da030b9d5ce1201ee6483b44375",
+      "upstreamSha": "f78c6ef218bf0da030b9d5ce1201ee6483b44375",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 7.333333333333333
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 9
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -2,
+        "impressionRatio": 0.6
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 3 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/plugins",
+      "localUrl": "/zh/docs/develop/plugins",
+      "titleZh": "插件开发",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/plugins/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.567Z",
+      "syncedSha": "99ab27cb46e9adeae8dcf48e4d1c478f659edecb",
+      "upstreamSha": "99ab27cb46e9adeae8dcf48e4d1c478f659edecb",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 194,
+        "ctr": 0.005154639175257732,
+        "position": 11.350515463917526
+      },
+      "prevGsc": {
+        "clicks": 4,
+        "impressions": 193,
+        "ctr": 0.02072538860103627,
+        "position": 7.9067357512953365
+      },
+      "trend": {
+        "clickDelta": -3,
+        "clickRatio": 0.25,
+        "impressionDelta": 1,
+        "impressionRatio": 1.005181347150259
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 194 / 点击 1"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "build/plugins/rpc",
+      "localUrl": "/zh/docs/develop/plugins/rpc",
+      "titleZh": "插件 RPC",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/plugins/rpc/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.622Z",
+      "syncedSha": "341d5d7639dfd4eed7dbb614555ce47bf5a1c773",
+      "upstreamSha": "341d5d7639dfd4eed7dbb614555ce47bf5a1c773",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 6.8
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 5.5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 3,
+        "impressionRatio": 2.5
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 5 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/plugins/cli",
+      "localUrl": "/zh/docs/develop/plugins/cli",
+      "titleZh": "插件 CLI",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/plugins/cli/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.706Z",
+      "syncedSha": "406f015839219c3dc6edb90e538906c5ce80f6d7",
+      "upstreamSha": "406f015839219c3dc6edb90e538906c5ce80f6d7",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 5.625
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 16 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/plugins/migrate-v1",
+      "localUrl": "/zh/docs/develop/plugins/migrate-v1",
+      "titleZh": "插件 v1 迁移",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/plugins/migrate-v1/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.786Z",
+      "syncedSha": "694802ca7a779d37d72dd57b688d435a26a868cd",
+      "upstreamSha": "694802ca7a779d37d72dd57b688d435a26a868cd",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "build/client",
+      "localUrl": "/zh/docs/develop/client",
+      "titleZh": "JavaScript 客户端",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/client/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:26.897Z",
+      "syncedSha": "a983fccc8fe2c459b9e8a085c0c1bbbf83c0120c",
+      "upstreamSha": "a983fccc8fe2c459b9e8a085c0c1bbbf83c0120c",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 14.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 6.4
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 6,
+        "impressionRatio": 1.6
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 16 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/sdk",
+      "localUrl": "/zh/docs/develop/sdk",
+      "titleZh": "SDK",
+      "action": "update",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/sdk/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.023Z",
+      "syncedSha": "d9d7e6754ad18c1eccd2bf9961be5af9b87e9f48",
+      "upstreamSha": "d9d7e6754ad18c1eccd2bf9961be5af9b87e9f48",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 34,
+        "ctr": 0.058823529411764705,
+        "position": 15.176470588235293
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 6.375
+      },
+      "trend": {
+        "clickDelta": 2,
+        "clickRatio": null,
+        "impressionDelta": 26,
+        "impressionRatio": 4.25
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 34 / 点击 2"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/sdk/cloudflare",
+      "localUrl": "/zh/docs/develop/sdk/cloudflare",
+      "titleZh": "Cloudflare SDK",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/sdk/cloudflare/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.099Z",
+      "syncedSha": "3bc40c7c7579c86f2280a120a06a4a0a2315ea8b",
+      "upstreamSha": "3bc40c7c7579c86f2280a120a06a4a0a2315ea8b",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "build/plugins/effect",
+      "localUrl": "/zh/docs/develop/effect/plugins",
+      "titleZh": "Effect 插件",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/effect/plugins/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.183Z",
+      "syncedSha": "d3a2fb5ceb64d053db3ed8552081b9abba4c1ec6",
+      "upstreamSha": "d3a2fb5ceb64d053db3ed8552081b9abba4c1ec6",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0,
+        "position": 8.88888888888889
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 91,
+        "ctr": 0,
+        "position": 6.351648351648351
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -19,
+        "impressionRatio": 0.7912087912087912
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 72 / 点击 0"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "build/plugins/effect/rpc",
+      "localUrl": "/zh/docs/develop/effect/rpc",
+      "titleZh": "Effect RPC",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/effect/rpc/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.279Z",
+      "syncedSha": "6f3a05420e916c40131b3ccd49bf2fd23c749649",
+      "upstreamSha": "6f3a05420e916c40131b3ccd49bf2fd23c749649",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.666666666666667
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 1,
+        "impressionRatio": 1.5
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 3 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/client/effect",
+      "localUrl": "/zh/docs/develop/effect/client",
+      "titleZh": "Effect 客户端",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/effect/client/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.357Z",
+      "syncedSha": "70f587db3d938f0f5c12f69dd369e1cc83aeb957",
+      "upstreamSha": "70f587db3d938f0f5c12f69dd369e1cc83aeb957",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 10.5
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 2 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "build/sdk/effect",
+      "localUrl": "/zh/docs/develop/effect/sdk",
+      "titleZh": "Effect SDK",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/develop/effect/sdk/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.433Z",
+      "syncedSha": "ddd84698e53cc99f005053795773ed9e51e4cdde",
+      "upstreamSha": "ddd84698e53cc99f005053795773ed9e51e4cdde",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 26.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7.5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 0,
+        "impressionRatio": 1
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 2 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console",
+      "localUrl": "/zh/docs/console",
+      "titleZh": "控制台",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.548Z",
+      "syncedSha": "fe73846a6d0ceba253963fc46076c0368357b3a6",
+      "upstreamSha": "fe73846a6d0ceba253963fc46076c0368357b3a6",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/models",
+      "localUrl": "/zh/docs/console/models",
+      "titleZh": "控制台模型",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/models/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.638Z",
+      "syncedSha": "4a103553903cc413eafa66f2daa1b92f4a126360",
+      "upstreamSha": "4a103553903cc413eafa66f2daa1b92f4a126360",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/providers",
+      "localUrl": "/zh/docs/console/providers",
+      "titleZh": "控制台提供商",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/providers/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.710Z",
+      "syncedSha": "84f72935655d302f3208aa0eb9b2bb4471303a0c",
+      "upstreamSha": "84f72935655d302f3208aa0eb9b2bb4471303a0c",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 43,
+        "ctr": 0.023255813953488372,
+        "position": 15.627906976744185
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 43 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/websearch",
+      "localUrl": "/zh/docs/console/websearch",
+      "titleZh": "控制台网络搜索",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/websearch/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.781Z",
+      "syncedSha": "37b2bd5ea6d2d2d2df7091f2d6978930e8d3b537",
+      "upstreamSha": "37b2bd5ea6d2d2d2df7091f2d6978930e8d3b537",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 8.31578947368421
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 11.030303030303031
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -14,
+        "impressionRatio": 0.5757575757575758
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 19 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/go",
+      "localUrl": "/zh/docs/console/go",
+      "titleZh": "OpenCode Go",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/go/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.857Z",
+      "syncedSha": "8e039d1e7b4c215d3a1dce06d7c5148c0b73f271",
+      "upstreamSha": "8e039d1e7b4c215d3a1dce06d7c5148c0b73f271",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 319,
+        "ctr": 0,
+        "position": 31.391849529780565
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 319 / 点击 0"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": "console/workspaces",
+      "localUrl": "/zh/docs/console/workspaces",
+      "titleZh": "工作区",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/workspaces/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:27.938Z",
+      "syncedSha": "a3a697791379ea28e3d63cc0f5130702342c95b5",
+      "upstreamSha": "a3a697791379ea28e3d63cc0f5130702342c95b5",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/members",
+      "localUrl": "/zh/docs/console/members",
+      "titleZh": "成员",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/members/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.010Z",
+      "syncedSha": "2e5544af2cfb155a7893ca943924e36195cde271",
+      "upstreamSha": "2e5544af2cfb155a7893ca943924e36195cde271",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 20.733333333333334
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 8
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 18,
+        "impressionRatio": 2.5
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 30 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/sso",
+      "localUrl": "/zh/docs/console/sso",
+      "titleZh": "SSO 单点登录",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/sso/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.087Z",
+      "syncedSha": "70e5b707c88d6ab82221d4e144255ce5d3e7b534",
+      "upstreamSha": "70e5b707c88d6ab82221d4e144255ce5d3e7b534",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/scim",
+      "localUrl": "/zh/docs/console/scim",
+      "titleZh": "SCIM 配置同步",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/scim/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.147Z",
+      "syncedSha": "8a73d4eb6fd571089abbce247c267540a6a98f8a",
+      "upstreamSha": "8a73d4eb6fd571089abbce247c267540a6a98f8a",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/budgets",
+      "localUrl": "/zh/docs/console/budgets",
+      "titleZh": "预算",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/budgets/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.222Z",
+      "syncedSha": "f86ab50e2bcc2085129f585a99c84e6195264e46",
+      "upstreamSha": "f86ab50e2bcc2085129f585a99c84e6195264e46",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.28,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/billing",
+      "localUrl": "/zh/docs/console/billing",
+      "titleZh": "账单",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/billing/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.300Z",
+      "syncedSha": "b147fa73ff823f7eb478128e45a5cd019c83189b",
+      "upstreamSha": "b147fa73ff823f7eb478128e45a5cd019c83189b",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 4,
+        "impressions": 232,
+        "ctr": 0.017241379310344827,
+        "position": 8.168103448275863
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 232 / 点击 4"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "console/api",
+      "localUrl": "/zh/docs/console/api",
+      "titleZh": "控制台 API",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/api/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.403Z",
+      "syncedSha": "22f7892a41858a7574fd05b563d05f094368bbd6",
+      "upstreamSha": "22f7892a41858a7574fd05b563d05f094368bbd6",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0,
+        "position": 14.38888888888889
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 72 / 点击 0"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": "console/api/inference",
+      "localUrl": "/zh/docs/console/api/inference",
+      "titleZh": "推理 API",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.478Z",
+      "syncedSha": "290dca36b90ad07e38db25b4e0b08ed3c443341f",
+      "upstreamSha": "290dca36b90ad07e38db25b4e0b08ed3c443341f",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.1,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/api/providers",
+      "localUrl": "/zh/docs/console/api/providers",
+      "titleZh": "提供商 API",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/api/providers/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.535Z",
+      "syncedSha": "4759922355915d208e4cdbe01a45ed4d679aed81",
+      "upstreamSha": "4759922355915d208e4cdbe01a45ed4d679aed81",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses",
+      "localUrl": "/zh/docs/console/harnesses",
+      "titleZh": "Harnesses",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.668Z",
+      "syncedSha": "43644a74ddf5f321116ce1b572b94d3f632bbc1e",
+      "upstreamSha": "43644a74ddf5f321116ce1b572b94d3f632bbc1e",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 39,
+        "ctr": 0,
+        "position": 6.358974358974359
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 39 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses/claude-code",
+      "localUrl": "/zh/docs/console/harnesses/claude-code",
+      "titleZh": "Claude Code Harness",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/claude-code/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.741Z",
+      "syncedSha": "7b5acf35dbf8eca2aed9e1fe567de29afb37ab65",
+      "upstreamSha": "7b5acf35dbf8eca2aed9e1fe567de29afb37ab65",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses/codex",
+      "localUrl": "/zh/docs/console/harnesses/codex",
+      "titleZh": "Codex Harness",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/codex/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.828Z",
+      "syncedSha": "feb5679e1b87b8f95d67fd80fb7a8b6d4e8e0558",
+      "upstreamSha": "feb5679e1b87b8f95d67fd80fb7a8b6d4e8e0558",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses/hermes",
+      "localUrl": "/zh/docs/console/harnesses/hermes",
+      "titleZh": "Hermes Harness",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/hermes/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.886Z",
+      "syncedSha": "20b7f0fbcfa454bc00bcf05e68ab65ad19c33d64",
+      "upstreamSha": "20b7f0fbcfa454bc00bcf05e68ab65ad19c33d64",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 12.636363636363637
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 15,
+        "ctr": 0.06666666666666667,
+        "position": 7.8
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": -4,
+        "impressionRatio": 0.7333333333333333
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 11 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses/pi",
+      "localUrl": "/zh/docs/console/harnesses/pi",
+      "titleZh": "Pi Harness",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/pi/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:28.955Z",
+      "syncedSha": "9ae051d8758381d1758452a0ade8fdb94d4bae1b",
+      "upstreamSha": "9ae051d8758381d1758452a0ade8fdb94d4bae1b",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 2 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": "console/harnesses/raycast",
+      "localUrl": "/zh/docs/console/harnesses/raycast",
+      "titleZh": "Raycast Harness",
+      "action": "create",
+      "source": "docs",
+      "localFile": "app/(zh)/zh/docs/console/harnesses/raycast/page.mdx",
+      "lastModified": "2026-12-21",
+      "syncedAt": "2026-12-21T01:25:29.040Z",
+      "syncedSha": "bc7f1c6332da1ae76a0019e7dab6d55d47a5734e",
+      "upstreamSha": "bc7f1c6332da1ae76a0019e7dab6d55d47a5734e",
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 0,
+      "gsc": null,
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": null,
+      "reasons": [],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/how-to-update-opencode/",
+      "titleZh": "How to Update OpenCode",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/how-to-update-opencode/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 505,
+        "impressions": 21876,
+        "ctr": 0.023084658987017736,
+        "position": 5.663741086121777
+      },
+      "prevGsc": {
+        "clicks": 1096,
+        "impressions": 36282,
+        "ctr": 0.0302078165481506,
+        "position": 4.185408742627198
+      },
+      "trend": {
+        "clickDelta": -591,
+        "clickRatio": 0.4607664233576642,
+        "impressionDelta": -14406,
+        "impressionRatio": 0.6029436084008599
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 21876 / 点击 505",
+        "点击掉到上窗口的 46%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/cli-commands/",
+      "titleZh": "OpenCode CLI Commands: Reference & Copy-Ready Examples",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/cli-commands/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 17,
+        "impressions": 4035,
+        "ctr": 0.004213135068153655,
+        "position": 14.094919454770755
+      },
+      "prevGsc": {
+        "clicks": 53,
+        "impressions": 13692,
+        "ctr": 0.0038708735027753434,
+        "position": 8.083187262635114
+      },
+      "trend": {
+        "clickDelta": -36,
+        "clickRatio": 0.32075471698113206,
+        "impressionDelta": -9657,
+        "impressionRatio": 0.2946976336546889
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 4035 / 点击 17",
+        "点击掉到上窗口的 32%",
+        "曝光掉到上窗口的 29%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/mcp/",
+      "titleZh": "OpenCode MCP Setup: Servers, Config & Real Examples",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/mcp/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 20,
+        "impressions": 4022,
+        "ctr": 0.004972650422675286,
+        "position": 13.116360019890601
+      },
+      "prevGsc": {
+        "clicks": 64,
+        "impressions": 11281,
+        "ctr": 0.005673255917028632,
+        "position": 8.513252371243684
+      },
+      "trend": {
+        "clickDelta": -44,
+        "clickRatio": 0.3125,
+        "impressionDelta": -7259,
+        "impressionRatio": 0.3565286765357681
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 4022 / 点击 20",
+        "点击掉到上窗口的 31%",
+        "曝光掉到上窗口的 36%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/installation/",
+      "titleZh": "Install OpenCode on macOS, Linux & Windows",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/installation/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 15,
+        "impressions": 2143,
+        "ctr": 0.006999533364442371,
+        "position": 13.864675688287447
+      },
+      "prevGsc": {
+        "clicks": 26,
+        "impressions": 4036,
+        "ctr": 0.006442021803766105,
+        "position": 8.191278493557977
+      },
+      "trend": {
+        "clickDelta": -11,
+        "clickRatio": 0.5769230769230769,
+        "impressionDelta": -1893,
+        "impressionRatio": 0.5309712586719524
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 2143 / 点击 15",
+        "点击掉到上窗口的 58%",
+        "曝光掉到上窗口的 53%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/neovim-integration/",
+      "titleZh": "OpenCode + Neovim: Plugin, ACP, and Terminal Setup",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/neovim-integration/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 44,
+        "impressions": 1823,
+        "ctr": 0.024136039495337356,
+        "position": 7.317059791552386
+      },
+      "prevGsc": {
+        "clicks": 59,
+        "impressions": 2611,
+        "ctr": 0.022596706242818843,
+        "position": 6.797012638835695
+      },
+      "trend": {
+        "clickDelta": -15,
+        "clickRatio": 0.7457627118644068,
+        "impressionDelta": -788,
+        "impressionRatio": 0.6981999234009958
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 1823 / 点击 44"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/docs/configure/agents/",
+      "titleZh": "Agent Configuration Reference",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/docs/configure/agents/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 8,
+        "impressions": 1775,
+        "ctr": 0.004507042253521127,
+        "position": 14.410140845070423
+      },
+      "prevGsc": {
+        "clicks": 16,
+        "impressions": 1921,
+        "ctr": 0.008328995314940135,
+        "position": 7.849557522123894
+      },
+      "trend": {
+        "clickDelta": -8,
+        "clickRatio": 0.5,
+        "impressionDelta": -146,
+        "impressionRatio": 0.9239979177511712
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 1775 / 点击 8",
+        "点击掉到上窗口的 50%"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-mcp-playwright/",
+      "titleZh": "Playwright MCP with OpenCode: Setup, Config & Examples",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/opencode-mcp-playwright/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 53,
+        "impressions": 1598,
+        "ctr": 0.03316645807259074,
+        "position": 5.974342928660826
+      },
+      "prevGsc": {
+        "clicks": 145,
+        "impressions": 2261,
+        "ctr": 0.06413091552410438,
+        "position": 4.763821318000884
+      },
+      "trend": {
+        "clickDelta": -92,
+        "clickRatio": 0.36551724137931035,
+        "impressionDelta": -663,
+        "impressionRatio": 0.706766917293233
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 1598 / 点击 53",
+        "点击掉到上窗口的 37%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-mcp/",
+      "titleZh": "OpenCode MCP Tools & Integrations",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/opencode-mcp/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 12,
+        "impressions": 1264,
+        "ctr": 0.00949367088607595,
+        "position": 16.53639240506329
+      },
+      "prevGsc": {
+        "clicks": 11,
+        "impressions": 989,
+        "ctr": 0.011122345803842264,
+        "position": 8.24165824064712
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": 1.0909090909090908,
+        "impressionDelta": 275,
+        "impressionRatio": 1.2780586450960567
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 1264 / 点击 12"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/",
+      "titleZh": "OpenCode Skills Ecosystem",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/skills/page.tsx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 15,
+        "impressions": 887,
+        "ctr": 0.016910935738444193,
+        "position": 18.228861330326946
+      },
+      "prevGsc": {
+        "clicks": 8,
+        "impressions": 668,
+        "ctr": 0.011976047904191617,
+        "position": 9.004491017964073
+      },
+      "trend": {
+        "clickDelta": 7,
+        "clickRatio": 1.875,
+        "impressionDelta": 219,
+        "impressionRatio": 1.3278443113772456
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 887 / 点击 15"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-skills/",
+      "titleZh": "OpenCode Agent Skills Guide",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/opencode-skills/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 5,
+        "impressions": 845,
+        "ctr": 0.005917159763313609,
+        "position": 17.390532544378697
+      },
+      "prevGsc": {
+        "clicks": 16,
+        "impressions": 1027,
+        "ctr": 0.01557935735150925,
+        "position": 8.60856864654333
+      },
+      "trend": {
+        "clickDelta": -11,
+        "clickRatio": 0.3125,
+        "impressionDelta": -182,
+        "impressionRatio": 0.8227848101265823
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 845 / 点击 5",
+        "点击掉到上窗口的 31%"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-claude/",
+      "titleZh": "OpenCode + Claude: API Key or Claude Agent",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/opencode-claude/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 5,
+        "impressions": 795,
+        "ctr": 0.006289308176100629,
+        "position": 15.832704402515724
+      },
+      "prevGsc": {
+        "clicks": 19,
+        "impressions": 1502,
+        "ctr": 0.012649800266311585,
+        "position": 7.627163781624501
+      },
+      "trend": {
+        "clickDelta": -14,
+        "clickRatio": 0.2631578947368421,
+        "impressionDelta": -707,
+        "impressionRatio": 0.5292942743009321
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 795 / 点击 5",
+        "点击掉到上窗口的 26%",
+        "曝光掉到上窗口的 53%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/oh-my-opencode/",
+      "titleZh": "Oh My OpenCode: An AI Coding Workflow Hub",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/oh-my-opencode/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 3,
+        "impressions": 791,
+        "ctr": 0.0037926675094816687,
+        "position": 13.383059418457648
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 381,
+        "ctr": 0.0026246719160104987,
+        "position": 8.713910761154857
+      },
+      "trend": {
+        "clickDelta": 2,
+        "clickRatio": 3,
+        "impressionDelta": 410,
+        "impressionRatio": 2.0761154855643045
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 791 / 点击 3"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/use-cases/",
+      "titleZh": "OpenCode Use Cases & Workflows",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/use-cases/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 29,
+        "impressions": 932,
+        "ctr": 0.03111587982832618,
+        "position": 14.049356223175966
+      },
+      "prevGsc": {
+        "clicks": 22,
+        "impressions": 898,
+        "ctr": 0.024498886414253896,
+        "position": 10.535634743875278
+      },
+      "trend": {
+        "clickDelta": 7,
+        "clickRatio": 1.3181818181818181,
+        "impressionDelta": 34,
+        "impressionRatio": 1.0378619153674833
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 932 / 点击 29"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/oh-my-opencode-best-practices/",
+      "titleZh": "Oh My OpenCode Quick Start & Best Practices",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/oh-my-opencode-best-practices/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 15,
+        "impressions": 898,
+        "ctr": 0.01670378619153675,
+        "position": 18.893095768374163
+      },
+      "prevGsc": {
+        "clicks": 39,
+        "impressions": 2596,
+        "ctr": 0.015023112480739599,
+        "position": 8.904468412942991
+      },
+      "trend": {
+        "clickDelta": -24,
+        "clickRatio": 0.38461538461538464,
+        "impressionDelta": -1698,
+        "impressionRatio": 0.3459167950693374
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 898 / 点击 15",
+        "点击掉到上窗口的 38%",
+        "曝光掉到上窗口的 35%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/",
+      "titleZh": "/",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/page.tsx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 24,
+        "impressions": 731,
+        "ctr": 0.03283173734610123,
+        "position": 18.868673050615595
+      },
+      "prevGsc": {
+        "clicks": 31,
+        "impressions": 667,
+        "ctr": 0.046476761619190406,
+        "position": 7.7631184407796106
+      },
+      "trend": {
+        "clickDelta": -7,
+        "clickRatio": 0.7741935483870968,
+        "impressionDelta": 64,
+        "impressionRatio": 1.095952023988006
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 731 / 点击 24"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-with-ollama/",
+      "titleZh": "Local Models with OpenCode and Ollama",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/opencode-with-ollama/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 3,
+        "impressions": 698,
+        "ctr": 0.004297994269340974,
+        "position": 19.502865329512893
+      },
+      "prevGsc": {
+        "clicks": 24,
+        "impressions": 1498,
+        "ctr": 0.01602136181575434,
+        "position": 7.818424566088117
+      },
+      "trend": {
+        "clickDelta": -21,
+        "clickRatio": 0.125,
+        "impressionDelta": -800,
+        "impressionRatio": 0.465954606141522
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 698 / 点击 3",
+        "点击掉到上窗口的 13%",
+        "曝光掉到上窗口的 47%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/remotion-best-practices/",
+      "titleZh": "Remotion Best Practices",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/en/remotion-best-practices.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 6,
+        "impressions": 522,
+        "ctr": 0.011494252873563218,
+        "position": 15.417624521072797
+      },
+      "prevGsc": {
+        "clicks": 14,
+        "impressions": 725,
+        "ctr": 0.019310344827586208,
+        "position": 7.176551724137931
+      },
+      "trend": {
+        "clickDelta": -8,
+        "clickRatio": 0.42857142857142855,
+        "impressionDelta": -203,
+        "impressionRatio": 0.72
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 522 / 点击 6",
+        "点击掉到上窗口的 43%"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/what-is-opencode/",
+      "titleZh": "What is OpenCode? Open-Source Coding Agent",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/what-is-opencode/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 3,
+        "impressions": 498,
+        "ctr": 0.006024096385542169,
+        "position": 24.676706827309236
+      },
+      "prevGsc": {
+        "clicks": 7,
+        "impressions": 2432,
+        "ctr": 0.0028782894736842104,
+        "position": 9.698190789473685
+      },
+      "trend": {
+        "clickDelta": -4,
+        "clickRatio": 0.42857142857142855,
+        "impressionDelta": -1934,
+        "impressionRatio": 0.20476973684210525
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 498 / 点击 3",
+        "点击掉到上窗口的 43%",
+        "曝光掉到上窗口的 20%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/oh-my-opencode/quick-start/",
+      "titleZh": "Oh My OpenCode Quick Start: Run Your First Workflow in 5 Minutes",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/oh-my-opencode/quick-start/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 9,
+        "impressions": 428,
+        "ctr": 0.02102803738317757,
+        "position": 13.88785046728972
+      },
+      "prevGsc": {
+        "clicks": 25,
+        "impressions": 846,
+        "ctr": 0.02955082742316785,
+        "position": 8.548463356973995
+      },
+      "trend": {
+        "clickDelta": -16,
+        "clickRatio": 0.36,
+        "impressionDelta": -418,
+        "impressionRatio": 0.5059101654846335
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 428 / 点击 9",
+        "点击掉到上窗口的 36%",
+        "曝光掉到上窗口的 51%"
+      ],
+      "priority": "P5"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-anthropic-auth/",
+      "titleZh": "Anthropic Authentication for OpenCode",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/opencode-anthropic-auth/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 4,
+        "impressions": 381,
+        "ctr": 0.010498687664041995,
+        "position": 11.981627296587927
+      },
+      "prevGsc": {
+        "clicks": 5,
+        "impressions": 282,
+        "ctr": 0.01773049645390071,
+        "position": 6.858156028368795
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0.8,
+        "impressionDelta": 99,
+        "impressionRatio": 1.351063829787234
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 381 / 点击 4"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-vs-claude-code/",
+      "titleZh": "OpenCode vs Claude Code: A Developer Comparison",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(articles)/opencode-vs-claude-code/page.mdx",
+      "lastModified": "2026-01-22",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 333,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 198,
+        "ctr": 0.005050505050505051,
+        "position": 8.833333333333332
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 54,
+        "ctr": 0,
+        "position": 9.148148148148149
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 144,
+        "impressionRatio": 3.6666666666666665
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 198 / 点击 1"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/cli-mcp/",
+      "titleZh": "OpenCode CLI MCP Commands — Setup, Manage & Use MCP Servers",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/cli-mcp/page.mdx",
+      "lastModified": "2026-01-19",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 336,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 198,
+        "ctr": 0,
+        "position": 18.954545454545453
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 131,
+        "ctr": 0,
+        "position": 7.450381679389313
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 67,
+        "impressionRatio": 1.5114503816793894
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 198 / 点击 0"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/mcp-configuration/",
+      "titleZh": "OpenCode MCP Configuration: mcp.servers Reference",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/mcp-configuration/page.mdx",
+      "lastModified": "2026-12-03",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 18,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 196,
+        "ctr": 0,
+        "position": 13.954081632653061
+      },
+      "prevGsc": {
+        "clicks": 3,
+        "impressions": 113,
+        "ctr": 0.02654867256637168,
+        "position": 6.451327433628318
+      },
+      "trend": {
+        "clickDelta": -3,
+        "clickRatio": 0,
+        "impressionDelta": 83,
+        "impressionRatio": 1.7345132743362832
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 196 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": "P2"
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/how-to-update-opencode/",
+      "titleZh": "如何更新 OpenCode",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/how-to-update-opencode/page.mdx",
+      "lastModified": "2026-12-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 6,
+      "gsc": {
+        "clicks": 16,
+        "impressions": 210,
+        "ctr": 0.0761904761904762,
+        "position": 7.4714285714285715
+      },
+      "prevGsc": {
+        "clicks": 28,
+        "impressions": 377,
+        "ctr": 0.07427055702917772,
+        "position": 5.954907161803714
+      },
+      "trend": {
+        "clickDelta": -12,
+        "clickRatio": 0.5714285714285714,
+        "impressionDelta": -167,
+        "impressionRatio": 0.5570291777188329
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 210 / 点击 16",
+        "点击掉到上窗口的 57%",
+        "曝光掉到上窗口的 56%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/install/",
+      "titleZh": "{",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/install/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 186,
+        "ctr": 0.010752688172043012,
+        "position": 14.06989247311828
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 170,
+        "ctr": 0.0058823529411764705,
+        "position": 10.005882352941176
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": 2,
+        "impressionDelta": 16,
+        "impressionRatio": 1.0941176470588236
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 186 / 点击 2"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode-zhong-wen/",
+      "titleZh": "OpenCode 中文支持吗？中文用户使用说明",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode-zhong-wen/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 4,
+        "impressions": 139,
+        "ctr": 0.02877697841726619,
+        "position": 6.16546762589928
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 69,
+        "ctr": 0,
+        "position": 5.579710144927536
+      },
+      "trend": {
+        "clickDelta": 4,
+        "clickRatio": null,
+        "impressionDelta": 70,
+        "impressionRatio": 2.0144927536231885
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 139 / 点击 4"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/develop/server/",
+      "titleZh": "OpenCode Server | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/develop/server/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 5,
+        "impressions": 129,
+        "ctr": 0.03875968992248062,
+        "position": 7.046511627906977
+      },
+      "prevGsc": {
+        "clicks": 2,
+        "impressions": 81,
+        "ctr": 0.024691358024691357,
+        "position": 7.506172839506172
+      },
+      "trend": {
+        "clickDelta": 3,
+        "clickRatio": 2.5,
+        "impressionDelta": 48,
+        "impressionRatio": 1.5925925925925926
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 129 / 点击 5"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/contact/",
+      "titleZh": "Contact Us",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/contact/page.tsx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 91,
+        "ctr": 0,
+        "position": 9.472527472527473
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 308,
+        "ctr": 0,
+        "position": 7.162337662337662
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -217,
+        "impressionRatio": 0.29545454545454547
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 91 / 点击 0",
+        "曝光掉到上窗口的 30%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode-mcp-use-cases/",
+      "titleZh": "OpenCode MCP Use Cases: Browser, Docs, and Sentry",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/opencode-mcp-use-cases/page.mdx",
+      "lastModified": "2026-12-03",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 18,
+      "gsc": {
+        "clicks": 3,
+        "impressions": 83,
+        "ctr": 0.03614457831325301,
+        "position": 9.55421686746988
+      },
+      "prevGsc": {
+        "clicks": 4,
+        "impressions": 79,
+        "ctr": 0.05063291139240506,
+        "position": 7.468354430379747
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0.75,
+        "impressionDelta": 4,
+        "impressionRatio": 1.0506329113924051
+      },
+      "expectedCtr": 0.015,
+      "reasons": [
+        "曝光 83 / 点击 3"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/opencode/errors/claude-credential-only-authorized/",
+      "titleZh": "Claude Code Credential Error in OpenCode (Fix)",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/opencode/errors/claude-credential-only-authorized/page.mdx",
+      "lastModified": "2026-12-03",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 18,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 72,
+        "ctr": 0,
+        "position": 9.38888888888889
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 10.307692307692308
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 59,
+        "impressionRatio": 5.538461538461538
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 72 / 点击 0"
+      ],
+      "priority": "P3"
+    },
+    {
+      "slug": null,
+      "localUrl": "/privacy/",
+      "titleZh": "Privacy Policy",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/privacy/page.tsx",
+      "lastModified": "2026-11-18",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 33,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 67,
+        "ctr": 0,
+        "position": 17.65671641791045
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 232,
+        "ctr": 0,
+        "position": 7.844827586206897
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -165,
+        "impressionRatio": 0.28879310344827586
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 67 / 点击 0",
+        "曝光掉到上窗口的 29%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/refund-policy/",
+      "titleZh": "Refund Policy",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/refund-policy/page.tsx",
+      "lastModified": "2026-11-18",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 33,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 61,
+        "ctr": 0,
+        "position": 8.721311475409836
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 61 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode-shi-shen-me/",
+      "titleZh": "OpenCode 是什么？一文讲清它能做什么、适合谁",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode-shi-shen-me/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 45,
+        "ctr": 0.022222222222222223,
+        "position": 21.733333333333334
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 18,
+        "ctr": 0.05555555555555555,
+        "position": 6.722222222222222
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": 1,
+        "impressionDelta": 27,
+        "impressionRatio": 2.5
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 45 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/skills/find-skills/",
+      "titleZh": "查找技能",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/zh/find-skills.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 41,
+        "ctr": 0,
+        "position": 13.146341463414634
+      },
+      "prevGsc": {
+        "clicks": 3,
+        "impressions": 54,
+        "ctr": 0.05555555555555555,
+        "position": 8.425925925925926
+      },
+      "trend": {
+        "clickDelta": -3,
+        "clickRatio": 0,
+        "impressionDelta": -13,
+        "impressionRatio": 0.7592592592592593
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 41 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/share/",
+      "titleZh": "OpenCode 会话共享 (Share)",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/share/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 39,
+        "ctr": 0.02564102564102564,
+        "position": 7.410256410256411
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 31,
+        "ctr": 0.03225806451612903,
+        "position": 6.032258064516129
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": 1,
+        "impressionDelta": 8,
+        "impressionRatio": 1.2580645161290323
+      },
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 39 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/what-is-opencode/",
+      "titleZh": "什么是 OpenCode? 非官方中文指南",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/what-is-opencode/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 38,
+        "ctr": 0,
+        "position": 8.026315789473685
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 33,
+        "ctr": 0.030303030303030304,
+        "position": 7.515151515151516
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": 5,
+        "impressionRatio": 1.1515151515151516
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 38 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/ai-coding-workflow/",
+      "titleZh": "ai-coding-workflow",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/ai-coding-workflow.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 35,
+        "ctr": 0,
+        "position": 32.17142857142857
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 35 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/",
+      "titleZh": "Courses for Global Developers",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/courses/page.tsx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 32,
+        "ctr": 0.03125,
+        "position": 18.625
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 32 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/zen/",
+      "titleZh": "Zen 精选模型 | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/zen/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 17.90625
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 36,
+        "ctr": 0,
+        "position": 12.583333333333334
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -4,
+        "impressionRatio": 0.8888888888888888
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 32 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/mcp-client/",
+      "titleZh": "OpenCode MCP Client: How Connections Work",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/mcp-client/page.mdx",
+      "lastModified": "2026-12-03",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 18,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 31,
+        "ctr": 0.03225806451612903,
+        "position": 9.741935483870968
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 6.388888888888889
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 13,
+        "impressionRatio": 1.7222222222222223
+      },
+      "expectedCtr": 0.015,
+      "reasons": [
+        "曝光 31 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/windows-wsl/",
+      "titleZh": "Windows WSL Guide",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/windows-wsl/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 20
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 9.5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 15,
+        "impressionRatio": 1.9375
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 31 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/",
+      "titleZh": "OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 29,
+        "ctr": 0,
+        "position": 8.827586206896552
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 8.11111111111111
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 20,
+        "impressionRatio": 3.2222222222222223
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 29 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/indie-saas-launch/",
+      "titleZh": "indie-saas-launch",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/indie-saas-launch.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 28,
+        "ctr": 0,
+        "position": 50.142857142857146
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 28 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/mcp/",
+      "titleZh": "MCP 协议概览 | OpenCode 文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/mcp/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 22.875
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 17,
+        "ctr": 0.058823529411764705,
+        "position": 9.588235294117647
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": 7,
+        "impressionRatio": 1.411764705882353
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 24 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/github/",
+      "titleZh": "GitHub 集成 (GitHub)",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/github/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 22,
+        "ctr": 0.045454545454545456,
+        "position": 10.954545454545455
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 7
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 5,
+        "impressionRatio": 1.2941176470588236
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 22 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/develop/ecosystem/",
+      "titleZh": "OpenCode 生态系统 (Ecosystem) | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/develop/ecosystem/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 21,
+        "ctr": 0.09523809523809523,
+        "position": 15.142857142857142
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 14.5
+      },
+      "trend": {
+        "clickDelta": 2,
+        "clickRatio": null,
+        "impressionDelta": 9,
+        "impressionRatio": 1.75
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 21 / 点击 2"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/ollama-local-deploy/",
+      "titleZh": "OpenCode + Ollama 本地部署指南",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/ollama-local-deploy/page.mdx",
+      "lastModified": "2026-01-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 340,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 21,
+        "ctr": 0.09523809523809523,
+        "position": 8.047619047619047
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 33,
+        "ctr": 0.030303030303030304,
+        "position": 7.303030303030303
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": 2,
+        "impressionDelta": -12,
+        "impressionRatio": 0.6363636363636364
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 21 / 点击 2"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/usage/",
+      "titleZh": "使用概览 (Usage) | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/usage/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 20,
+        "ctr": 0.05,
+        "position": 7.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 6.5
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 8,
+        "impressionRatio": 1.6666666666666667
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 20 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/git-commit-style/",
+      "titleZh": "Git Commit Style",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/en/git-commit-style.mdx",
+      "lastModified": "2026-02-01",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 323,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 18,
+        "ctr": 0.05555555555555555,
+        "position": 5.611111111111111
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 5
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": 12,
+        "impressionRatio": 3
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 18 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/refund-policy/",
+      "titleZh": "退款政策",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/refund-policy/page.tsx",
+      "lastModified": "2026-11-18",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 33,
+      "gsc": {
+        "clicks": 6,
+        "impressions": 17,
+        "ctr": 0.35294117647058826,
+        "position": 5.235294117647059
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.05,
+      "reasons": [
+        "曝光 17 / 点击 6"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/configure/lsp-servers/",
+      "titleZh": "LSP 服务器 (LSP Servers) | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/configure/lsp-servers/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 23.176470588235293
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 22,
+        "ctr": 0.045454545454545456,
+        "position": 38.59090909090909
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": -5,
+        "impressionRatio": 0.7727272727272727
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 17 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/cross-border-store/",
+      "titleZh": "cross-border-store",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/cross-border-store.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 34.5
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 14 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode-shi-yong/",
+      "titleZh": "OpenCode 教程（2026）：安装、连接模型与第一个任务",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode-shi-yong/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 13,
+        "ctr": 0.07692307692307693,
+        "position": 14.923076923076923
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 12.133333333333333
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": -2,
+        "impressionRatio": 0.8666666666666667
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 13 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/vercel-react-best-practices/",
+      "titleZh": "Vercel React Best Practices",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/en/vercel-react-best-practices.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 12,
+        "ctr": 0.08333333333333333,
+        "position": 4.583333333333334
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 5
+      },
+      "trend": {
+        "clickDelta": 1,
+        "clickRatio": null,
+        "impressionDelta": -3,
+        "impressionRatio": 0.8
+      },
+      "expectedCtr": 0.05,
+      "reasons": [
+        "曝光 12 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/gitlab/",
+      "titleZh": "GitLab 集成 (GitLab)",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/gitlab/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 2,
+        "impressions": 11,
+        "ctr": 0.18181818181818182,
+        "position": 5.636363636363637
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 4.5
+      },
+      "trend": {
+        "clickDelta": 2,
+        "clickRatio": null,
+        "impressionDelta": 5,
+        "impressionRatio": 1.8333333333333333
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 11 / 点击 2"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode-claude/",
+      "titleZh": "OpenCode + Claude 使用指南（API Key / Claude Agent）",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode-claude/page.mdx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 21.333333333333332
+      },
+      "prevGsc": {
+        "clicks": 7,
+        "impressions": 97,
+        "ctr": 0.07216494845360824,
+        "position": 6.577319587628866
+      },
+      "trend": {
+        "clickDelta": -7,
+        "clickRatio": 0,
+        "impressionDelta": -88,
+        "impressionRatio": 0.09278350515463918
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 9 / 点击 0",
+        "点击掉到上窗口的 0%",
+        "曝光掉到上窗口的 9%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/about/",
+      "titleZh": "About Us",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/about/page.tsx",
+      "lastModified": "2026-01-21",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 334,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 8.375
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 4.294117647058823
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -9,
+        "impressionRatio": 0.47058823529411764
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 8 / 点击 0",
+        "曝光掉到上窗口的 47%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/web-design-guidelines/",
+      "titleZh": "Web Design Guidelines",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/en/web-design-guidelines.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 12.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 15.222222222222221
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -1,
+        "impressionRatio": 0.8888888888888888
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 8 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode-vs-cursor-claude/",
+      "titleZh": "OpenCode 是什么？为什么越来越多开发者从 Cursor、Claude Code 转向它",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode-vs-cursor-claude/page.mdx",
+      "lastModified": "2026-12-03",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 18,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 8.25
+      },
+      "prevGsc": {
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 0.25,
+        "position": 12.75
+      },
+      "trend": {
+        "clickDelta": -1,
+        "clickRatio": 0,
+        "impressionDelta": 4,
+        "impressionRatio": 2
+      },
+      "expectedCtr": 0.025,
+      "reasons": [
+        "曝光 8 / 点击 0",
+        "点击掉到上窗口的 0%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/global-site-seo/",
+      "titleZh": "global-site-seo",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/global-site-seo.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 32.14285714285714
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 7 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/skills/web-interface-guidelines/",
+      "titleZh": "Web Interface Guidelines",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/en/web-interface-guidelines.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 4.571428571428571
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 10
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 5,
+        "impressionRatio": 3.5
+      },
+      "expectedCtr": 0.05,
+      "reasons": [
+        "曝光 7 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/courses/",
+      "titleZh": "出海实战课程：AI 编程、独立开发、跨境电商与全球增长",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/courses/page.tsx",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 9.428571428571429
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 7 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/vs-claude-code/",
+      "titleZh": "OpenCode vs Claude Code: 全方位对比",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/vs-claude-code/page.mdx",
+      "lastModified": "2026-01-15",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 340,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 17
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 5,
+        "impressionRatio": 6
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 6 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/courses/all-access/",
+      "titleZh": "all-access",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/all-access.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 13.8
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 5 / 点击 1"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/ide/",
+      "titleZh": "IDE 指南 (VS Code, Cursor, Windsurf) | OpenCode 中文文档",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/ide/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 12.6
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9.5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 3,
+        "impressionRatio": 2.5
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 5 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/skills/web-design-guidelines/",
+      "titleZh": "网页设计指南",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/zh/web-design-guidelines.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 18.4
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 4,
+        "impressionRatio": 5
+      },
+      "expectedCtr": 0.01,
+      "reasons": [
+        "曝光 5 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/docs/migrating-to-1-0/",
+      "titleZh": "迁移至 1.0 | OpenCode 迁移指南",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/docs/migrating-to-1-0/page.mdx",
+      "lastModified": "2026-10-26",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 56,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 7.25
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -1,
+        "impressionRatio": 0.75
+      },
+      "expectedCtr": 0.04,
+      "reasons": [
+        "曝光 3 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/courses/ai-coding-workflow/setup-first-session/",
+      "titleZh": "/zh/courses/ai-coding-workflow/setup-first-session/",
+      "action": "site",
+      "source": "site",
+      "localFile": null,
+      "lastModified": null,
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": null,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6.5
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.03,
+      "reasons": [
+        "曝光 2 / 点击 0",
+        "未找到源文件"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/skills/git-commit-style/",
+      "titleZh": "Git 提交规范",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/zh/git-commit-style.mdx",
+      "lastModified": "2026-02-01",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 323,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 44.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 7.818181818181818
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -9,
+        "impressionRatio": 0.18181818181818182
+      },
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 2 / 点击 0",
+        "曝光掉到上窗口的 18%"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/skills/vercel-react-best-practices/",
+      "titleZh": "Vercel React 最佳实践",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/skills/zh/vercel-react-best-practices.mdx",
+      "lastModified": "2026-02-02",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 322,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 3.5
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": 1,
+        "impressionRatio": 2
+      },
+      "expectedCtr": 0.07,
+      "reasons": [
+        "曝光 2 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/en/mcp-explained/",
+      "titleZh": "Model Context Protocol Explained (For Developers)",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(main)/en/(docs)/mcp-explained/page.mdx",
+      "lastModified": "2026-01-18",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 337,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.05,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/courses/indie-saas-launch/",
+      "titleZh": "indie-saas-launch",
+      "action": "site",
+      "source": "site",
+      "localFile": "content/courses/indie-saas-launch.json",
+      "lastModified": "2026-12-14",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 7,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.015,
+      "reasons": [
+        "曝光 1 / 点击 0"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/courses/indie-saas-launch/product-shapes-for-indies/",
+      "titleZh": "/zh/courses/indie-saas-launch/product-shapes-for-indies/",
+      "action": "site",
+      "source": "site",
+      "localFile": null,
+      "lastModified": null,
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": null,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 83
+      },
+      "prevGsc": null,
+      "trend": null,
+      "expectedCtr": 0.005,
+      "reasons": [
+        "曝光 1 / 点击 0",
+        "未找到源文件"
+      ],
+      "priority": null
+    },
+    {
+      "slug": null,
+      "localUrl": "/zh/opencode/",
+      "titleZh": "OpenCode 中文指南｜是什么、怎么用、是否支持中文",
+      "action": "site",
+      "source": "site",
+      "localFile": "app/(zh)/zh/(articles)/opencode/page.mdx",
+      "lastModified": "2026-12-12",
+      "syncedAt": null,
+      "syncedSha": null,
+      "upstreamSha": null,
+      "removedUpstream": false,
+      "neverSynced": false,
+      "upstreamChanged": false,
+      "staleDays": 9,
+      "gsc": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      "prevGsc": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 9
+      },
+      "trend": {
+        "clickDelta": 0,
+        "clickRatio": null,
+        "impressionDelta": -7,
+        "impressionRatio": 0.125
+      },
+      "expectedCtr": 0.02,
+      "reasons": [
+        "曝光 1 / 点击 0",
+        "曝光掉到上窗口的 13%"
+      ],
+      "priority": null
+    }
+  ],
+  "removed": [],
+  "external": [],
+  "metadata": {
+    "items": [
+      {
+        "file": "app/(main)/en/(articles)/opencode-mcp/page.mdx",
+        "route": "/en/opencode-mcp/",
+        "canonical": "/en/mcp",
+        "severity": "info",
+        "reason": "canonical 指向 /en/mcp（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/install/page.mdx",
+        "route": "/zh/install/",
+        "canonical": "/zh/opencode-shi-yong",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/opencode-shi-yong（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/oh-my-opencode-best-practices/page.mdx",
+        "route": "/zh/oh-my-opencode-best-practices/",
+        "canonical": "/zh/docs/usage",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/docs/usage（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/opencode-shi-shen-me/page.mdx",
+        "route": "/zh/opencode-shi-shen-me/",
+        "canonical": "/zh/docs/intro",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/docs/intro（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/docs/usage/page.mdx",
+        "route": "/zh/docs/usage/",
+        "canonical": "/zh/opencode-shi-yong",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/opencode-shi-yong（合并去重意图，需人工确认是否仍然成立）"
+      }
+    ],
+    "errors": [],
+    "infos": [
+      {
+        "file": "app/(main)/en/(articles)/opencode-mcp/page.mdx",
+        "route": "/en/opencode-mcp/",
+        "canonical": "/en/mcp",
+        "severity": "info",
+        "reason": "canonical 指向 /en/mcp（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/install/page.mdx",
+        "route": "/zh/install/",
+        "canonical": "/zh/opencode-shi-yong",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/opencode-shi-yong（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/oh-my-opencode-best-practices/page.mdx",
+        "route": "/zh/oh-my-opencode-best-practices/",
+        "canonical": "/zh/docs/usage",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/docs/usage（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/(articles)/opencode-shi-shen-me/page.mdx",
+        "route": "/zh/opencode-shi-shen-me/",
+        "canonical": "/zh/docs/intro",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/docs/intro（合并去重意图，需人工确认是否仍然成立）"
+      },
+      {
+        "file": "app/(zh)/zh/docs/usage/page.mdx",
+        "route": "/zh/docs/usage/",
+        "canonical": "/zh/opencode-shi-yong",
+        "severity": "info",
+        "reason": "canonical 指向 /zh/opencode-shi-yong（合并去重意图，需人工确认是否仍然成立）"
+      }
+    ],
+    "quality": []
+  },
+  "links": [
+    {
+      "file": "app/(zh)/zh/(articles)/opencode-shi-yong/page.mdx",
+      "route": "/zh/opencode-shi-yong/",
+      "link": "/zh/opencode-mcp-use-cases"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "route": "/zh/docs/console/api/inference/",
+      "link": "/console/api/ai-sdk"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "route": "/zh/docs/console/api/inference/",
+      "link": "/console/api/responses-websocket"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "route": "/zh/docs/console/api/inference/",
+      "link": "/console/api/images"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "route": "/zh/docs/console/api/inference/",
+      "link": "/console/api/videos"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/inference/page.mdx",
+      "route": "/zh/docs/console/api/inference/",
+      "link": "/console/api/batches"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/responses-websocket"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/images"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/videos"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/batches"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/ai-sdk"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/budget-policies"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/management"
+    },
+    {
+      "file": "app/(zh)/zh/docs/console/api/page.mdx",
+      "route": "/zh/docs/console/api/",
+      "link": "/console/api/management"
+    }
+  ]
+}
