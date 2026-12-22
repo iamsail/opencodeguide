@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3012",
-    "build": "node scripts/build-search.mjs && node scripts/courses/validate-courses.mjs && node scripts/courses/assert-course-ctas.mjs && next build && node scripts/courses/assert-no-gated-content.mjs && node scripts/assert-sitemap.mjs && node scripts/assert-mdx-tables.mjs",
+    "build": "node scripts/build-search.mjs && node scripts/courses/validate-courses.mjs && node scripts/courses/assert-course-ctas.mjs && node scripts/next-build.mjs && node scripts/courses/assert-no-gated-content.mjs && node scripts/assert-sitemap.mjs && node scripts/assert-mdx-tables.mjs",
     "build:members": "node scripts/courses/build-members.mjs",
     "start": "next start",
     "lint": "next lint",
