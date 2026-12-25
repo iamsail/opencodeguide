@@ -209,3 +209,15 @@ npm run dev
 1. **英文免费试听**：英文文档 CTA 目前只能落到英文课程目录。要提升英文转化，需要给 `ai-coding-workflow` 的第一节做英文版，并补 `/en/courses/[slug]/[lesson]` 路由。
 2. **课程页 → 文档**：本轮只做了文档 → 课程；课程详情页仍可补「相关文档」。
 3. **4 周复盘**：把 `course_cta_click` 按 `placement` 排序，优先保留 `update-guide` / `cli-commands` / `mcp-hub` 这类高流量位点，删掉长期 0 点击的尾部位点。
+
+
+## 七、`view_item`（2026-12-25 补）
+
+- 事件封装：`lib/analytics.ts` 的 `trackCourseViewItem()`；无 `gtag` 时退回 `dataLayer.push`，未配置 GA ID、被拦截、SSR 都静默跳过，不阻塞页面。
+- 触发点（`components/courses/course-view-tracker.tsx`，仅浏览器 effect 上报一次，不渲染任何视觉元素）：
+  - 课程详情页 `CourseDetail`（`/en/courses/[slug]`、`/zh/courses/[slug]`，含 `all-access`）：`context=course`。
+  - 公开构建的免费试听课时页 `LessonView`（`!locked && isPublicBuild()`）：`context=trial`、`lesson=<课时 slug>`；锁定页与非公开构建不报。
+- 参数：`items=[{ item_id: course, item_name: 课程标题, item_category: "course" }]`，扁平 `course` / `locale` / `context` / `lesson`（仅试听页）、`page_path`、`page_location`；不传 `value`（浏览不等于收入）。
+- GA4：`view_item` 是标准事件，无需新建；`course` / `locale` 复用已有事件级自定义维度，页面路径用于区分课程详情与试听页。
+- 结账核对：`begin_checkout` 由 `BuyButton` 在点击购买（详情页价格卡 / 移动端购买栏）时上报，带 `currency`、`value`、`items`、`course`、`plan`、`locale`；无购买链接的等待名单分支不上报。成员站 `begin_stripe_checkout` 的代码在 `workers/course-delivery/src/pages.js`（确认订单页表单提交时调用 `window.gtag`），但成员站 HTML 当前没有加载 gtag.js，因此线上不会实际发出；接入 GA4 并重新部署成员站需单独批准，本轮未改成员站、未部署。
+- 回归：`npm run analytics:test`（离线 Node 测试，覆盖 `view_item` 参数、试听上下文、`dataLayer` 兜底、无 window / gtag 抛错、`course_cta_click` 旧行为）。

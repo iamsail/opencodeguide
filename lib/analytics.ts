@@ -91,3 +91,56 @@ export function trackCourseCtaClick(payload: CourseCtaClickPayload): void {
     // 埋点失败不能影响用户点击链接
   }
 }
+
+
+export type CourseViewItemContext = "course" | "trial";
+
+export interface CourseViewItemPayload {
+  course: string;
+  courseTitle: string;
+  locale: "zh" | "en";
+  /** course = 课程详情页；trial = 免费试听课时页 */
+  context: CourseViewItemContext;
+  /** 试听课时页的课时 slug */
+  lesson?: string;
+}
+
+/**
+ * 上报 GA4 `view_item`（课程详情页 / 免费试听页加载时）。
+ *
+ * 标准 items 数组交给 GA4 电商报告，另带扁平的 course/locale/context/lesson
+ * 便于按课程与入口拆分；不传 value，避免把浏览误算成收入。
+ */
+export function trackCourseViewItem(payload: CourseViewItemPayload): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    const win = window as AnalyticsWindow;
+    const params = {
+      course: payload.course,
+      locale: payload.locale,
+      context: payload.context,
+      ...(payload.lesson ? { lesson: payload.lesson } : {}),
+      items: [
+        {
+          item_id: payload.course,
+          item_name: payload.courseTitle,
+          item_category: "course",
+        },
+      ],
+      page_path: window.location.pathname,
+      page_location: window.location.href,
+    };
+
+    if (typeof win.gtag === "function") {
+      win.gtag("event", "view_item", params);
+      return;
+    }
+
+    if (Array.isArray(win.dataLayer)) {
+      win.dataLayer.push({ event: "view_item", ...params });
+    }
+  } catch {
+    // 埋点失败不能影响课程页加载
+  }
+}

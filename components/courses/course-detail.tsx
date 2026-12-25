@@ -42,6 +42,7 @@ import { BuyButton } from "@/components/courses/buy-button";
 import { MobileBuyBar } from "@/components/courses/mobile-buy-bar";
 import { WaitlistForm } from "@/components/courses/waitlist-form";
 import { CourseJsonLd } from "@/components/courses/course-jsonld";
+import { CourseViewTracker } from "@/components/courses/course-view-tracker";
 
 
 function planLabel(plan: CoursePlan, locale: Locale) {
@@ -209,6 +210,12 @@ export function CourseDetail({
   return (
     <>
       <CourseJsonLd course={course} locale={locale} url={`${localeBase}/${course.slug}`} />
+      <CourseViewTracker
+        course={course.slug}
+        courseTitle={content.title}
+        locale={locale}
+        context="course"
+      />
 
       <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-50">
         {/* Breadcrumb */}

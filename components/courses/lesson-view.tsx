@@ -16,6 +16,7 @@ import type { CourseLesson, CurriculumModule } from "@/lib/course-lessons";
 import { LessonJsonLd } from "@/components/courses/lesson-jsonld";
 import { LockedLesson } from "@/components/courses/locked-lesson";
 import { CourseCTA } from "@/components/courses/course-cta";
+import { CourseViewTracker } from "@/components/courses/course-view-tracker";
 import { isPublicBuild } from "@/lib/course-access";
 
 function lessonHref(locale: Locale, courseSlug: string, lessonSlug: string) {
@@ -274,6 +275,16 @@ export function LessonView({
           )}
 
           {/* 上一篇 / 下一篇 */}
+          {!locked && isPublicBuild() && (
+            <CourseViewTracker
+              course={course.slug}
+              courseTitle={content.title}
+              locale={locale}
+              context="trial"
+              lesson={lesson.slug}
+            />
+          )}
+
           <nav className="mt-12 grid gap-3 border-t border-gray-200 pt-6 sm:grid-cols-2 dark:border-gray-800">
             {previous ? (
               <Link

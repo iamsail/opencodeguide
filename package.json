@@ -24,6 +24,7 @@
     "seo:gsc:demo": "node scripts/seo/gsc-report.mjs --fixture scripts/seo/fixtures/gsc-sample.json --out .tmp/gsc-demo --no-sitemap",
     "seo:tutorial": "node scripts/seo/tutorial-watch.mjs",
     "seo:test": "node --test scripts/seo/gsc-report.test.mjs",
+    "analytics:test": "node --test lib/analytics.test.mjs",
     "content:audit": "node scripts/content/audit.mjs",
     "content:audit:refresh": "node scripts/content/audit.mjs --refresh",
     "content:test": "node --test scripts/content/audit.test.mjs",
