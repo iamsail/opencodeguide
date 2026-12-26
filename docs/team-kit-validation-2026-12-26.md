@@ -55,7 +55,7 @@
 ## 5. 本地真实验证（Chrome 159 headless + CDP）
 
 - 环境：Windows Chrome 159 headless（自有临时 profile），页面 `http://localhost:3012`，候补后端 `http://localhost:8787`（Miniflare + 真实 D1 执行迁移）；桌面 1440×1000、移动 390×844。
-- 结果（16:09 初验 35/35；按 Sail 反馈移除访谈文案后 17:10 复验 **36/36**，新增“页面无访谈/招募 CTA 或文案”检查）：`npx tsc --noEmit` 通过；`npm run build` 退出 0（sitemap 164 条，含 3 个新页；付费墙闸门通过）。
+- 结果（16:09 初验 35/35；按 Sail 反馈移除访谈文案后 17:11 复验 **36/36**，新增“页面无访谈/招募 CTA 或文案”检查）：`npx tsc --noEmit` 通过；`npm run build` 退出 0（sitemap 164 条，含 3 个新页；付费墙闸门通过）。
 - 交互实测：
   - 空提交被客户端校验拦截并显示提示；
   - 非法邮箱由后端拒绝（400），D1 不写入；
