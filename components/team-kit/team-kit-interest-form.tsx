@@ -142,7 +142,7 @@ export function TeamKitInterestForm({ endpoint = TEAM_KIT_WAITLIST_ENDPOINT }: {
             <p className="mt-1 text-sm leading-relaxed text-emerald-900/80 dark:text-emerald-200/80">
               {submittedIntent === "preorder"
                 ? `已记录你按早鸟价 ¥${TEAM_KIT_PRICE_EARLY_BIRD_CNY}/团队预购的非约束性意向。当前没有付款，也不会自动扣款；开放付款前我们会再次邮件确认。`
-                : "已记录你的候补登记。我们只会就团队安全落地包的需求验证、访谈或开售通知联系你，不会频繁群发。"}
+                : "已记录你的候补登记。我们只会就团队安全落地包的需求验证、预购确认或开售通知联系你，不会频繁群发。"}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-emerald-900/75 dark:text-emerald-200/70">
               同一邮箱只保留首次有效登记。如需更正意向或删除信息，请发邮件至{" "}
@@ -182,7 +182,7 @@ export function TeamKitInterestForm({ endpoint = TEAM_KIT_WAITLIST_ENDPOINT }: {
             className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:focus:border-gray-300 dark:focus:ring-gray-300"
           />
           <p id="team-kit-email-hint" className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            用于就本次团队包验证、访谈与开售与你联系；不用于营销群发。
+            用于就本次团队包验证、预购确认与开售与你联系；不用于营销群发。
           </p>
         </div>
 
@@ -327,7 +327,7 @@ export function TeamKitInterestForm({ endpoint = TEAM_KIT_WAITLIST_ENDPOINT }: {
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-400 accent-gray-900 dark:accent-gray-100"
           />
           <span className="text-xs leading-relaxed text-gray-600 dark:text-gray-300">
-            我同意 OpenCode Guide 为本次团队包需求验证、访谈与开售通知，按
+            我同意 OpenCode Guide 为本次团队包需求验证、预购确认与开售通知，按
             <Link href={`${TEAM_KIT_PRIVACY_HREF}#team-kit-interest`} className="mx-1 font-medium text-gray-900 underline underline-offset-2 dark:text-gray-100">
               隐私政策
             </Link>

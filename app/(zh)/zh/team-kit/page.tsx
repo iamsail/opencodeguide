@@ -129,7 +129,7 @@ const FAQS = [
   },
   {
     q: "什么时候能交付？如果一直没做出来怎么办？",
-    a: "尚未承诺具体交付日期。只有先真实达到至少 3 个团队的明确预购/订金意向，并通过访谈确认需求，才会决定是否制作完整包并公布交付计划。若最终不制作，不会向你收费；任何已收预付款将全额退还。",
+    a: "尚未承诺具体交付日期。只有先真实达到至少 3 个不同团队的明确预购/订金意向，并在开放付款前通过邮件核实团队与预算意愿，才会决定是否制作完整包并公布交付计划。若最终不制作，不会向你收费；任何已收预付款将全额退还。",
   },
   {
     q: "7 天退款如何执行？",
@@ -137,11 +137,11 @@ const FAQS = [
   },
   {
     q: "会收集哪些信息？可以删除吗？",
-    a: "只收集工作邮箱、团队规模、你的角色、所选意向类型，以及你自愿填写的团队名称与最想解决的问题。用于本次需求验证、访谈与开售通知，不用于营销群发，不出售或提供给第三方。可随时发邮件要求更正或删除；同一邮箱只保留首次有效登记。",
+    a: "只收集工作邮箱、团队规模、你的角色、所选意向类型，以及你自愿填写的团队名称与最想解决的问题。用于本次需求验证、预购确认与开售通知，不用于营销群发，不出售或提供给第三方。可随时发邮件要求更正或删除；同一邮箱只保留首次有效登记。",
   },
   {
     q: "我们不是 5–30 人团队，可以登记吗？",
-    a: "本轮早鸟价和访谈优先面向 5–30 人工程团队；其他规模可以发邮件说明场景，但暂不纳入本轮早鸟范围，也不作为达标计数。",
+    a: "本轮早鸟价优先面向 5–30 人工程团队；其他规模可以发邮件说明场景，但暂不纳入本轮早鸟范围，也不作为达标计数。",
   },
 ] as const;
 
@@ -180,7 +180,7 @@ export default function TeamKitPage() {
                 href="#interest"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-700 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200"
               >
-                登记意向 / 参加访谈（不付款）
+                登记意向（不付款）
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
@@ -264,7 +264,7 @@ export default function TeamKitPage() {
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
-              不收款。达到门槛后会先联系访谈确认，再决定是否开放付款。
+              不收款。达到门槛后会先通过邮件确认，再决定是否开放付款。
             </p>
           </aside>
         </div>
@@ -358,7 +358,7 @@ export default function TeamKitPage() {
               如果验证通过，完整包计划包含什么
             </h2>
             <p className="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-300">
-              以下是拟制作目录，不是已交付清单。我们会根据访谈结果删改模块、定稿交付范围与更新期限；先确认需求与付费意愿，再投入完整制作。
+              以下是拟制作目录，不是已交付清单。我们会根据验证结果删改模块、定稿交付范围与更新期限；先确认需求与付费意愿，再投入完整制作。
             </p>
           </div>
 
@@ -478,7 +478,7 @@ export default function TeamKitPage() {
               先验证值不值得做，再谈收款
             </h2>
             <p className="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-300">
-              这不是“先收钱再想做什么”的预售。我们先用公开样例和访谈验证团队是否真有落地困难、是否愿意为已在规划中的交付物付费；没有真实强信号就停在这里。
+              这不是“先收钱再想做什么”的预售。我们先用公开样例和意向登记验证团队是否真有落地困难、是否愿意为已在规划中的交付物付费；没有真实强信号就停在这里。
             </p>
             <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-950">
               <h3 className="flex items-center gap-2 text-base font-bold text-gray-900 dark:text-gray-50">
@@ -521,12 +521,12 @@ export default function TeamKitPage() {
                 <tr>
                   <td className="px-5 py-4 font-semibold text-gray-900 dark:text-gray-100">什么算达标信号</td>
                   <td className="px-5 py-4 leading-relaxed">
-                    至少 <strong className="font-semibold text-gray-900 dark:text-gray-100">3 个不同团队</strong>明确表示愿意按早鸟价预购或支付订金，并能说清决策角色与下一步；只在口头说“有意思”不计入。我们会通过访谈确认，不以页面点击或空泛夸赞替代。
+                    至少 <strong className="font-semibold text-gray-900 dark:text-gray-100">3 个不同团队</strong>明确表示愿意按早鸟价预购或支付订金，并能说清决策角色与下一步；只在口头说“有意思”不计入。我们会通过邮件与登记信息核实，不以页面点击或空泛夸赞替代。
                   </td>
                 </tr>
                 <tr>
                   <td className="px-5 py-4 font-semibold text-gray-900 dark:text-gray-100">未达标怎么办</td>
-                  <td className="px-5 py-4 leading-relaxed">不建议制作完整包，不开启收款；保留样例或按访谈反馈调整方向。我们不会先收费再拖延交付。</td>
+                  <td className="px-5 py-4 leading-relaxed">不建议制作完整包，不开启收款；保留样例或按真实反馈调整方向。我们不会先收费再拖延交付。</td>
                 </tr>
                 <tr>
                   <td className="px-5 py-4 font-semibold text-gray-900 dark:text-gray-100">付款方式</td>
@@ -543,19 +543,19 @@ export default function TeamKitPage() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-              候补 / 预购意向 / 访谈招募
+              候补 / 预购意向登记
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
               1 分钟登记，不付款
             </h2>
             <p className="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-300">
-              我们想访谈 5–10 位正在负责 OpenCode 或类似 AI 编程工具引入的团队 Lead，了解你们现在怎么做预算、权限与新人培训，以及这份包是否真的省事。
+              我们只用这份登记验证 5–30 人工程团队是否真的需要一套把 OpenCode 官方策略落地成流程与模板的团队包，以及是否愿意按早鸟价预购。本轮只通过表单与邮件异步了解需求，不安排一对一通话或线上会议。
             </p>
             <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
               {[
-                "访谈约 20–30 分钟，可线上进行；不会要求提供真实密钥、客户数据或生产配置截图",
-                "只填邮箱、团队规模、角色与意向即可；团队名称和问题描述选填",
-                "如果你选“愿意按早鸟价预购”，我们会先确认团队与预算权限，再讨论下一步；绝不会自动扣款",
+                "只填邮箱、团队规模、角色与意向即可；不要求提供真实密钥、客户数据或生产配置截图",
+                "团队名称和问题描述均为选填，便于后续邮件确认需求；本轮只做异步登记",
+                "如果你选“愿意按早鸟价预购”，我们会先通过邮件确认团队与预算意愿；绝不会自动扣款",
                 "不想填表？也可以直接发邮件到 ",
               ].map((item, index) => (
                 <li key={item} className="flex items-start gap-2.5">
@@ -563,7 +563,7 @@ export default function TeamKitPage() {
                   <span>
                     {item}
                     {index === 3 && (
-                      <a href={`mailto:${TEAM_KIT_CONTACT_EMAIL}?subject=OpenCode%20%E5%9B%A2%E9%98%9F%E5%AE%89%E5%85%A8%E8%90%BD%E5%9C%B0%E5%8C%85%E8%AE%BF%E8%B0%88`} className="font-semibold text-gray-900 underline underline-offset-2 dark:text-gray-100">
+                      <a href={`mailto:${TEAM_KIT_CONTACT_EMAIL}?subject=OpenCode%20%E5%9B%A2%E9%98%9F%E5%8C%85%E6%84%8F%E5%90%91`} className="font-semibold text-gray-900 underline underline-offset-2 dark:text-gray-100">
                         {TEAM_KIT_CONTACT_EMAIL}
                       </a>
                     )}
@@ -655,7 +655,7 @@ export default function TeamKitPage() {
               本页信息处理说明
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-              提交登记即表示你同意我们为「团队安全落地包」的需求验证、访谈邀约与开售通知处理：工作邮箱（必填）、团队规模（必填）、角色（必填）、意向类型（必填）、团队/公司名称（选填）与最想解决的问题（选填），以及同意版本号{" "}
+              提交登记即表示你同意我们为「团队安全落地包」的需求验证、预购确认与开售通知处理：工作邮箱（必填）、团队规模（必填）、角色（必填）、意向类型（必填）、团队/公司名称（选填）与最想解决的问题（选填），以及同意版本号{" "}
               <code className="rounded bg-gray-200 px-1 py-0.5 text-[11px] dark:bg-gray-800">{TEAM_KIT_CONSENT_VERSION}</code>。
             </p>
             <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">

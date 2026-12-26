@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           information you choose to provide: your work email address, team size, role, intended
           interest (waitlist or non-binding pre-order interest), optional team or company name,
           optional description of the problem you want to solve, and the consent version you agreed
-          to. We use this information only for demand validation, interview invitations, and launch
+          to. We use this information only for demand validation, pre-order confirmation, and launch
           updates for that kit. We do not use it for broad marketing campaigns, and we do not sell
           or share it with third parties.
         </p>

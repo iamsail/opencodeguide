@@ -94,7 +94,7 @@ export function SampleShell({ title, subtitle, pdfHref, children }: SampleShellP
             样例用于说明计划中团队安全落地包的结构与表达方式，不代表完整版已经交付。官方功能、字段、套餐与价格可能变化，采用前请复核官方文档并在非生产仓库演练。
           </p>
           <p className="mt-1.5">
-            对完整包有需求或想参加访谈？请回到{" "}
+            对完整包有需求或想反馈问题？请回到{" "}
             <Link href={TEAM_KIT_PATH} className="font-medium text-gray-900 underline underline-offset-2 dark:text-gray-100">
               团队安全落地包页面
             </Link>
