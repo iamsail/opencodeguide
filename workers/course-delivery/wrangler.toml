@@ -30,6 +30,8 @@ SUPPORT_EMAIL = "support@opencodeguide.com"
 REFUND_DAYS = "7"
 # 成员站地址：登录邮件里的链接用它拼接，避免依赖 request origin
 LEARN_URL = "https://learn.opencodeguide.com"
+# 团队安全落地包意向登记页的来源；使用默认域名时可不配置；本地预览默认允许 3012 端口。
+# TEAM_KIT_ALLOWED_ORIGINS = "https://opencodeguide.com,https://www.opencodeguide.com"
 
 # 交付入口（P1）：文章版课程没有视频，watch 直接指向成员站对应课程。
 # 邮件模板用它渲染「开始学习」按钮；repo/community 需要时再补。

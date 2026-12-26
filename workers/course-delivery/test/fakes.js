@@ -18,9 +18,24 @@ export function createFakeD1() {
   const magicLinks = new Map();
   /** key = 限流窗口 key */
   const attempts = new Map();
+  /** team-kit 意向登记，按小写邮箱唯一 */
+  const teamKitInterest = new Map();
 
   function execute(sql, params) {
     const statement = normalize(sql).toLowerCase().replace(/\s*;$/, "");
+
+    if (statement.startsWith("insert or ignore into team_kit_interest")) {
+      const [
+        id, email, teamSize, role, teamName, intent, pain, consentVersion, locale, source, createdAt, updatedAt,
+      ] = params;
+      const normalized = String(email).toLowerCase();
+      if (teamKitInterest.has(normalized)) return { changes: 0 };
+      teamKitInterest.set(normalized, {
+        id, email: normalized, team_size: teamSize, role, team_name: teamName, intent, pain,
+        consent_version: consentVersion, locale, source, created_at: createdAt, updated_at: updatedAt,
+      });
+      return { changes: 1 };
+    }
 
     if (statement.startsWith("insert or ignore into processed_events")) {
       const [eventId, type, receivedAt] = params;
@@ -241,6 +256,7 @@ export function createFakeD1() {
     _entitlements: entitlements,
     _magicLinks: magicLinks,
     _attempts: attempts,
+    _teamKitInterest: teamKitInterest,
     prepare: (sql) => statementFor(sql),
   };
 }

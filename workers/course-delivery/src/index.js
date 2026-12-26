@@ -27,6 +27,7 @@ import { verifyStripeSignature } from "./stripe.js";
 import { handleAccountPage } from "./routes/account.js";
 import { handleAuthRoutes } from "./routes/auth.js";
 import { handleBuyPage, handleCheckout } from "./routes/buy.js";
+import { handleTeamKitInterest } from "./team-kit.js";
 import { authorizeRequest, isHtmlRequest, loginRedirectFor } from "./gate.js";
 import { renderDeniedPage, renderUnavailablePage, resolveLocale } from "./pages.js";
 
@@ -36,6 +37,7 @@ const HEALTH_PATH = "/health";
 const TOLERANCE_SECONDS = 300;
 const ADMIN_ORDERS_PATH = "/admin/orders";
 const ADMIN_GRANT_PATH = "/admin/grant";
+const TEAM_KIT_INTEREST_PATH = "/team-kit/interest";
 const COURSE_PATH = /^\/courses(?:\/|$)/;
 const COURSE_SLUG = /^[a-z0-9-]{1,64}$/;
 
@@ -97,6 +99,9 @@ export default {
     if (url.pathname === RESEND_PATH && request.method === "POST") return handleResend(request, env);
     if (url.pathname === ADMIN_ORDERS_PATH && request.method === "GET") return handleAdminOrders(request, env);
     if (url.pathname === ADMIN_GRANT_PATH && request.method === "POST") return handleAdminGrant(request, env);
+    if (url.pathname === TEAM_KIT_INTEREST_PATH && (request.method === "POST" || request.method === "OPTIONS")) {
+      return handleTeamKitInterest(request, env);
+    }
 
     // P2.2 登录、购买、账户：这些都是 Worker 自己渲染的页面，不需要静态资源。
     // 成员站正文（out-members/）在下面走门禁，见 handleMemberAsset。
