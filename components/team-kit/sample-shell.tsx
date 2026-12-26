@@ -20,6 +20,7 @@ export function SampleShell({ title, subtitle, pdfHref, children }: SampleShellP
       <style>{`
         @media print {
           header, footer, .team-kit-no-print { display: none !important; }
+          .team-kit-print-root > header, .team-kit-print-root > footer { display: block !important; }
           body { background: #fff !important; color: #111827 !important; }
           .team-kit-print-root { max-width: none !important; padding: 0 !important; }
           .team-kit-print-card { break-inside: avoid; box-shadow: none !important; }
