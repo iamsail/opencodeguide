@@ -3,396 +3,396 @@
     "upstreamSha": "0ce9b279c08bc16369fb417cdf2c1a2400f40b7d",
     "action": "update",
     "localUrl": "/zh/docs/intro",
-    "processedAt": "2026-12-21T01:25:23.620Z"
+    "processedAt": "2026-12-28T01:20:59.627Z"
   },
   "agents": {
     "upstreamSha": "538cbdb3b7b738fd7fb6cd3116a33ef780f374e5",
     "action": "update",
     "localUrl": "/zh/docs/configure/agents",
-    "processedAt": "2026-12-21T01:25:23.937Z"
+    "processedAt": "2026-12-28T01:21:00.190Z"
   },
   "cli": {
     "upstreamSha": "9942cc950477b6d31847cf399bf767efd724d2ef",
     "action": "update",
     "localUrl": "/zh/docs/cli",
-    "processedAt": "2026-12-21T01:25:25.605Z"
+    "processedAt": "2026-12-28T01:21:02.842Z"
   },
   "troubleshooting": {
     "upstreamSha": "6cb375a3a5b96c59b99fdb43dc9f288572967950",
     "action": "update",
     "localUrl": "/zh/docs/troubleshooting",
-    "processedAt": "2026-12-21T01:25:23.864Z"
+    "processedAt": "2026-12-28T01:20:59.994Z"
   },
   "config": {
     "upstreamSha": "c78936d37df8860dbf83bc9a76f63c51c50bee33",
     "action": "update",
     "localUrl": "/zh/docs/config",
-    "processedAt": "2026-12-21T01:25:23.698Z"
+    "processedAt": "2026-12-28T01:20:59.747Z"
   },
   "build/plugins": {
     "upstreamSha": "99ab27cb46e9adeae8dcf48e4d1c478f659edecb",
     "action": "update",
     "localUrl": "/zh/docs/develop/plugins",
-    "processedAt": "2026-12-21T01:25:26.567Z"
+    "processedAt": "2026-12-28T01:21:04.321Z"
   },
   "build/sdk": {
     "upstreamSha": "d9d7e6754ad18c1eccd2bf9961be5af9b87e9f48",
     "action": "update",
     "localUrl": "/zh/docs/develop/sdk",
-    "processedAt": "2026-12-21T01:25:27.023Z"
+    "processedAt": "2026-12-28T01:21:05.095Z"
   },
   "cli/acp": {
     "upstreamSha": "3f4a76148fba9a16716ddb98584e0a66b199e708",
     "action": "update",
     "localUrl": "/zh/docs/configure/acp-support",
-    "processedAt": "2026-12-21T01:25:26.063Z"
+    "processedAt": "2026-12-28T01:21:03.531Z"
   },
   "cli/keybinds": {
-    "upstreamSha": "577101b99ecf8a4f1661016d9c37c0bd7f1d3629",
+    "upstreamSha": "c7c1649d5049d4fd26990bf8dab83ff7375aac3f",
     "action": "update",
     "localUrl": "/zh/docs/configure/keybinds",
-    "processedAt": "2026-12-21T01:25:26.282Z"
+    "processedAt": "2026-12-28T01:21:03.902Z"
   },
   "cli/tui": {
     "upstreamSha": "8084b142dfbd71f6625a9c56e7bd5892b9d13e5c",
     "action": "update",
     "localUrl": "/zh/docs/tui",
-    "processedAt": "2026-12-21T01:25:25.685Z"
+    "processedAt": "2026-12-28T01:21:02.958Z"
   },
   "commands": {
     "upstreamSha": "b5f5784e091f45cabd93710662bea4324554df6c",
     "action": "update",
     "localUrl": "/zh/docs/configure/commands",
-    "processedAt": "2026-12-21T01:25:24.266Z"
+    "processedAt": "2026-12-28T01:21:00.791Z"
   },
   "formatters": {
     "upstreamSha": "dc5c532fba7935a3a4832a58c903fb8fc5de4c15",
     "action": "update",
     "localUrl": "/zh/docs/configure/formatters",
-    "processedAt": "2026-12-21T01:25:24.842Z"
+    "processedAt": "2026-12-28T01:21:01.656Z"
   },
   "instructions": {
     "upstreamSha": "a090dc5b70d240b7f98c08a1ed52d0a72abb60f4",
     "action": "update",
     "localUrl": "/zh/docs/configure/rules",
-    "processedAt": "2026-12-21T01:25:25.412Z"
+    "processedAt": "2026-12-28T01:21:02.463Z"
   },
   "mcp-servers": {
     "upstreamSha": "04645d5db9a76495428499cf22dca288e1a8570f",
     "action": "update",
     "localUrl": "/zh/docs/configure/mcp-servers",
-    "processedAt": "2026-12-21T01:25:25.225Z"
+    "processedAt": "2026-12-28T01:21:02.119Z"
   },
   "permissions": {
     "upstreamSha": "69f652cfa30761a5dee64441248d70b855ea49d9",
     "action": "update",
     "localUrl": "/zh/docs/configure/permissions",
-    "processedAt": "2026-12-21T01:25:25.293Z"
+    "processedAt": "2026-12-28T01:21:02.226Z"
   },
   "providers": {
-    "upstreamSha": "780b7997f864b639d5a7fddc76b4de5b8c7ebc05",
+    "upstreamSha": "7721af82c9d152b391caa302b8b0395ff7178210",
     "action": "update",
     "localUrl": "/zh/docs/providers",
-    "processedAt": "2026-12-21T01:25:24.440Z"
+    "processedAt": "2026-12-28T01:21:01.039Z"
   },
   "skills": {
     "upstreamSha": "3829aae0a91dfdef75caa224b150b414e3e6b92f",
     "action": "update",
     "localUrl": "/zh/docs/configure/agent-skills",
-    "processedAt": "2026-12-21T01:25:24.111Z"
+    "processedAt": "2026-12-28T01:21:00.564Z"
   },
   "themes": {
     "upstreamSha": "5c7dbaae75d1d88d85434f9cabfe661f543edf6e",
     "action": "update",
     "localUrl": "/zh/docs/configure/themes",
-    "processedAt": "2026-12-21T01:25:24.183Z"
+    "processedAt": "2026-12-28T01:21:00.670Z"
   },
   "tools": {
     "upstreamSha": "ac7ff8be09be6a9d102731384c52f95051bd3fd2",
     "action": "update",
     "localUrl": "/zh/docs/configure/tools",
-    "processedAt": "2026-12-21T01:25:25.135Z"
+    "processedAt": "2026-12-28T01:21:02.004Z"
   },
   "models": {
     "upstreamSha": "deac757a5e2dc20361d88a27dbcb3aa55840f043",
     "action": "update",
     "localUrl": "/zh/docs/configure/models",
-    "processedAt": "2026-12-21T01:25:24.027Z"
+    "processedAt": "2026-12-28T01:21:00.453Z"
   },
   "network": {
     "upstreamSha": "73c5764592439bd192e11fb2c2c758e7d3c9691a",
     "action": "update",
     "localUrl": "/zh/docs/network",
-    "processedAt": "2026-12-21T01:25:24.612Z"
+    "processedAt": "2026-12-28T01:21:01.292Z"
   },
   "attachments": {
     "upstreamSha": "2dd52976f68ea2da6bf0156a570fccb5fd427fe6",
     "action": "create",
     "localUrl": "/zh/docs/configure/attachments",
-    "processedAt": "2026-12-21T01:25:25.034Z"
+    "processedAt": "2026-12-28T01:21:01.889Z"
   },
   "cli/commands": {
     "upstreamSha": "2b69c2a779f814813bc4e5f5e9943d03349a04d9",
     "action": "create",
     "localUrl": "/zh/docs/cli/commands",
-    "processedAt": "2026-12-21T01:25:25.984Z"
+    "processedAt": "2026-12-28T01:21:03.419Z"
   },
   "cli/config": {
-    "upstreamSha": "cdba9f1b5bbaa48147c36b09726f14bd1fa40c6e",
+    "upstreamSha": "8be20295c327c48f9df5592f09678cf275a812ab",
     "action": "create",
     "localUrl": "/zh/docs/cli/config",
-    "processedAt": "2026-12-21T01:25:25.761Z"
+    "processedAt": "2026-12-28T01:21:03.071Z"
   },
   "cli/plugins": {
     "upstreamSha": "91fcd61167d8e959256e67f71f2c41e2d2763363",
     "action": "create",
     "localUrl": "/zh/docs/cli/plugins",
-    "processedAt": "2026-12-21T01:25:26.210Z"
+    "processedAt": "2026-12-28T01:21:03.795Z"
   },
   "cli/providers": {
     "upstreamSha": "19c2270ecaf921b8690586206cdf182a03d0f9d0",
     "action": "create",
     "localUrl": "/zh/docs/cli/providers",
-    "processedAt": "2026-12-21T01:25:25.908Z"
+    "processedAt": "2026-12-28T01:21:03.301Z"
   },
   "cli/theme": {
     "upstreamSha": "ddef3a9be70b2a5b889041b7ab2a212b30ea6578",
     "action": "create",
     "localUrl": "/zh/docs/cli/theme",
-    "processedAt": "2026-12-21T01:25:26.141Z"
+    "processedAt": "2026-12-28T01:21:03.668Z"
   },
   "cli/web": {
     "upstreamSha": "66bb8729bfe9629727546073eb14aeaca84757f5",
     "action": "create",
     "localUrl": "/zh/docs/cli/web",
-    "processedAt": "2026-12-21T01:25:25.838Z"
+    "processedAt": "2026-12-28T01:21:03.184Z"
   },
   "compaction": {
     "upstreamSha": "afaf458f67ffcdfe0965f6caea70770dabfb025b",
     "action": "create",
     "localUrl": "/zh/docs/configure/compaction",
-    "processedAt": "2026-12-21T01:25:24.765Z"
+    "processedAt": "2026-12-28T01:21:01.529Z"
   },
   "migrate-v1": {
     "upstreamSha": "b5db0d4f1dda064081c7cdf2367c891344f58f8b",
     "action": "create",
     "localUrl": "/zh/docs/migrating-to-v2",
-    "processedAt": "2026-12-21T01:25:23.780Z"
+    "processedAt": "2026-12-28T01:20:59.875Z"
   },
   "plugins": {
     "upstreamSha": "6b162130a15b9a81e614560ebeb3d45eb464ff03",
     "action": "create",
     "localUrl": "/zh/docs/configure/plugins",
-    "processedAt": "2026-12-21T01:25:24.356Z"
+    "processedAt": "2026-12-28T01:21:00.909Z"
   },
   "policies": {
     "upstreamSha": "e34e78ed52ca4b781a8d2b6ab977ec20e82b2c36",
     "action": "create",
     "localUrl": "/zh/docs/configure/policies",
-    "processedAt": "2026-12-21T01:25:25.348Z"
+    "processedAt": "2026-12-28T01:21:02.346Z"
   },
   "references": {
     "upstreamSha": "c37bbe5bb9908ab5f3c3882a7b33a2393d27b2bf",
     "action": "create",
     "localUrl": "/zh/docs/configure/references",
-    "processedAt": "2026-12-21T01:25:24.919Z"
+    "processedAt": "2026-12-28T01:21:01.763Z"
   },
   "snapshots": {
     "upstreamSha": "e8f67bbf2b7f0c7a129ca807d7304313af26a3c9",
     "action": "create",
     "localUrl": "/zh/docs/configure/snapshots",
-    "processedAt": "2026-12-21T01:25:24.686Z"
+    "processedAt": "2026-12-28T01:21:01.418Z"
   },
   "warming": {
-    "upstreamSha": "a5a7dbd5f0d4ff8dfb92f0b702ba7ef5268c7c6f",
+    "upstreamSha": "1fddbe2ad5b9fed64faab85b3b0b11dfd1d43852",
     "action": "create",
     "localUrl": "/zh/docs/configure/warming",
-    "processedAt": "2026-12-21T01:25:25.472Z"
+    "processedAt": "2026-12-28T01:21:02.586Z"
   },
   "websearch": {
-    "upstreamSha": "9861f8f45bd3fc2c9ca88abf428709a531a74617",
+    "upstreamSha": "1d47a3bb446a5ad39e452323a38f7cfc069f4bee",
     "action": "create",
     "localUrl": "/zh/docs/configure/websearch",
-    "processedAt": "2026-12-21T01:25:24.537Z"
+    "processedAt": "2026-12-28T01:21:01.172Z"
   },
   "build/client/effect": {
     "upstreamSha": "70f587db3d938f0f5c12f69dd369e1cc83aeb957",
     "action": "create",
     "localUrl": "/zh/docs/develop/effect/client",
-    "processedAt": "2026-12-21T01:25:27.357Z"
+    "processedAt": "2026-12-28T01:21:05.652Z"
   },
   "build/client": {
     "upstreamSha": "a983fccc8fe2c459b9e8a085c0c1bbbf83c0120c",
     "action": "create",
     "localUrl": "/zh/docs/develop/client",
-    "processedAt": "2026-12-21T01:25:26.897Z"
+    "processedAt": "2026-12-28T01:21:04.886Z"
   },
   "build": {
     "upstreamSha": "f78c6ef218bf0da030b9d5ce1201ee6483b44375",
     "action": "create",
     "localUrl": "/zh/docs/develop",
-    "processedAt": "2026-12-21T01:25:26.433Z"
+    "processedAt": "2026-12-28T01:21:04.106Z"
   },
   "build/plugins/cli": {
     "upstreamSha": "406f015839219c3dc6edb90e538906c5ce80f6d7",
     "action": "create",
     "localUrl": "/zh/docs/develop/plugins/cli",
-    "processedAt": "2026-12-21T01:25:26.706Z"
+    "processedAt": "2026-12-28T01:21:04.548Z"
   },
   "build/plugins/effect": {
     "upstreamSha": "d3a2fb5ceb64d053db3ed8552081b9abba4c1ec6",
     "action": "create",
     "localUrl": "/zh/docs/develop/effect/plugins",
-    "processedAt": "2026-12-21T01:25:27.183Z"
+    "processedAt": "2026-12-28T01:21:05.426Z"
   },
   "build/plugins/effect/rpc": {
     "upstreamSha": "6f3a05420e916c40131b3ccd49bf2fd23c749649",
     "action": "create",
     "localUrl": "/zh/docs/develop/effect/rpc",
-    "processedAt": "2026-12-21T01:25:27.279Z"
+    "processedAt": "2026-12-28T01:21:05.538Z"
   },
   "build/plugins/migrate-v1": {
     "upstreamSha": "694802ca7a779d37d72dd57b688d435a26a868cd",
     "action": "create",
     "localUrl": "/zh/docs/develop/plugins/migrate-v1",
-    "processedAt": "2026-12-21T01:25:26.786Z"
+    "processedAt": "2026-12-28T01:21:04.681Z"
   },
   "build/plugins/rpc": {
     "upstreamSha": "341d5d7639dfd4eed7dbb614555ce47bf5a1c773",
     "action": "create",
     "localUrl": "/zh/docs/develop/plugins/rpc",
-    "processedAt": "2026-12-21T01:25:26.622Z"
+    "processedAt": "2026-12-28T01:21:04.434Z"
   },
   "build/sdk/cloudflare": {
     "upstreamSha": "3bc40c7c7579c86f2280a120a06a4a0a2315ea8b",
     "action": "create",
     "localUrl": "/zh/docs/develop/sdk/cloudflare",
-    "processedAt": "2026-12-21T01:25:27.099Z"
+    "processedAt": "2026-12-28T01:21:05.215Z"
   },
   "build/sdk/effect": {
     "upstreamSha": "ddd84698e53cc99f005053795773ed9e51e4cdde",
     "action": "create",
     "localUrl": "/zh/docs/develop/effect/sdk",
-    "processedAt": "2026-12-21T01:25:27.433Z"
+    "processedAt": "2026-12-28T01:21:05.766Z"
   },
   "console/api": {
     "upstreamSha": "22f7892a41858a7574fd05b563d05f094368bbd6",
     "action": "create",
     "localUrl": "/zh/docs/console/api",
-    "processedAt": "2026-12-21T01:25:28.403Z"
+    "processedAt": "2026-12-28T01:21:07.406Z"
   },
   "console/api/inference": {
     "upstreamSha": "290dca36b90ad07e38db25b4e0b08ed3c443341f",
     "action": "create",
     "localUrl": "/zh/docs/console/api/inference",
-    "processedAt": "2026-12-21T01:25:28.478Z"
+    "processedAt": "2026-12-28T01:21:07.521Z"
   },
   "console/api/providers": {
     "upstreamSha": "4759922355915d208e4cdbe01a45ed4d679aed81",
     "action": "create",
     "localUrl": "/zh/docs/console/api/providers",
-    "processedAt": "2026-12-21T01:25:28.535Z"
+    "processedAt": "2026-12-28T01:21:07.629Z"
   },
   "console/billing": {
     "upstreamSha": "b147fa73ff823f7eb478128e45a5cd019c83189b",
     "action": "create",
     "localUrl": "/zh/docs/console/billing",
-    "processedAt": "2026-12-21T01:25:28.300Z"
+    "processedAt": "2026-12-28T01:21:07.165Z"
   },
   "console/budgets": {
     "upstreamSha": "f86ab50e2bcc2085129f585a99c84e6195264e46",
     "action": "create",
     "localUrl": "/zh/docs/console/budgets",
-    "processedAt": "2026-12-21T01:25:28.222Z"
+    "processedAt": "2026-12-28T01:21:07.057Z"
   },
   "console/go": {
-    "upstreamSha": "8e039d1e7b4c215d3a1dce06d7c5148c0b73f271",
+    "upstreamSha": "8b33fd7333867c989f29b2cab84e29fea6be5a36",
     "action": "create",
     "localUrl": "/zh/docs/console/go",
-    "processedAt": "2026-12-21T01:25:27.857Z"
+    "processedAt": "2026-12-28T01:21:06.476Z"
   },
   "console/harnesses/claude-code": {
     "upstreamSha": "7b5acf35dbf8eca2aed9e1fe567de29afb37ab65",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses/claude-code",
-    "processedAt": "2026-12-21T01:25:28.741Z"
+    "processedAt": "2026-12-28T01:21:07.962Z"
   },
   "console/harnesses/codex": {
     "upstreamSha": "feb5679e1b87b8f95d67fd80fb7a8b6d4e8e0558",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses/codex",
-    "processedAt": "2026-12-21T01:25:28.828Z"
+    "processedAt": "2026-12-28T01:21:08.082Z"
   },
   "console/harnesses/hermes": {
     "upstreamSha": "20b7f0fbcfa454bc00bcf05e68ab65ad19c33d64",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses/hermes",
-    "processedAt": "2026-12-21T01:25:28.886Z"
+    "processedAt": "2026-12-28T01:21:08.211Z"
   },
   "console/harnesses": {
     "upstreamSha": "43644a74ddf5f321116ce1b572b94d3f632bbc1e",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses",
-    "processedAt": "2026-12-21T01:25:28.668Z"
+    "processedAt": "2026-12-28T01:21:07.840Z"
   },
   "console/harnesses/pi": {
     "upstreamSha": "9ae051d8758381d1758452a0ade8fdb94d4bae1b",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses/pi",
-    "processedAt": "2026-12-21T01:25:28.955Z"
+    "processedAt": "2026-12-28T01:21:08.325Z"
   },
   "console/harnesses/raycast": {
     "upstreamSha": "bc7f1c6332da1ae76a0019e7dab6d55d47a5734e",
     "action": "create",
     "localUrl": "/zh/docs/console/harnesses/raycast",
-    "processedAt": "2026-12-21T01:25:29.040Z"
+    "processedAt": "2026-12-28T01:21:08.432Z"
   },
   "console": {
-    "upstreamSha": "fe73846a6d0ceba253963fc46076c0368357b3a6",
+    "upstreamSha": "ec47cd486418586fa735ff892740d759e5c73a48",
     "action": "create",
     "localUrl": "/zh/docs/console",
-    "processedAt": "2026-12-21T01:25:27.548Z"
+    "processedAt": "2026-12-28T01:21:05.971Z"
   },
   "console/members": {
     "upstreamSha": "2e5544af2cfb155a7893ca943924e36195cde271",
     "action": "create",
     "localUrl": "/zh/docs/console/members",
-    "processedAt": "2026-12-21T01:25:28.010Z"
+    "processedAt": "2026-12-28T01:21:06.693Z"
   },
   "console/models": {
-    "upstreamSha": "4a103553903cc413eafa66f2daa1b92f4a126360",
+    "upstreamSha": "cd8a0d04c4073b079095041e14a4d7b79419c6c9",
     "action": "create",
     "localUrl": "/zh/docs/console/models",
-    "processedAt": "2026-12-21T01:25:27.638Z"
+    "processedAt": "2026-12-28T01:21:06.099Z"
   },
   "console/providers": {
     "upstreamSha": "84f72935655d302f3208aa0eb9b2bb4471303a0c",
     "action": "create",
     "localUrl": "/zh/docs/console/providers",
-    "processedAt": "2026-12-21T01:25:27.710Z"
+    "processedAt": "2026-12-28T01:21:06.214Z"
   },
   "console/scim": {
     "upstreamSha": "8a73d4eb6fd571089abbce247c267540a6a98f8a",
     "action": "create",
     "localUrl": "/zh/docs/console/scim",
-    "processedAt": "2026-12-21T01:25:28.147Z"
+    "processedAt": "2026-12-28T01:21:06.941Z"
   },
   "console/sso": {
     "upstreamSha": "70e5b707c88d6ab82221d4e144255ce5d3e7b534",
     "action": "create",
     "localUrl": "/zh/docs/console/sso",
-    "processedAt": "2026-12-21T01:25:28.087Z"
+    "processedAt": "2026-12-28T01:21:06.815Z"
   },
   "console/websearch": {
     "upstreamSha": "37b2bd5ea6d2d2d2df7091f2d6978930e8d3b537",
     "action": "create",
     "localUrl": "/zh/docs/console/websearch",
-    "processedAt": "2026-12-21T01:25:27.781Z"
+    "processedAt": "2026-12-28T01:21:06.373Z"
   },
   "console/workspaces": {
     "upstreamSha": "a3a697791379ea28e3d63cc0f5130702342c95b5",
     "action": "create",
     "localUrl": "/zh/docs/console/workspaces",
-    "processedAt": "2026-12-21T01:25:27.938Z"
+    "processedAt": "2026-12-28T01:21:06.585Z"
   }
 }

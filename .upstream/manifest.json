@@ -1,8 +1,8 @@
 {
   "repo": "anomalyco/opencode",
   "ref": "dev",
-  "commitSha": "378528e614aa1048cd82c564da630df695685f18",
-  "fetchedAt": "2026-12-21T01:25:23.392Z",
+  "commitSha": "730406d683bfbdaba14f32047fb4b9a8aa019650",
+  "fetchedAt": "2026-12-28T01:20:59.395Z",
   "files": {
     "agents": {
       "sha": "538cbdb3b7b738fd7fb6cd3116a33ef780f374e5",
@@ -24,6 +24,11 @@
       "path": "services/site/src/docs/content/build/client/index.mdx",
       "bytes": 6709
     },
+    "build": {
+      "sha": "f78c6ef218bf0da030b9d5ce1201ee6483b44375",
+      "path": "services/site/src/docs/content/build/index.mdx",
+      "bytes": 1324
+    },
     "build/plugins/cli": {
       "sha": "406f015839219c3dc6edb90e538906c5ce80f6d7",
       "path": "services/site/src/docs/content/build/plugins/cli.mdx",
@@ -39,10 +44,30 @@
       "path": "services/site/src/docs/content/build/plugins/effect/rpc.mdx",
       "bytes": 4120
     },
+    "build/plugins/gui": {
+      "sha": "0eae5f9d45be00e81309aae5f4af9be924491c45",
+      "path": "services/site/src/docs/content/build/plugins/gui/index.mdx",
+      "bytes": 26933
+    },
+    "build/plugins": {
+      "sha": "99ab27cb46e9adeae8dcf48e4d1c478f659edecb",
+      "path": "services/site/src/docs/content/build/plugins/index.mdx",
+      "bytes": 4562
+    },
     "build/plugins/migrate-v1": {
       "sha": "694802ca7a779d37d72dd57b688d435a26a868cd",
       "path": "services/site/src/docs/content/build/plugins/migrate-v1.mdx",
       "bytes": 16571
+    },
+    "build/plugins/rpc": {
+      "sha": "341d5d7639dfd4eed7dbb614555ce47bf5a1c773",
+      "path": "services/site/src/docs/content/build/plugins/rpc.mdx",
+      "bytes": 6537
+    },
+    "build/plugins/server": {
+      "sha": "aa4b7a156d93db8aaa48cd893dce548ba3bd1df5",
+      "path": "services/site/src/docs/content/build/plugins/server.mdx",
+      "bytes": 70581
     },
     "build/sdk/cloudflare": {
       "sha": "3bc40c7c7579c86f2280a120a06a4a0a2315ea8b",
@@ -84,10 +109,25 @@
       "path": "services/site/src/docs/content/cli/plugins.mdx",
       "bytes": 1909
     },
+    "cli/providers": {
+      "sha": "19c2270ecaf921b8690586206cdf182a03d0f9d0",
+      "path": "services/site/src/docs/content/cli/providers.mdx",
+      "bytes": 5289
+    },
     "cli/theme": {
       "sha": "ddef3a9be70b2a5b889041b7ab2a212b30ea6578",
       "path": "services/site/src/docs/content/cli/theme.mdx",
       "bytes": 8167
+    },
+    "cli/tui": {
+      "sha": "8084b142dfbd71f6625a9c56e7bd5892b9d13e5c",
+      "path": "services/site/src/docs/content/cli/tui.mdx",
+      "bytes": 4392
+    },
+    "cli/web": {
+      "sha": "66bb8729bfe9629727546073eb14aeaca84757f5",
+      "path": "services/site/src/docs/content/cli/web.mdx",
+      "bytes": 6150
     },
     "commands": {
       "sha": "b5f5784e091f45cabd93710662bea4324554df6c",
@@ -99,6 +139,56 @@
       "path": "services/site/src/docs/content/compaction.mdx",
       "bytes": 9755
     },
+    "config": {
+      "sha": "c78936d37df8860dbf83bc9a76f63c51c50bee33",
+      "path": "services/site/src/docs/content/config.mdx",
+      "bytes": 18001
+    },
+    "console/api/batches": {
+      "sha": "a15fdbc6692579ceb50d605866c5baa3766377ac",
+      "path": "services/site/src/docs/content/console/api/batches.mdx",
+      "bytes": 18645
+    },
+    "console/api": {
+      "sha": "22f7892a41858a7574fd05b563d05f094368bbd6",
+      "path": "services/site/src/docs/content/console/api/index.mdx",
+      "bytes": 14456
+    },
+    "console/api/inference": {
+      "sha": "290dca36b90ad07e38db25b4e0b08ed3c443341f",
+      "path": "services/site/src/docs/content/console/api/inference.mdx",
+      "bytes": 21632
+    },
+    "console/api/models": {
+      "sha": "9d08ad93228bb4e09cd982b24825455c7db4f9be",
+      "path": "services/site/src/docs/content/console/api/models.mdx",
+      "bytes": 12739
+    },
+    "console/api/providers": {
+      "sha": "4759922355915d208e4cdbe01a45ed4d679aed81",
+      "path": "services/site/src/docs/content/console/api/providers.mdx",
+      "bytes": 3516
+    },
+    "console/api/usage-export": {
+      "sha": "5fdb4e78ff7cee026a20f9aa6de8ed2823a96187",
+      "path": "services/site/src/docs/content/console/api/usage-export.mdx",
+      "bytes": 7133
+    },
+    "console/billing": {
+      "sha": "b147fa73ff823f7eb478128e45a5cd019c83189b",
+      "path": "services/site/src/docs/content/console/billing.mdx",
+      "bytes": 4033
+    },
+    "console/budgets": {
+      "sha": "f86ab50e2bcc2085129f585a99c84e6195264e46",
+      "path": "services/site/src/docs/content/console/budgets.mdx",
+      "bytes": 4112
+    },
+    "console/harnesses/claude-code": {
+      "sha": "7b5acf35dbf8eca2aed9e1fe567de29afb37ab65",
+      "path": "services/site/src/docs/content/console/harnesses/claude-code.mdx",
+      "bytes": 3172
+    },
     "console/harnesses/codex": {
       "sha": "feb5679e1b87b8f95d67fd80fb7a8b6d4e8e0558",
       "path": "services/site/src/docs/content/console/harnesses/codex.mdx",
@@ -108,6 +198,11 @@
       "sha": "20b7f0fbcfa454bc00bcf05e68ab65ad19c33d64",
       "path": "services/site/src/docs/content/console/harnesses/hermes.mdx",
       "bytes": 2127
+    },
+    "console/harnesses": {
+      "sha": "43644a74ddf5f321116ce1b572b94d3f632bbc1e",
+      "path": "services/site/src/docs/content/console/harnesses/index.mdx",
+      "bytes": 5414
     },
     "console/harnesses/openclaw": {
       "sha": "f154a0abb2217aa57a014bc006317ff89d200fa7",
@@ -124,15 +219,55 @@
       "path": "services/site/src/docs/content/console/harnesses/raycast.mdx",
       "bytes": 1426
     },
+    "console/members": {
+      "sha": "2e5544af2cfb155a7893ca943924e36195cde271",
+      "path": "services/site/src/docs/content/console/members.mdx",
+      "bytes": 3223
+    },
+    "console/providers": {
+      "sha": "84f72935655d302f3208aa0eb9b2bb4471303a0c",
+      "path": "services/site/src/docs/content/console/providers.mdx",
+      "bytes": 9548
+    },
+    "console/scim": {
+      "sha": "8a73d4eb6fd571089abbce247c267540a6a98f8a",
+      "path": "services/site/src/docs/content/console/scim.mdx",
+      "bytes": 4173
+    },
+    "console/sso": {
+      "sha": "70e5b707c88d6ab82221d4e144255ce5d3e7b534",
+      "path": "services/site/src/docs/content/console/sso.mdx",
+      "bytes": 4439
+    },
+    "console/websearch": {
+      "sha": "37b2bd5ea6d2d2d2df7091f2d6978930e8d3b537",
+      "path": "services/site/src/docs/content/console/websearch.mdx",
+      "bytes": 8773
+    },
+    "console/workspaces": {
+      "sha": "a3a697791379ea28e3d63cc0f5130702342c95b5",
+      "path": "services/site/src/docs/content/console/workspaces.mdx",
+      "bytes": 4410
+    },
     "formatters": {
       "sha": "dc5c532fba7935a3a4832a58c903fb8fc5de4c15",
       "path": "services/site/src/docs/content/formatters.mdx",
       "bytes": 6276
     },
+    "index": {
+      "sha": "0ce9b279c08bc16369fb417cdf2c1a2400f40b7d",
+      "path": "services/site/src/docs/content/index.mdx",
+      "bytes": 5710
+    },
     "instructions": {
       "sha": "a090dc5b70d240b7f98c08a1ed52d0a72abb60f4",
       "path": "services/site/src/docs/content/instructions.mdx",
       "bytes": 6332
+    },
+    "mcp-servers": {
+      "sha": "04645d5db9a76495428499cf22dca288e1a8570f",
+      "path": "services/site/src/docs/content/mcp-servers.mdx",
+      "bytes": 18764
     },
     "migrate-v1": {
       "sha": "b5db0d4f1dda064081c7cdf2367c891344f58f8b",
@@ -154,10 +289,25 @@
       "path": "services/site/src/docs/content/permissions.mdx",
       "bytes": 12859
     },
+    "plugins": {
+      "sha": "6b162130a15b9a81e614560ebeb3d45eb464ff03",
+      "path": "services/site/src/docs/content/plugins.mdx",
+      "bytes": 6005
+    },
+    "policies": {
+      "sha": "e34e78ed52ca4b781a8d2b6ab977ec20e82b2c36",
+      "path": "services/site/src/docs/content/policies.mdx",
+      "bytes": 15811
+    },
     "references": {
       "sha": "c37bbe5bb9908ab5f3c3882a7b33a2393d27b2bf",
       "path": "services/site/src/docs/content/references.mdx",
       "bytes": 7154
+    },
+    "skills": {
+      "sha": "3829aae0a91dfdef75caa224b150b414e3e6b92f",
+      "path": "services/site/src/docs/content/skills.mdx",
+      "bytes": 10891
     },
     "snapshots": {
       "sha": "e8f67bbf2b7f0c7a129ca807d7304313af26a3c9",
@@ -174,205 +324,55 @@
       "path": "services/site/src/docs/content/tools.mdx",
       "bytes": 11427
     },
-    "warming": {
-      "sha": "a5a7dbd5f0d4ff8dfb92f0b702ba7ef5268c7c6f",
-      "path": "services/site/src/docs/content/warming.mdx",
-      "bytes": 6858
-    },
-    "build/plugins/rpc": {
-      "sha": "341d5d7639dfd4eed7dbb614555ce47bf5a1c773",
-      "path": "services/site/src/docs/content/build/plugins/rpc.mdx",
-      "bytes": 6537
-    },
-    "build": {
-      "sha": "f78c6ef218bf0da030b9d5ce1201ee6483b44375",
-      "path": "services/site/src/docs/content/build/index.mdx",
-      "bytes": 1324
-    },
-    "cli/config": {
-      "sha": "cdba9f1b5bbaa48147c36b09726f14bd1fa40c6e",
-      "path": "services/site/src/docs/content/cli/config.mdx",
-      "bytes": 20549
-    },
-    "build/plugins/gui": {
-      "sha": "0eae5f9d45be00e81309aae5f4af9be924491c45",
-      "path": "services/site/src/docs/content/build/plugins/gui/index.mdx",
-      "bytes": 26933
-    },
-    "build/plugins": {
-      "sha": "99ab27cb46e9adeae8dcf48e4d1c478f659edecb",
-      "path": "services/site/src/docs/content/build/plugins/index.mdx",
-      "bytes": 4562
-    },
-    "build/plugins/server": {
-      "sha": "aa4b7a156d93db8aaa48cd893dce548ba3bd1df5",
-      "path": "services/site/src/docs/content/build/plugins/server.mdx",
-      "bytes": 70581
-    },
-    "cli/providers": {
-      "sha": "19c2270ecaf921b8690586206cdf182a03d0f9d0",
-      "path": "services/site/src/docs/content/cli/providers.mdx",
-      "bytes": 5289
-    },
-    "cli/keybinds": {
-      "sha": "577101b99ecf8a4f1661016d9c37c0bd7f1d3629",
-      "path": "services/site/src/docs/content/cli/keybinds.mdx",
-      "bytes": 31145
-    },
-    "cli/web": {
-      "sha": "66bb8729bfe9629727546073eb14aeaca84757f5",
-      "path": "services/site/src/docs/content/cli/web.mdx",
-      "bytes": 6150
-    },
-    "cli/tui": {
-      "sha": "8084b142dfbd71f6625a9c56e7bd5892b9d13e5c",
-      "path": "services/site/src/docs/content/cli/tui.mdx",
-      "bytes": 4392
-    },
-    "console/api/batches": {
-      "sha": "a15fdbc6692579ceb50d605866c5baa3766377ac",
-      "path": "services/site/src/docs/content/console/api/batches.mdx",
-      "bytes": 18645
-    },
-    "config": {
-      "sha": "c78936d37df8860dbf83bc9a76f63c51c50bee33",
-      "path": "services/site/src/docs/content/config.mdx",
-      "bytes": 18001
-    },
-    "console/api": {
-      "sha": "22f7892a41858a7574fd05b563d05f094368bbd6",
-      "path": "services/site/src/docs/content/console/api/index.mdx",
-      "bytes": 14456
-    },
-    "console/api/models": {
-      "sha": "9d08ad93228bb4e09cd982b24825455c7db4f9be",
-      "path": "services/site/src/docs/content/console/api/models.mdx",
-      "bytes": 12739
-    },
-    "console/api/inference": {
-      "sha": "290dca36b90ad07e38db25b4e0b08ed3c443341f",
-      "path": "services/site/src/docs/content/console/api/inference.mdx",
-      "bytes": 21632
-    },
-    "console/api/providers": {
-      "sha": "4759922355915d208e4cdbe01a45ed4d679aed81",
-      "path": "services/site/src/docs/content/console/api/providers.mdx",
-      "bytes": 3516
-    },
-    "console/billing": {
-      "sha": "b147fa73ff823f7eb478128e45a5cd019c83189b",
-      "path": "services/site/src/docs/content/console/billing.mdx",
-      "bytes": 4033
-    },
-    "console/api/usage-export": {
-      "sha": "5fdb4e78ff7cee026a20f9aa6de8ed2823a96187",
-      "path": "services/site/src/docs/content/console/api/usage-export.mdx",
-      "bytes": 7133
-    },
-    "console/go": {
-      "sha": "8e039d1e7b4c215d3a1dce06d7c5148c0b73f271",
-      "path": "services/site/src/docs/content/console/go.mdx",
-      "bytes": 26114
-    },
-    "console/harnesses/claude-code": {
-      "sha": "7b5acf35dbf8eca2aed9e1fe567de29afb37ab65",
-      "path": "services/site/src/docs/content/console/harnesses/claude-code.mdx",
-      "bytes": 3172
-    },
-    "console/budgets": {
-      "sha": "f86ab50e2bcc2085129f585a99c84e6195264e46",
-      "path": "services/site/src/docs/content/console/budgets.mdx",
-      "bytes": 4112
-    },
-    "console/members": {
-      "sha": "2e5544af2cfb155a7893ca943924e36195cde271",
-      "path": "services/site/src/docs/content/console/members.mdx",
-      "bytes": 3223
-    },
-    "console/harnesses": {
-      "sha": "43644a74ddf5f321116ce1b572b94d3f632bbc1e",
-      "path": "services/site/src/docs/content/console/harnesses/index.mdx",
-      "bytes": 5414
-    },
-    "console": {
-      "sha": "fe73846a6d0ceba253963fc46076c0368357b3a6",
-      "path": "services/site/src/docs/content/console/index.mdx",
-      "bytes": 1920
-    },
-    "console/models": {
-      "sha": "4a103553903cc413eafa66f2daa1b92f4a126360",
-      "path": "services/site/src/docs/content/console/models.mdx",
-      "bytes": 68613
-    },
-    "console/providers": {
-      "sha": "84f72935655d302f3208aa0eb9b2bb4471303a0c",
-      "path": "services/site/src/docs/content/console/providers.mdx",
-      "bytes": 9548
-    },
-    "console/scim": {
-      "sha": "8a73d4eb6fd571089abbce247c267540a6a98f8a",
-      "path": "services/site/src/docs/content/console/scim.mdx",
-      "bytes": 4173
-    },
-    "console/sso": {
-      "sha": "70e5b707c88d6ab82221d4e144255ce5d3e7b534",
-      "path": "services/site/src/docs/content/console/sso.mdx",
-      "bytes": 4439
-    },
-    "console/workspaces": {
-      "sha": "a3a697791379ea28e3d63cc0f5130702342c95b5",
-      "path": "services/site/src/docs/content/console/workspaces.mdx",
-      "bytes": 4410
-    },
-    "console/websearch": {
-      "sha": "37b2bd5ea6d2d2d2df7091f2d6978930e8d3b537",
-      "path": "services/site/src/docs/content/console/websearch.mdx",
-      "bytes": 8773
-    },
-    "enterprise": {
-      "sha": "de475b44f4b6279f9ee72b6bbe163a7760a7e199",
-      "path": "services/site/src/docs/content/enterprise.mdx",
-      "bytes": 31263
-    },
-    "index": {
-      "sha": "0ce9b279c08bc16369fb417cdf2c1a2400f40b7d",
-      "path": "services/site/src/docs/content/index.mdx",
-      "bytes": 5710
-    },
-    "mcp-servers": {
-      "sha": "04645d5db9a76495428499cf22dca288e1a8570f",
-      "path": "services/site/src/docs/content/mcp-servers.mdx",
-      "bytes": 18764
-    },
-    "plugins": {
-      "sha": "6b162130a15b9a81e614560ebeb3d45eb464ff03",
-      "path": "services/site/src/docs/content/plugins.mdx",
-      "bytes": 6005
-    },
-    "policies": {
-      "sha": "e34e78ed52ca4b781a8d2b6ab977ec20e82b2c36",
-      "path": "services/site/src/docs/content/policies.mdx",
-      "bytes": 15811
-    },
-    "providers": {
-      "sha": "780b7997f864b639d5a7fddc76b4de5b8c7ebc05",
-      "path": "services/site/src/docs/content/providers.mdx",
-      "bytes": 46125
-    },
-    "skills": {
-      "sha": "3829aae0a91dfdef75caa224b150b414e3e6b92f",
-      "path": "services/site/src/docs/content/skills.mdx",
-      "bytes": 10891
-    },
     "troubleshooting": {
       "sha": "6cb375a3a5b96c59b99fdb43dc9f288572967950",
       "path": "services/site/src/docs/content/troubleshooting.mdx",
       "bytes": 14389
     },
+    "console/go": {
+      "sha": "8b33fd7333867c989f29b2cab84e29fea6be5a36",
+      "path": "services/site/src/docs/content/console/go.mdx",
+      "bytes": 26250
+    },
+    "cli/keybinds": {
+      "sha": "c7c1649d5049d4fd26990bf8dab83ff7375aac3f",
+      "path": "services/site/src/docs/content/cli/keybinds.mdx",
+      "bytes": 31057
+    },
+    "enterprise": {
+      "sha": "9afde07a7ef863ba10f07bb7261aad4d4e30feee",
+      "path": "services/site/src/docs/content/enterprise.mdx",
+      "bytes": 31265
+    },
+    "console": {
+      "sha": "ec47cd486418586fa735ff892740d759e5c73a48",
+      "path": "services/site/src/docs/content/console/index.mdx",
+      "bytes": 2034
+    },
+    "cli/config": {
+      "sha": "8be20295c327c48f9df5592f09678cf275a812ab",
+      "path": "services/site/src/docs/content/cli/config.mdx",
+      "bytes": 21598
+    },
+    "console/models": {
+      "sha": "cd8a0d04c4073b079095041e14a4d7b79419c6c9",
+      "path": "services/site/src/docs/content/console/models.mdx",
+      "bytes": 69493
+    },
     "websearch": {
-      "sha": "9861f8f45bd3fc2c9ca88abf428709a531a74617",
+      "sha": "1d47a3bb446a5ad39e452323a38f7cfc069f4bee",
       "path": "services/site/src/docs/content/websearch.mdx",
-      "bytes": 4404
+      "bytes": 4371
+    },
+    "warming": {
+      "sha": "1fddbe2ad5b9fed64faab85b3b0b11dfd1d43852",
+      "path": "services/site/src/docs/content/warming.mdx",
+      "bytes": 6919
+    },
+    "providers": {
+      "sha": "7721af82c9d152b391caa302b8b0395ff7178210",
+      "path": "services/site/src/docs/content/providers.mdx",
+      "bytes": 48210
     }
   }
 }
